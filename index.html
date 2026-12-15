@@ -38,6 +38,7 @@ svg{display:block;width:100%;height:auto}svg[hidden]{display:none}
 .chip{min-height:44px;padding:4px 12px;border-radius:4px;border:2px solid var(--c);background:transparent;font-weight:700;font-size:15px;line-height:1.25;text-align:left}
 .chip small{display:block;font-weight:400;font-size:12px;opacity:.75}
 .chip[aria-pressed=true]{background:var(--c);color:#fff}
+.chips.pmode .chip{min-height:36px;font-size:14px;padding:3px 10px}.chips.pmode .chip:disabled{border-color:var(--brick,#c9c2b4);color:var(--mute);opacity:.6;cursor:default;--c:#bbb}.chhd{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}.chhd b{font-family:'Noto Serif SC',serif;font-size:17px}.chips.pmode .chip.home{font-size:13px;min-height:32px}
 .panel{margin-top:14px;background:var(--card);border-radius:6px;padding:clamp(18px,2.5vw,28px);border-top:6px solid var(--c)}
 .no{font:700 14px "Noto Sans SC",sans-serif;color:var(--c)}
 .panel h2{font-size:clamp(24px,2.8vw,32px);margin:6px 0 4px}
@@ -194,7 +195,23 @@ const SITES=[
 {id:'tam',parent:'hc',num:2,n:'天安门',c:'#b4271c',y:'',title:'从皇城的门，到一个国家的门',
  lead:'它原本只是皇城的一道门，名字里写着“承天”。五百多年后，它被画进了国徽。',
  body:['永乐十五年（1417），皇城的正门和紫禁城同时动工，叫“承天门”，取“承天启运、受命于天”的意思。它是皇城四座门里形制最高的一座：东安、西安、地安三门都只是单层的门殿，只有它下有城台、上有城楼。天顺元年（1457）承天门被雷火焚毁，成化元年（1465）重建。明末李自成撤出北京时，它再次毁于战火。清顺治八年（1651）重建后，改名“天安门”，意思是“受命于天，安邦治民”。','站在它面前，先看到的是一条弯成弓形的外金水河，河上并排五座汉白玉桥；桥前桥后各立一对华表、一对石狮。门外那对华表面朝南，叫“望君归”，盼出巡的皇帝早点回宫；门内那对面朝北，叫“望君出”，劝深居宫中的皇帝常出来看看百姓。连石柱也在替人说话。','再往上看，是一横一纵两块构图。城台东西宽 120 米，深 40 米，高 12.3 米，下有石须弥座，中间是向上收分的红墙，顶上是灰色女墙和黄瓦墙帽；城楼面阔九间、进深五间，重檐歇山，台基宽 61.48 米，正好是城台的一半，楼高 22.4 米，又差不多是城台高度的两倍。宽的托着高的，稳重又挺拔。','城台上开了五个门洞，正对河上的五座桥。正中的御路门最高最宽，只有皇帝能走；两侧是王公门；最外边是品级门，给三品以上的官员。一座门，就把整个朝廷的等级排得清清楚楚。','明清时，天安门前不是今天这样空旷的广场，而是一个被红墙围住的“T”字形宫廷广场：东西两头是长安左门、长安右门，南端是大明门，中间两侧是长长的千步廊，廊外排着吏、户、礼、兵、工各部的衙门。科举放榜时，新科进士从长安左门出去，人称“龙门”；秋审的死囚从长安右门押出，人称“虎门”。国家的大政，就在这道门前一字排开。','二十世纪，天安门见证的不再是皇帝的仪仗。1919 年五四运动，学生在这里集会；1926 年的三一八惨案、1935 年的一二·九运动，都发生在它的周围。1949 年 10 月 1 日，开国大典在天安门城楼上举行。第二年，梁思成领导的国徽设计小组把天安门的正立面放进了国徽正中。如今，城楼上原来挂“天安门”匾的地方，挂的正是国徽：天安门在国徽上，国徽又挂在天安门上。','1950 年代起，长安街被拓宽打通，门外那对华表整体向北挪了 6 米；红墙、千步廊和大明门陆续拆除，“T”字形的宫廷广场变成了今天的天安门广场。1970 年天安门落架重修，为安装国徽抬高了上层檐，城楼比原来高了 87 厘米。'],
- after:'两张图：“天安门古今”把明清的“T”字形宫廷广场和今天的长安街、广场叠在一起看；“城楼立面”按书中尺寸画出城台和城楼的比例。'}
+ after:'两张图：“天安门古今”把明清的“T”字形宫廷广场和今天的长安街、广场叠在一起看；“城楼立面”按书中尺寸画出城台和城楼的比例。'},
+{id:'tmsj',parent:'hc',num:3,n:'太庙、社稷坛',c:'#2c6e6a',y:'',title:'左手祭祖先，右手祭土地',
+ lead:'走进天安门，左手边住着皇帝的祖先，右手边是天下的土地和五谷。一边是巍峨的大殿，一边是低矮的方坛，一实一虚，隔着御道对望。',
+ body:['《周礼·考工记》说，营建都城要“左祖右社，面朝后市”。永乐十八年（1420），紫禁城落成的同一年，太庙和社稷坛分立在天安门到午门的御道两侧，从天安门北面东西相对的太庙街门、社稷街门进去。',
+ '太庙是皇帝的家庙，在“庙”这一级祭祀建筑里等级最高。三重红墙一层套一层，最外一圈东西 294 米、南北 475 米，墙里几乎全是柏树，不少已经五百多岁。穿过幽暗的柏林，过七座汉白玉石桥，进戟门，眼前忽然空旷：享殿立在三层汉白玉台基上，面阔十一间、重檐庑殿顶，就是太和殿“具体而微”的样子。整组太庙，是皇城里仅次于紫禁城外朝三大殿的建筑群，规模甚至超过后三宫。',
+ '享殿是行礼的地方；后面的寝殿平时供着列祖列宗的神主；再往后，一道红墙隔出的祧庙，供着更远的祖先。前、中、后三殿，等于把宫殿“前朝后寝”的格局又搬了一遍：祖先在这里，也像生前一样上朝、就寝，而辈分越远，住得越靠后。',
+ '社稷坛正好反过来。社是土地神，稷是五谷神，是农业社会的根基。这里的主角不是大殿，而是一座只有一人来高的三层方坛，坛上铺五色土：中黄、东青、南红、西白、北黑，象征普天之下都是王土。它的正门开在北面：“祖”为阳，“社”为阴，祭社要由北向南拜，和太庙正好相反。',
+ '民国以后，两处都走出了宫墙。1914 年社稷坛辟为中央公园，是北京最早向市民开放的皇家坛庙之一；1925 年孙中山先生在这里停灵，1928 年公园改名中山公园，拜殿改称中山堂。来今雨轩成了民国文人喝茶聚会的地方；1929 年，中国营造学社在这里成立，梁思成、林徽因们研究中国古建筑的起点，就在“右社”旁边。太庙则在 1924 年改为和平公园，1950 年起成了劳动人民文化宫。'],
+ after:'三张图：“左祖右社”看两组建筑怎样隔着御道对望；“太庙”和“社稷坛”按书中平面图画出各自的布局。'},
+{id:'jsh',parent:'hc',num:4,n:'景山',c:'#3f6a3a',y:'',title:'堆出来的城市中心',
+ lead:'紫禁城北边，有一座人工堆起来的小山。站在山顶的万春亭，整条北京中轴线就在你脚下。',
+ body:['明代修紫禁城，挖筒子河的泥土堆在宫城北面，成了这座山。它正压在元朝皇宫后寝延春阁的旧址上，意思是镇住前朝的“王气”，所以叫紫禁城的“镇山”。明代叫万岁山，民间叫煤山，清代改称景山。',
+ '山有五峰，东西排开，中峰最高，比山下高出四十多米（书中记约 49 米，今天常见的数字是 45.7 米），两边依次降低。明代山上树木葱郁、鹤鹿成群，中峰顶上设石刻御座，两株古松像华盖一样罩在上面，重阳节皇帝在这里登高。',
+ '乾隆年间在五座峰顶各建一亭：中间的万春亭是三重檐的四方亭，两侧观妙、辑芳是八角亭，最外周赏、富览是圆亭。从中间往两边，亭子越来越小、越来越“圆”。万春亭顶离山下地面 62 米，是老北京城里最高的地方，也正是明清北京内城的几何中心：向南看，紫禁城金黄的屋顶一层层铺开；向北看，寿皇殿、地安门、鼓楼、钟楼排成一条线。',
+ '1644 年三月，李自成的军队攻进北京，崇祯皇帝出宫，在景山东坡的一棵槐树上自缢。明朝在北京的二百多年，就结束在这座本来用来“镇”住前朝的山上。今天东坡立着“明思宗殉国处”石碑。',
+ '山北的寿皇殿，乾隆十四年（1749）从景山东北移到中轴线上，仿照太庙的规制，供奉清代历代帝王的画像。景山 1928 年辟为公园；寿皇殿 1956 年起是北京市少年宫，2013 年少年宫迁出，修缮后 2018 年底重新开放。'],
+ after:'一张图：“景山”按书中平面图画出五峰五亭、南麓的绮望楼、东坡的崇祯自缢处和山北的寿皇殿。'}
 ];
 
 // 实景照片：均来自维基共享资源（Wikimedia Commons），开放授权，本地压缩存放
@@ -212,10 +229,18 @@ const PH={
  tam2:{c:"天安门城台与城楼，前面是金水河畔的绿地",by:'Stanislav Kozlovskiy',lic:'CC BY-SA 3.0 / GFDL',f:'Tiananmen.JPG'},
  huabiao:{c:'天安门前的华表，后面是城台和石狮',by:'Another Believer',lic:'CC BY-SA 4.0',f:'Beijing_(November_2016)_-_038.jpg'},
  duanmen:{c:'穿过天安门向北，迎面就是端门',by:'EditQ',lic:'CC BY-SA 4.0',f:'Duanmen_1.jpg'},
- duanmen1901:{c:'1901 年的端门（老照片），门前还是荒草地',by:'佚名',lic:'公有领域',f:'Duanmen_1901.jpg'}
+ duanmen1901:{c:'1901 年的端门（老照片），门前还是荒草地',by:'佚名',lic:'公有领域',f:'Duanmen_1901.jpg'},
+ tm_xiang:{c:'太庙享殿：面阔十一间、重檐庑殿顶，立在三层汉白玉台基上',by:'ScareCriterion12',lic:'CC BY-SA 4.0',f:'北京太庙享殿2018.jpg'},
+ tm_main:{c:'从戟门望享殿：庭院空阔，与墙外的柏林截然不同',by:'Legolas1024',lic:'CC BY-SA 4.0',f:'The_Main_hall_of_Imperial_Ancestral_Temple.jpg'},
+ tm_ji:{c:'太庙戟门和门前的汉白玉石桥，永乐年间的原物',by:'Tojan76',lic:'CC BY-SA 3.0',f:'The_Halberd_Gate_at_the_Imperial_Ancestral_Temple.JPG'},
+ sj_wuse:{c:'社稷坛：坛上铺五色土，后面是中山堂（拜殿）',by:'維基小霸王',lic:'CC BY-SA 4.0',f:'五色土.jpg'},
+ sj_bwhp:{c:'中山公园南门内的保卫和平坊',by:'ScareCriterion12',lic:'CC BY-SA 4.0',f:'北京中山公园保卫和平坊2023.1.jpg'},
+ js_wc:{c:'景山南麓的绮望楼，山顶是万春亭',by:'そらみみ',lic:'CC BY-SA 4.0',f:'Qiwanglou_Pavilion_and_Wanchunting_Pavilion_in_Jingshan_Park_20160826.jpg'},
+ js_north:{c:'从万春亭向北看：中轴线上的寿皇殿（2016 年正在修缮）',by:'そらみみ',lic:'CC BY-SA 4.0',f:'View_from_Wanchunting_Pavilion_in_Jingshan_Park_(north).jpg'},
+ js_tree:{c:'景山东坡的“明思宗殉国处”石碑',by:'Windmemories',lic:'CC BY-SA 4.0',f:'20170507_Place_of_death_of_the_Chongzhen_Emperor.jpg'}
 };
-const GAL={gg:['jingshanview','wumen','taihemen','jinshui','taihedian','yangxin','jiaolou','shenwu'],tam:['tam','tam2','huabiao','duanmen','duanmen1901']};
-const PHK={'午门':'wumen','太和门':'taihemen','内金水桥':'jinshui','太和殿':'taihedian','养心殿':'yangxin','角楼':'jiaolou','神武门':'shenwu','天安门城楼':'tam','天安门城台':'tam2','华表':'huabiao','端门':'duanmen'};
+const GAL={gg:['jingshanview','wumen','taihemen','jinshui','taihedian','yangxin','jiaolou','shenwu'],tam:['tam','tam2','huabiao','duanmen','duanmen1901'],tmsj:['tm_xiang','tm_ji','tm_main','sj_wuse','sj_bwhp'],jsh:['jingshanview','js_wc','js_north','js_tree']};
+const PHK={'午门':'wumen','太和门':'taihemen','内金水桥':'jinshui','太和殿':'taihedian','养心殿':'yangxin','角楼':'jiaolou','神武门':'shenwu','天安门城楼':'tam','天安门城台':'tam2','华表':'huabiao','端门':'duanmen','享殿':'tm_xiang','戟门':'tm_ji','五色土':'sj_wuse','保卫和平坊':'sj_bwhp','绮望楼':'js_wc','寿皇殿':'js_north','崇祯自缢处':'js_tree'};
 
 const EI=Object.fromEntries([...E,...PIAN,...SITES].map(e=>[e.id,e]));
 const siteEra={};E.forEach(e=>e.sites.forEach(s=>siteEra[s]=e.id));
@@ -972,6 +997,188 @@ MAPS.tam=[
  g+=tx('面阔九间 · 进深五间 · 重檐歇山',cx,c3-5.2*s-48,14,'#8a2a1d');
  g+=tx('一横一纵：城台宽，城楼高，彼此恰好一半与两倍',cx,base+80,15,'#8a5a20');
  return g}}];
+INFO.tmsj={
+'太庙':I('明清皇室的祖庙，在“庙”这一级祭祀建筑里等级最高。永乐十八年（1420）建成，嘉靖二十年（1541）遭雷击焚毁，二十四年（1545）重建；清顺治、乾隆年间又两次大修。三重红墙黄瓦，最外一圈东西 294 米、南北 475 米。','1924 年由北洋政府接管，改为和平公园；1950 年起是北京市劳动人民文化宫。','“左祖”：用巍峨的大殿，表达对祖先的敬重。'),
+'太庙街门':I('外垣西墙南端的门，原来是太庙的正门，面阔五间，坐东朝西。西墙另有中间的太庙右门（又叫神厨门）和北端的太庙西北门，三座门和社稷坛东墙的三座门一一相对。','劳动人民文化宫西门一带。','皇帝出了天安门往东一拐，就进了祖先的家。'),
+'太庙南门':I('民国时在外垣南墙上新开的门，门外金水河上架一座汉白玉石桥。','今天劳动人民文化宫的大门，就在长安街边。','太庙从“只许皇帝进”变成了“对着大街开门”。'),
+'古柏林':I('外垣和第二重墙之间的外院，几乎整个被柏树林覆盖，参天古柏多在五百岁以上。','柏林还在，是城市正中难得的一片老林子。','先在幽暗的柏林里走一段，再见到空旷的庭院和大殿，肃穆就是这样一步步“酝酿”出来的。'),
+'牺牲所':I('外院东南角的附属建筑，饲养祭祀用的牛羊；旁边还有管理祭祀的奉祀署。','已不是原来的样子。','祭祀背后有一整套后勤，不只是大殿里的那一拜。'),
+'琉璃门':I('第二重墙（东西 208 米、南北 272 米）的正门，在南墙正中，开三道琉璃花门，两侧各有一座旁门。','原样保存。','走出柏林、进入太庙主体建筑群的门槛。'),
+'神库神厨':I('琉璃门内东西两角：东边神库存放祭器，西边神厨准备祭品。','保存。','祖先也要“吃饭”，祭祖像过日子一样周到。'),
+'井亭':I('戟门前小河北岸，最外两座石桥北面各有一座黄琉璃瓦六角形盝顶井亭。','保存。','连一口井也盖上了礼制建筑。'),
+'七座石桥':I('戟门前横着一条小河，河上并排七座汉白玉石桥，做法和紫禁城太和门前的内金水河相似。','保存。','过了这道水，就进了最神圣的一层。'),
+'戟门':I('最内一重墙的南门，面阔五间，中开三门，汉白玉台基石栏环绕，正中雕御路。门内外原来各列朱漆戟架四座，每架插镀金银铁戟，所以叫“戟门”。屋顶曲线优美，出檐深远，天花华丽而不纤巧。','保存，可以入内。','典型的明代殿宇，是永乐年间留下来的重要原物。'),
+'享殿':I('前殿，又叫祭殿，是皇帝祭祀时行礼的地方。原面阔九间、进深四间，乾隆年间加了一圈回廊，成为面阔十一间；黄琉璃瓦重檐庑殿顶，立在三层汉白玉台基上，是太和殿“具体而微”的样子。柱子外包沉香木，其余木构件用金丝楠木。','保存，常办展览。','用宫殿的最高规格来祭祖先。'),
+'东西庑':I('享殿前庭院两侧的配殿，各十五间，黄琉璃瓦歇山顶。东庑供有功的皇族神位，西庑供功臣神位。','保存。','功臣也能“陪着”皇帝的祖先受祭。'),
+'焚帛炉':I('享殿前庭院南端一座黄琉璃砖砌的燎炉，祭礼结束后在这里焚烧祝帛和祭品。','保存。','祭品化作青烟，送到祖先那里。'),
+'寝殿':I('中殿，面阔九间，黄琉璃瓦单檐庑殿顶，和享殿同在“工”字形高台上，呈“前朝后寝”的格局。清代在这里供奉太祖（天命）到穆宗（同治）十位皇帝和皇后的神主；两侧配殿各五间，存放祭器。','保存。','祖先“住”的地方：平时神主在寝殿，大祭时才请到前殿。'),
+'祧庙':I('后殿，规制和寝殿一样。因为是祧庙，用一道红墙和前、中殿隔开，自成院落，墙上开五座琉璃花门。清代供奉入关以前追封的四位远祖：肇祖、兴祖、景祖、显祖。东西配殿各五间，是祭器库。','保存。','辈分越远，住得越靠后：血缘写进了空间的深度。'),
+'社稷坛':I('明清两代祭祀社神（土地）和稷神（五谷）的坛，永乐十八年（1420）建成。主体由两重墙围合，外面一重叫“坛墙”，东西 205.6 米、南北 266.8 米，红墙黄瓦，大小和太庙里面两重墙围起来的部分相当。','1914 年辟为中央公园，1928 年改名中山公园。','“右社”：主角不是大殿，而是一座低矮的空坛。'),
+'社稷坛北门':I('社稷坛的正门开在北面。“祖”为阳、“社”为阴，按“天南地北”的规矩由北向南祭拜，所以从北门进，经戟门、拜殿，最后到坛。','保存。','和太庙的方向正好相反：一个朝南，一个朝北，一阳一阴。'),
+'社稷坛戟门':I('北门以南第一座殿，明代叫拜殿，清代改称戟门。面阔五间，黄琉璃瓦歇山顶，室内彩画是旧物。门内两侧原有七十二支镀金银铁戟，1900 年被八国联军掠走。','保存。','戟不在了，名字还在。'),
+'中山堂':I('戟门以南的拜殿（书中称祭殿、享殿），明代原物，面阔五间、进深三间，黄琉璃瓦歇山顶，重昂七踩斗栱，殿内不做天花、梁架全部露明，有鲜明的明代特征。遇雨时祭祀就在殿里行礼。和戟门同在一座“工”字形汉白玉台基上。','1925 年孙中山先生逝世后在这里停灵，1928 年改名中山堂。','一座明代祭殿，后来成了纪念一位现代人物的地方。'),
+'五色土':I('坛是正方形三层平台，四面出陛，上层边长 15 米，中层约 16.8 米，下层约 17.8 米。上层铺五色土：中黄、东青、南红、西白、北黑。坛中央有一根方石柱，叫“社主”，又名“江山石”；原来还有一根木制的“稷主”，后来不存。明清文献多记为两层，现在是三层，何时改的还待考。','坛在中山公园正中，五色土仍在。','五种颜色的土拼成一块：普天之下都是王土，皇权居中，控制四方。书中说这是北京最富于象征意义的设计之一。'),
+'壝墙':I('围着坛的一圈矮墙，高约 1.7 米，每面长 62 米，用琉璃砖砌，按五行方位分色：东青、南红、西白、北黑。四面正中各开一座汉白玉棂星门。','保存。','连围墙都在讲方位和颜色。'),
+'坛西神库神厨':I('坛西南一组附属建筑：神库存放祭器，神厨准备祭品；再往西还有宰牲亭。','保存。','祭土地，也要一整套后勤。'),
+'宰牲亭':I('坛墙西门外南侧，宰杀祭祀牲畜的地方。','保存。','“牺牲”二字，最早就是祭祀用的牲畜。'),
+'辽金古柏':I('社稷坛这块地在辽金时是城东北郊的兴国寺，元代扩进大都城里，改名万寿兴国寺。坛南边几株参天古柏，可能是辽金时的古木，有近千年历史。','仍在中山公园南部。','坛是明朝的，树也许见过辽金。'),
+'保卫和平坊':I('原在东单北大街，是清廷为 1900 年被杀的德国公使克林德赔罪而建的石牌坊。1918 年第一次世界大战德国战败，牌坊被拆下，移到中央公园重建，改名“公理战胜”坊。','后来改名“保卫和平”坊，立在中山公园南门内。','一座牌坊三次改名，写下了半部近代史。'),
+'来今雨轩':I('中央公园东部的茶轩，民国时是北京市民、尤其是知识分子最喜欢的喝茶聚会之处。','仍在中山公园东部。','民国北京的“公共客厅”。'),
+'营造学社旧址':I('今中山公园东南角、天安门西北侧的朝房。1929 年中国营造学社在中山公园成立，创办人朱启钤，梁思成、刘敦桢、林徽因、刘致平、莫宗江、陈明达等在这里开始系统研究中国古建筑。','朝房还在。','这本书所依靠的中国古建筑研究，就是从这几间朝房起步的。'),
+'中山音乐堂':I('1942 年在社稷坛东南建的露天音乐堂。','1957—1999 年多次改建扩建，书中说这破坏了建筑群原有的格局。','新建筑插进古坛庙，最难拿捏的是分寸。')};
+{const TMo=[39.9077,116.3992],SJo=[39.90935,116.39289];
+const LL=(o,x,y)=>[o[0]+y/111000,o[1]+x/85300];
+const rq=(o,x0,y0,x1,y1)=>[LL(o,x0,y1),LL(o,x1,y1),LL(o,x1,y0),LL(o,x0,y0)];
+const hb=(o,x,y,w,d,op)=>hallB(...LL(o,x,y),w,d,op||{});
+const cb=(o,x0,y0,x1,y1,col)=>{const [a,b]=LL(o,x0,y0),[c,d]=LL(o,x1,y1);return courtB(a,c,b,d,col)};
+const tx=(o,t,x,y,sz,c,a)=>{const [la,lo]=LL(o,x,y);return T(t,la,lo,sz||12,c||'#2a2522',0,a||'middle')};
+const trees=(o,x0,y0,x1,y1,n)=>{let s='';for(let i=0;i<n;i++){const [px,py]=pj(...LL(o,x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)));s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(1.6+rnd()*1.6).toFixed(1)}" fill="#5f7f4c" opacity=".5"/>`}return s};
+const gate=(o,x,y,w,vert)=>{const d=vert?[w,6]:[6,w];return `<path d="${wob(pl(rq(o,x-d[1]/2,y-d[0]/2,x+d[1]/2,y+d[0]/2)),.3,true,5)}" fill="#e0b23a" stroke="#5a3a10" stroke-width="1"/>`};
+const altar=(o,x,y,s)=>{const P=(dx,dy)=>pj(...LL(o,x+dx,y+dy));const h=s/2,c=s/6;const q=(a)=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+ return `<polygon points="${q([P(-h,h),P(h,h),P(0,0)])}" fill="#2a2522"/><polygon points="${q([P(h,h),P(h,-h),P(0,0)])}" fill="#2f6a8a"/><polygon points="${q([P(h,-h),P(-h,-h),P(0,0)])}" fill="#b4271c"/><polygon points="${q([P(-h,-h),P(-h,h),P(0,0)])}" fill="#f4f1ea"/><polygon points="${q([P(-c,c),P(c,c),P(c,-c),P(-c,-c)])}" fill="#e0b23a"/><polygon points="${q([P(-h,h),P(h,h),P(h,-h),P(-h,-h)])}" fill="none" stroke="#5d5b57" stroke-width="1"/>`};
+const wy=(o,ll,col,w)=>`<path d="${wob(pl(ll),.4,true,6)}" fill="none" stroke="${col||'#8d8a80'}" stroke-width="${w||2}"/>`;
+/* 太庙 parts (local metres from outer SW corner; inner court origin at (43,183)) */
+const IN=(x,y)=>[43+x,183+y];
+const tmDraw=(full)=>{let g='';const o=TMo;
+ g+=F('古柏林',trees(o,6,6,288,469,full?520:260));
+ g+=wall3d(rq(o,0,0,294,475),{h:full?5:3,w:full?4:3});
+ g+=cb(o,...IN(0,0),...IN(208,272),'#ece3cf');
+ g+=wall3d(rq(o,...IN(0,0),...IN(208,272)),{h:full?3.5:2.5,w:3});
+ g+=cb(o,...IN(45,62),...IN(163,218),'#e6d6b4');
+ g+=wy(o,rq(o,...IN(40,62),...IN(168,270)),'#b4271c',full?2.2:1.4);
+ g+=wy(o,[LL(o,...IN(40,221)),LL(o,...IN(168,221))],'#b4271c',full?2.2:1.4);
+ g+=F('享殿',`<path d="${wob(pl(rq(o,...IN(62,121),...IN(146,178))),.4,true,6)}" fill="#f7f3ea" stroke="#8d8a80" stroke-width="1"/>`+hb(o,...IN(104,159),68,30,{dbl:true}));
+ g+=F('寝殿',`<path d="${wob(pl(rq(o,...IN(70,178),...IN(138,216))),.4,true,6)}" fill="#f7f3ea" stroke="#8d8a80" stroke-width="1"/>`+hb(o,...IN(106,204),62,20)+(full?hb(o,...IN(32,185),12,22)+hb(o,...IN(176,185),12,22):''));
+ g+=F('祧庙',hb(o,...IN(106,250),62,22)+(full?hb(o,...IN(32,235),12,22)+hb(o,...IN(176,235),12,22):''));
+ g+=F('东西庑',hb(o,...IN(54,108),12,72)+hb(o,...IN(159,108),12,72));
+ g+=F('戟门',hb(o,...IN(107,55),38,18,{dbl:false}));
+ g+=F('七座石桥',`<path d="${wob(pl([LL(o,...IN(15,40)),LL(o,...IN(60,34)),LL(o,...IN(107,30)),LL(o,...IN(154,34)),LL(o,...IN(198,40))]),.5,false,7)}" fill="none" stroke="#5f9a98" stroke-width="${full?3:2}"/>`+(full?[52,70,92,107,122,144,162].map(x=>{const [a,b]=pj(...LL(o,...IN(x,32)));return `<rect x="${(a-1.5).toFixed(1)}" y="${(b-4).toFixed(1)}" width="3" height="8" fill="#f7f3ea" stroke="#8d8a80" stroke-width=".6"/>`}).join(''):''));
+ if(full){
+  g+=F('焚帛炉',hb(o,...IN(56,60),5,5,{body:'#c98a2a'}));
+  g+=F('井亭',hb(o,...IN(48,44),7,7)+hb(o,...IN(167,44),7,7));
+  g+=F('神库神厨',hb(o,...IN(19,25),14,27)+hb(o,...IN(194,25),14,27));
+  g+=F('琉璃门',gate(o,...IN(104,0),26,false));
+  g+=F('太庙街门',gate(o,0,100,24,true)+gate(o,0,290,12,true)+gate(o,0,440,12,true));
+  g+=F('太庙南门',gate(o,147,0,20,false)+`<path d="${wob(pl([LL(o,90,-12),LL(o,147,-14),LL(o,204,-12)]),.5,false,7)}" fill="none" stroke="#5f9a98" stroke-width="2.2"/>`);
+  g+=F('牺牲所',hb(o,255,60,30,20,{roof:'#a99a7a',body:'#9a6a52'})+hb(o,262,105,22,16,{roof:'#a99a7a',body:'#9a6a52'}));
+ }
+ return g};
+const sjDraw=(full)=>{let g='';const o=SJo;
+ g+=F('辽金古柏',trees(o,8,4,198,60,full?60:28));
+ g+=trees(o,8,60,62,262,full?120:50)+trees(o,142,170,198,262,full?60:25);
+ g+=wall3d(rq(o,0,0,205.6,266.8),{h:full?4:3,w:full?3.5:3});
+ g+=F('壝墙',`<path d="${wob(pl(rq(o,72,100,134,162)),.4,true,6)}" fill="#ece3cf" stroke="none"/>`+[['#2f6a8a',[[134,100],[134,162]]],['#b4271c',[[72,100],[134,100]]],['#f4f1ea',[[72,100],[72,162]]],['#2a2522',[[72,162],[134,162]]]].map(([c,p])=>`<path d="${wob(pl(p.map(q=>LL(o,...q))),.3,false,6)}" stroke="${c}" stroke-width="${full?4:3}" fill="none"${c==='#f4f1ea'?' stroke-opacity=".95"':''}/>`).join('')+(full?gate(o,103,162,8,false)+gate(o,103,100,8,false)+gate(o,72,131,8,true)+gate(o,134,131,8,true):''));
+ g+=F('五色土',altar(o,103,131,full?17.8:22));
+ g+=F('中山堂',`<path d="${wob(pl(rq(o,82,184,124,250)),.4,true,6)}" fill="#f7f3ea" stroke="#8d8a80" stroke-width="1"/>`+hb(o,103,200,36,22));
+ g+=F('社稷坛戟门',hb(o,103,238,34,14));
+ g+=F('社稷坛北门',gate(o,103,266.8,22,false));
+ if(full){
+  g+=gate(o,103,0,14,false)+gate(o,0,131,12,true)+gate(o,205.6,131,12,true);
+  g+=F('坛西神库神厨',hb(o,21,78,12,28)+hb(o,21,50,12,26));
+  g+=F('宰牲亭',hb(o,-24,58,14,14,{dbl:true}));
+  g+=F('中山音乐堂',`<path d="${wob(pl([LL(o,140,148),LL(o,200,148),LL(o,200,66),LL(o,170,66)]),.5,true,7)}" fill="#cfc8b8" stroke="#8d8a80" stroke-width="1" stroke-dasharray="4 3"/>`);
+  g+=F('保卫和平坊',(()=>{const [a,b]=pj(...LL(o,150,-150));return `<path d="M${a-14},${b} L${a+14},${b} M${a-12},${b} L${a-12},${b-9} M${a-4},${b} L${a-4},${b-11} M${a+4},${b} L${a+4},${b-11} M${a+12},${b} L${a+12},${b-9} M${a-15},${b-9} L${a+15},${b-9}" stroke="#2f6a8a" stroke-width="2.4" fill="none"/>`})());
+  g+=F('来今雨轩',hb(o,245,-40,26,12));
+  g+=F('营造学社旧址',hb(o,285,-150,8,70,{roof:'#c9a54a'}));
+ }
+ return g};
+MAPS.tmsj=[
+{k:'tmsj-all',name:'左祖右社',b:[39.9132,39.9064,116.3895,116.4052],title:'左祖右社：太庙与社稷坛',km:{t:'约 100 米',lon:.1/85.3},draw(id){let g='';const RED='#8a2a1d';
+ g+=`<path d="${wob(pl([[39.9068,116.3895],[39.9068,116.4052]]),.6,false,10)}" stroke="#bdb6a6" stroke-width="8" fill="none" opacity=".6"/>`+T('长安街（今）',39.90655,116.4048,11,'#5d5b57',0,'end');
+ g+=wall3d([[39.9071,116.3895],[39.9071,116.4052]],{closed:false,h:3});
+ g+=`<path d="${wob(pl([[39.9127,116.3895],[39.9127,116.4052]]),.6,false,9)}" stroke="#7ea9a8" stroke-width="7" fill="none" opacity=".8"/>`;
+ g+=wall3d([[39.9131,116.3926],[39.9131,116.4014]],{closed:false,h:4});
+ g+=hallB(39.9132,116.3975,60,22,{dbl:true})+T('午门 · 紫禁城',39.91285,116.3990,12,RED);
+ g+=hallB(39.9073,116.3975,60,18,{dbl:true})+T('天安门',39.90795,116.3975,13,RED,0,'middle');
+ g+=hallB(39.9097,116.3975,60,18,{dbl:true})+T('端门',39.91025,116.3975,12,RED,0,'middle');
+ g+=`<path d="${wob(pl([[39.9075,116.3975],[39.9126,116.3975]]),.4,false,8)}" stroke="#e0b23a" stroke-width="3" fill="none" stroke-dasharray="6 4"/>`+T('御道',39.9115,116.3978,11,'#8a5a20');
+ g+=tmDraw(false)+sjDraw(false);
+ g+=F('太庙街门',hallB(39.9086,116.3990,8,10))+hallB(39.9086,116.3960,8,10)+T('社稷街门',39.9083,116.3957,10,'#5d5b57',0,'end')+T('太庙街门',39.9083,116.3993,10,'#5d5b57');
+ g+=F('太庙',T('太庙（左祖）',39.9088,116.4026,18,'#2c6e6a',0,'middle'));
+ g+=F('社稷坛',T('社稷坛（右社）',39.9088,116.3925,18,'#2c6e6a',0,'middle'));
+ g+=`<path d="${wob(pl([[39.9121,116.3905],[39.9121,116.3958],[39.9077,116.3958],[39.9077,116.3905]]),.6,true,8)}" fill="none" stroke="#8a2a1d" stroke-width="1.4" stroke-dasharray="6 4"/>`+T('外坛墙（今中山公园，示意）',39.91235,116.3906,10,'#8a2a1d');
+ g+=T('一实：巍峨的大殿',39.9082,116.4026,11,'#5d5b57',0,'middle')+T('一虚：低矮的方坛',39.9082,116.3925,11,'#5d5b57',0,'middle');
+ return g}},
+{k:'tm-plan',name:'太庙',b:[39.91222,39.90722,116.39855,116.40300],title:'太庙（今劳动人民文化宫）',km:{t:'约 50 米',lon:.05/85.3},draw(id){let g='';const o=TMo,INK='#2a2522';
+ g+=tmDraw(true);
+ g+=tx(o,'享殿',...IN(104,135),13,INK)+tx(o,'寝殿',...IN(106,196),12,INK)+tx(o,'祧庙',...IN(106,240),12,INK)+tx(o,'戟门',...IN(107,46),12,INK);
+ g+=tx(o,'东庑',...IN(176,110),11,INK)+tx(o,'西庑',...IN(36,110),11,INK)+tx(o,'焚帛炉',...IN(56,68),10,'#5d5b57')+tx(o,'井亭',...IN(48,52),10,'#5d5b57')+tx(o,'井亭',...IN(167,52),10,'#5d5b57');
+ g+=tx(o,'七座石桥',...IN(107,20),10,'#5d5b57')+tx(o,'神厨',...IN(19,5),10,'#5d5b57')+tx(o,'神库',...IN(194,5),10,'#5d5b57')+tx(o,'琉璃门',...IN(104,-10),11,INK);
+ g+=tx(o,'太庙街门',8,108,11,INK,'start')+tx(o,'太庙右门',8,296,10,'#5d5b57','start')+tx(o,'西北门',8,446,10,'#5d5b57','start');
+ g+=tx(o,'太庙南门（民国开辟，今文化宫大门）',147,-24,10,INK)+tx(o,'牺牲所 · 奉祀署',262,128,10,'#5d5b57');
+ g+=tx(o,'古柏林',30,150,13,'#3f5f30')+tx(o,'古柏林',265,300,13,'#3f5f30');
+ g+=tx(o,'外垣 东西 294 米 × 南北 475 米',147,484,11,'#5d5b57');
+ g+=tx(o,'第二重墙 208 × 272 米',104,463,10,'#5d5b57');
+ g+=tx(o,'← 天安门、端门之间',-4,60,10,'#8a2a1d','end');
+ return g}},
+{k:'sj-plan',name:'社稷坛',b:[39.91203,39.90715,116.39220,116.39640],title:'社稷坛（今中山公园）',km:{t:'约 50 米',lon:.05/85.3},draw(id){let g='';const o=SJo,INK='#2a2522';
+ g+=sjDraw(true);
+ g+=tx(o,'北门（正门）',103,276,11,INK)+tx(o,'戟门',103,226,11,INK)+tx(o,'中山堂（拜殿）',103,180,11,INK);
+ g+=tx(o,'社稷坛',103,112,12,INK)+tx(o,'壝墙 每面 62 米',103,90,10,'#5d5b57');
+ g+=tx(o,'神库神厨',21,100,10,'#5d5b57')+tx(o,'宰牲亭',-24,44,10,'#5d5b57')+tx(o,'中山音乐堂',172,100,10,'#5d5b57');
+ g+=tx(o,'辽金古柏',100,30,12,'#3f5f30')+tx(o,'南门',103,-12,10,'#5d5b57');
+ g+=tx(o,'坛墙 东西 205.6 米 × 南北 266.8 米',103,-30,10,'#5d5b57');
+ g+=tx(o,'保卫和平坊',150,-168,11,INK)+tx(o,'来今雨轩',245,-58,10,INK)+tx(o,'营造学社旧址（朝房）',276,-195,10,INK,'end');
+ g+=`<path d="${wob(pl([LL(o,-60,-183),LL(o,248,-183),LL(o,248,290)]),.6,false,8)}" fill="none" stroke="#8a2a1d" stroke-width="1.4" stroke-dasharray="6 4"/>`+tx(o,'外坛墙（今中山公园范围，示意）',242,-110,10,'#8a2a1d','end')+tx(o,'中山公园南门',150,-198,10,'#5d5b57');
+ g+=T('↓ 祭拜方向：由北向南',...LL(o,125,280),10,'#8a2a1d',0,'start');
+ return g}}];
+}
+INFO.jsh={
+'景山':I('明代叫万岁山，俗称煤山，清代改称景山。用挖筒子河的泥土堆成，正压在元代皇宫后寝延春阁的旧址上，意在镇压前朝的“王气”，所以是紫禁城的“镇山”。五峰东西并列，中峰最高，两侧依次降低。','景山公园，1928 年开放，面积约 23 公顷。','明清北京内城的几何中心。'),
+'万春亭':I('中峰顶上，乾隆年间建。四方亭，三重檐黄琉璃瓦攒尖顶，在全北京城的建筑屋顶里独一无二；亭顶距山下地面 62 米。明代这里设石刻御座，两株古松像华盖一样罩在上面，重阳节皇帝在此登高。','公园最高处，四面都能远眺：南看紫禁城，北看鼓楼钟楼，西看北海白塔。','老北京城的最高点，“城市中心”的象征。'),
+'观妙亭':I('中峰东侧峰顶的八角亭，重檐，琉璃瓦以绿、黄两色相配。','保存。','和西边的辑芳亭左右对称。'),
+'辑芳亭':I('中峰西侧峰顶的八角亭，重檐，琉璃瓦以绿、黄两色相配。','保存。','和东边的观妙亭左右对称。'),
+'周赏亭':I('最东一座峰顶的圆亭，重檐，孔雀蓝琉璃瓦。','保存。','五亭从中间往两边：方、八角、圆，一路变小变“圆”。'),
+'富览亭':I('最西一座峰顶的圆亭，重檐，孔雀蓝琉璃瓦。','保存。','和最东边的周赏亭左右对称。'),
+'绮望楼':I('景山门以北、山南麓正中的楼，乾隆年间所建，清代在这里供奉孔子牌位。','保存。','上山前的一道“屏风”。'),
+'景山门':I('景山的正门，在南墙正中，正对紫禁城的神武门。','今天景山公园南门。','从紫禁城北门出来，抬头就是这座门。'),
+'北上门':I('出神武门向北先过北上门，左右还有北上东门、北上西门。它们把紫禁城和景山连成一体。','三门都已不存，原址在今景山前街上。','门拆了，紫禁城和景山才被一条马路隔开。'),
+'崇祯自缢处':I('1644 年三月，李自成的军队攻进北京，崇祯皇帝在景山东坡一棵槐树上自缢，明朝在北京二百多年的统治就此结束。','东坡立有“明思宗殉国处”石碑；原来那棵槐树早已不在，今天的是后来补种的。','用来“镇”前朝王气的山，最后见证了自己这一朝的结局。'),
+'寿皇殿':I('原在景山东北，乾隆十四年（1749）移建到景山以北的中轴线上，仿太庙之制，供奉清代历代帝王的画像。门前三座牌楼与正门围成一个前广场；门内戟门五间，大殿九间，形制同太庙享殿，左右山殿各三间，东西配殿各五间，还有碑亭、井亭、神厨、神库。','1956 年起是北京市少年宫；2013 年少年宫迁出、修缮，2018 年底重新向公众开放。','把“家庙”搬到中轴线上，皇家的祭祀与城市的骨架合二为一。'),
+'观德殿':I('寿皇殿东侧：殿东是永思门，门内为永思殿；永思殿东为观德殿，再往东有护国忠义庙。','在景山公园东北部。','寿皇殿旁边的一组附属殿宇。'),
+'中轴线':I('景山正骑在北京的南北中轴线上：南面是紫禁城，北面是寿皇殿、地安门、鼓楼和钟楼。','万春亭常被看作北京中轴线的制高点。','站在万春亭，整条中轴线就在脚下。')};
+{const o=[39.9223,116.3944];
+const LL=(x,y)=>[o[0]+y/111000,o[1]+x/85300];
+const rq=(x0,y0,x1,y1)=>[LL(x0,y1),LL(x1,y1),LL(x1,y0),LL(x0,y0)];
+const hb=(x,y,w,d,op)=>hallB(...LL(x,y),w,d,op||{});
+const tx=(t,x,y,sz,c,a)=>T(t,...LL(x,y),sz||12,c||'#2a2522',0,a||'middle');
+const trees=(x0,y0,x1,y1,n,inside)=>{let s='';for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0);if(inside&&!inside(x,y))continue;const [px,py]=pj(...LL(x,y));s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(1.6+rnd()*1.6).toFixed(1)}" fill="#5f7f4c" opacity=".5"/>`}return s};
+const contour=(cx,cy,rx,ry,col,w,fill)=>{const p=[];for(let i=0;i<28;i++){const a=i/28*Math.PI*2;const r=1+.06*Math.sin(a*5+1)+.04*Math.cos(a*3);p.push(pj(...LL(cx+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r)))}return `<path d="${wob(p,.6,true,8)}" fill="${fill||'none'}" stroke="${col}" stroke-width="${w}"/>`};
+const pav=(x,y,shape,col,s)=>{const [px,py]=pj(...LL(x,y));const r=s;return shape==='sq'?`<rect x="${px-r}" y="${py-r}" width="${2*r}" height="${2*r}" fill="${col}" stroke="#5a3a10" stroke-width="1.2"/><rect x="${px-r*.55}" y="${py-r*.55}" width="${r*1.1}" height="${r*1.1}" fill="none" stroke="#5a3a10" stroke-width=".8"/><rect x="${px-r*.2}" y="${py-r*.2}" width="${r*.4}" height="${r*.4}" fill="#5a3a10"/>`:shape==='oct'?`<polygon points="${[...Array(8)].map((_,i)=>{const a=(i+.5)/8*Math.PI*2;return (px+Math.cos(a)*r).toFixed(1)+','+(py+Math.sin(a)*r).toFixed(1)}).join(' ')}" fill="${col}" stroke="#5a3a10" stroke-width="1.1"/><circle cx="${px}" cy="${py}" r="${r*.3}" fill="#c9a54a"/>`:`<circle cx="${px}" cy="${py}" r="${r}" fill="${col}" stroke="#2a3a5a" stroke-width="1.1"/><circle cx="${px}" cy="${py}" r="${r*.35}" fill="#7d4a8a"/>`};
+const pf=(x,y,rot)=>{const [a,b]=pj(...LL(x,y));return `<g transform="rotate(${rot||0} ${a} ${b})"><path d="M${a-9},${b} L${a+9},${b} M${a-7},${b+1} L${a-7},${b-6} M${a},${b+1} L${a},${b-7} M${a+7},${b+1} L${a+7},${b-6} M${a-10},${b-6} L${a+10},${b-6}" stroke="#b4271c" stroke-width="2" fill="none"/></g>`};
+MAPS.jsh=[{k:'js-plan',name:'景山',b:[39.92745,39.92065,116.39393,116.39999],title:'景山（今景山公园）',km:{t:'约 50 米',lon:.05/85.3},draw(id){let g='';const INK='#2a2522',RED='#8a2a1d';
+ /* forbidden city north edge */
+ g+=wall3d([LL(-40,-118),LL(480,-118)],{closed:false,h:4});
+ g+=`<path d="${wob(pl([LL(-40,-88),LL(480,-88)]),.6,false,9)}" stroke="#7ea9a8" stroke-width="10" fill="none" opacity=".8"/>`+tx('筒子河',40,-96,10,'#4f7f7e');
+ g+=hallB(...LL(222,-122),30,14,{dbl:true})+tx('神武门 · 紫禁城',222,-145,12,RED);
+ g+=`<path d="${wob(pl([LL(-40,-28),LL(480,-28)]),.6,false,9)}" stroke="#cfc8b8" stroke-width="9" fill="none" opacity=".7"/>`+tx('景山前街（今）',40,-24,10,'#5d5b57');
+ g+=F('北上门',`<path d="${wob(pl(rq(205,-50,239,-38)),.4,true,5)}" fill="none" stroke="#8a2a1d" stroke-width="1.3" stroke-dasharray="3 2"/>`+tx('北上门（已拆）',255,-48,10,RED,'start'));
+ /* park wall and trees */
+ g+=`<path d="${wob(pl(rq(0,0,440,530)),.8,true,8)}" fill="#e9e2cf" stroke="none"/>`;
+ g+=trees(8,8,432,360,360);
+ g+=F('景山',contour(222,150,205,118,'#8d8a80',1.2,'#d7dcc0')+contour(222,152,165,92,'#8d8a80',1)+contour(222,156,120,66,'#8d8a80',1)+contour(222,160,70,40,'#8d8a80',1)+trees(30,50,414,250,220,(x,y)=>((x-222)/200)**2+((y-150)/115)**2<1));
+ g+=wall3d(rq(0,0,440,530),{h:3.5,w:3});
+ g+=F('中轴线',`<path d="${wob(pl([LL(222,-160),LL(222,555)]),.3,false,10)}" stroke="#e0b23a" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/>`+tx('北京中轴线',232,300,11,'#8a5a20','start'));
+ /* five pavilions */
+ g+=F('万春亭',pav(222,170,'sq','#e0b23a',9));
+ g+=F('观妙亭',pav(304,148,'oct','#6f9a5a',6.5))+F('辑芳亭',pav(151,143,'oct','#6f9a5a',6.5));
+ g+=F('周赏亭',pav(377,136,'ci','#3f86a6',5.5))+F('富览亭',pav(65,136,'ci','#3f86a6',5.5));
+ g+=F('绮望楼',hb(222,64,30,16,{dbl:true}));
+ g+=F('景山门',hb(222,2,22,10));
+ g+=F('崇祯自缢处',(()=>{const [a,b]=pj(...LL(352,100));return `<circle cx="${a}" cy="${b}" r="4" fill="#3f5f30"/><path d="M${a+6},${b+2} l4,-10 l4,10 z" fill="#5d5b57"/>`})());
+ /* shouhuang */
+ const cbx=(x0,y0,x1,y1,col)=>{const [a,b]=LL(x0,y0),[c,d]=LL(x1,y1);return courtB(a,c,b,d,col)};
+ g+=trees(8,370,140,525,40)+trees(300,400,432,525,30);
+ g+=F('寿皇殿',cbx(151,381,294,523,'#ece3cf')+wall3d(rq(151,381,294,523),{h:2.5,w:2.5})+hb(222,505,60,24,{dbl:true})+hb(185,505,12,14)+hb(259,505,12,14)+hb(175,465,12,26)+hb(269,465,12,26)+hb(222,445,34,12)+hb(222,383,24,8)+pf(222,360)+pf(166,375,90)+pf(278,375,90));
+ g+=F('观德殿',cbx(330,355,410,400,'#ece3cf')+hb(372,388,30,14)+hb(320,450,22,12));
+ g+=tx('寿皇殿',222,528-26,12,INK)+tx('寿皇门',222,452,10,'#5d5b57')+tx('三座牌楼',222,345,10,'#5d5b57')+tx('观德殿 · 永思殿',372,410,10,'#5d5b57');
+ g+=tx('万春亭',222,190,13,INK)+tx('观妙亭',304,163,11,INK)+tx('辑芳亭',151,158,11,INK)+tx('周赏亭',377,151,11,INK)+tx('富览亭',65,151,11,INK);
+ g+=tx('绮望楼',266,60,11,INK,'start')+tx('景山门',250,4,11,INK,'start');
+ g+=tx('崇祯自缢处',360,88,10,RED,'start');
+ g+=tx('景山 · 五峰并列，中峰最高',222,282,13,'#3f5f30');
+ g+=tx('北墙（地安门内大街）',222,545,10,'#5d5b57');
+ return g}}];
+}
 function phCr(k){const p=PH[k];return `<span class="cr">摄影：${esc(p.by)} · ${esc(p.lic)} · <a href="${CM}${encodeURIComponent(p.f)}" target="_blank" rel="noopener">维基共享资源</a></span>`}
 function phFig(k,cls){const p=PH[k];return `<figure${cls?` class="${cls}"`:''}><img src="img/${k}.jpg" alt="${esc(p.c)}" loading="lazy" data-ph="${k}"><figcaption>${esc(p.c)}${phCr(k)}</figcaption></figure>`}
 const lbx=document.createElement('div');lbx.id='lbx';lbx.setAttribute('role','dialog');document.body.appendChild(lbx);
@@ -999,7 +1206,8 @@ function pickR(r){const ns=r.split('|').filter(n=>(INFO[cur]||{})[n]);if(!ns.len
  panel.querySelectorAll('.pill[data-r]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.r===r));
  const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=ns.map(n=>{const info=INFO[cur][n];return `<b>${esc(n)}</b><div><span class="tg">古时</span>${esc(info.t)}</div><div><span class="tg">今天</span>${esc(info.n)}</div><div><span class="tg">意义</span>${esc(info.m)}</div>${PHK[n]?phFig(PHK[n],'tph'):''}`}).join('<div class="sep"></div>')+(PIAN.includes(EI[cur])&&LISTS[cur]&&LISTS[cur].some(x=>x[2]===r)?'<div class="soonx">这一处的详细介绍待续。</div>':'')}}
 
-chips.innerHTML=E.map(e=>`<button class="chip" data-e="${e.id}" style="--c:${e.c}" aria-pressed="false">${esc(e.id==='pre'?'总览':e.n)}${e.y?`<small>${esc(e.y)}</small>`:''}</button>`).join('');
+const CH_ERA=E.map(e=>`<button class="chip" data-e="${e.id}" style="--c:${e.c}" aria-pressed="false">${esc(e.id==='pre'?'总览':e.n)}${e.y?`<small>${esc(e.y)}</small>`:''}</button>`).join('');
+let chMode='';function setChips(m){if(m===chMode)return;chMode=m;chips.classList.toggle('pmode',m==='p');chips.innerHTML=m==='p'?`<div class="chhd"><b>旧城分片导览</b><button class="chip home" data-e="pre" style="--c:#5d5b57">← 回首页 · 历史沿革</button></div>`+PALL.map((n,k)=>{const p=PIAN.find(x=>x.n===n);return p?`<button class="chip" data-e="${p.id}" style="--c:${p.c}" aria-pressed="false">${k+1}. ${esc(n)}</button>`:`<button class="chip" disabled title="待续">${k+1}. ${esc(n)}</button>`}).join(''):CH_ERA}
 const PALL=['皇城','皇城外东片','皇城外西片','内城南片（一）','内城南片（二）','内城北片（一）','内城北片（二）','内城东片（一）','内城东片（二）','内城西片（一）','内城西片（二）','前门外西片','前门外东片','外城南片','外城西片','外城东片'];
 const pgrid=document.getElementById('pgrid');
 pgrid.innerHTML=PALL.map((n,k)=>{const p=PIAN.find(x=>x.n===n);return p?`<button class="pc" data-e="${p.id}" style="--c:${p.c}" aria-pressed="false">${k+1}. ${esc(n)}<small>${esc(p.cnt||'')}</small></button>`:`<button class="pc" disabled>${k+1}. ${esc(n)}<small>待续</small></button>`}).join('');
@@ -1007,7 +1215,7 @@ pgrid.addEventListener('click',ev=>{const b=ev.target.closest('.pc');if(!b||b.di
 chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)setEra(b.dataset.e)});
 let cur='pre';
 function setEra(id,nopush){if(!EI[id])id='pre';if(!nopush&&id!==cur)history.pushState({id},'',id==='pre'?location.pathname+location.search:'#'+id);cur=id;const e=EI[id],isS=SITES.includes(e),isP=PIAN.includes(e),L=isP?PIAN:E,i=L.indexOf(e);pgrid.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===(isS?e.parent:id)));if(isS)window.scrollTo({top:document.querySelector('.grid').offsetTop-10,behavior:'smooth'});
- chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===id));
+ setChips(isS||isP?'p':'e');chips.querySelectorAll('.chip[data-e]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===(isS?e.parent:id)));
  const show=id==='pre'||['ming','qing','qm','mg'].includes(id)&&false?null:id;
  svg.querySelectorAll('.old').forEach(g=>g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id||(id==='liao'&&g.dataset.e==='tang'))));
  svg.querySelectorAll('.site').forEach(g=>{g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id));g.classList.remove('hl')});
