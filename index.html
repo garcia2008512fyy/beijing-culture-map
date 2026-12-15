@@ -52,6 +52,7 @@ svg{display:block;width:100%;height:auto}svg[hidden]{display:none}
 .pill:hover,.pill[aria-pressed=true]{background:var(--c);color:#fff}
 .tip{margin-top:10px;font-size:15px;line-height:1.7;display:none;background:var(--bg);border-left:4px solid var(--gold);padding:8px 12px}
 .tip.on{display:block}
+.blist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.blist .pill{width:100%;text-align:left;min-height:40px}.blist b{display:inline-block;min-width:1.6em;color:var(--c)}.blist .pill[aria-pressed=true] b,.blist .pill:hover b{color:#fff}.tip .sep{border-top:1px dashed var(--brick);margin:8px 0}
 /* map */
 .site{cursor:pointer}
 .site .lb{font:22px "Ma Shan Zheng",serif;fill:#2a2522;paint-order:stroke;stroke:#efe4c9;stroke-width:4px;stroke-linejoin:round}
@@ -176,10 +177,10 @@ const H={
 };
 
 const PIAN=[
-{id:'hc',n:'皇城',y:'书 p49–140',c:'#9c2f22',title:'一道红墙里的城中之城',
+{id:'hc',n:'皇城',y:'',cnt:'35 处古建筑',c:'#9c2f22',title:'一道红墙里的城中之城',
  lead:'紫禁城外面，还有一座城。它曾是天下最森严的禁地，后来红墙一段段倒下，禁地里长出了胡同、学校和一场新文化运动。',
  body:['在明清北京内城的正中，有一圈周长约 11 公里的红墙，墙高约 6 米，顶上铺着黄琉璃瓦，这就是皇城。它东到今天的东黄城根，西到西黄城根和府右街，南起长安街，北到平安大街，大约 6.8 平方公里，是整座北京城的十分之一。墙里是皇家禁地，“民间不得出入”。','皇城开四座门。正门是天安门，明代叫承天门，取“承天启运、受命于天”的意思；北门地安门，明代叫北安门。一南一北，两座门之间就是皇城的中轴线。东安门、西安门都只是单层门殿，远不及天安门宏伟。进了天安门，是一模一样的端门，再往北，午门像一只张开双臂的巨兽，那就是紫禁城。','紫禁城并不在皇城的正中，而是偏向东南。天安门和午门之间的御道两旁，东边是太庙，西边是社稷坛，正合《考工记》“左祖右社”：太庙以巍峨的大殿为中心，社稷坛以低矮空旷的方坛为中心，一实一虚。紫禁城北面是景山，用挖护城河的土堆成，正压在元朝皇宫后殿的旧址上，是镇压前朝“王气”的“镇山”。紫禁城西面，是一池碧水的西苑，就是今天的北海和中南海，皇城里最大的园林。','如果你站在地图上看，会发现皇城西南角缺了一块。原来那里有两座金元时期留下来的庆寿寺双塔，修皇城时绕开了它们。这两座塔一直立到 1950 年代，拓宽长安街时才被拆除。一道城墙的形状，就这样被两座更老的塔改变了。','明代的皇城里，除了宫殿和园林，大部分地方是宦官的二十四衙门、宫廷作坊和仓库，东南角还有一片“南内”，明英宗曾被软禁在那里。清朝裁撤了二十四衙门，皇城东北和西苑以西的大片地方变成了寺庙和胡同民居。南内只留下皇史宬、缎库和一座喇嘛庙，就是今天的普度寺。到了清代，皇城的墙和门都还在，可禁地早已名存实亡，墙内是一派四合院密布的市井气象。','民国以后，皇城被彻底打开了。紫禁城东西两侧开出了南北池子、南北长街两条大街；东、西、北三面城墙几乎全被拆光，城砖拿去把玉河的明沟砌成暗渠，上面铺成马路，就是今天的南、北河沿大街。“红墙黄瓦玉河柳”，这幅明清北京最美的风景，从此只能在诗里读到了。','可皇城并没有死去，它换了一种活法。光绪二十四年（1898），京师大学堂在马神庙的公主府里开学；二十年后，北大红楼在沙滩落成。1918 年，一个叫毛泽东的湖南青年住进了三眼井边的小屋，在红楼里当图书馆助理员；附近箭杆胡同的小院里，陈独秀正在编《新青年》。1919 年 5 月 4 日，学生的队伍从红楼出发。曾经的帝王禁地，成了新思想出发的地方。'],
- after:'皇城一片收录的古建筑共 35 处。地图分成三张：“皇城全图”看整体格局和南部的建筑，“西北片”是北海周边、府右街和北长街，“东北片”是沙滩和北池子。',
+ after:'书里皇城一片收录了 35 处古建筑，下面按书中顺序全部列出，点一处就在地图上找到它。地图分成三张：“皇城全图”看整体格局和南部的建筑，“西北片”是北海周边、府右街和北长街，“东北片”是沙滩和北池子。',
  sites:[],view:'city'}
 ];
 
@@ -327,7 +328,7 @@ jin:{
 };
 /* projection: bounds [latN,latS,lonW,lonE] */
 function mkP(b,W=640){const k=Math.cos((b[0]+b[1])/2*Math.PI/180);const H=Math.round(W*(b[0]-b[1])/((b[3]-b[2])*k));return {W,H,pj:(la,lo)=>[(lo-b[2])/(b[3]-b[2])*W,(b[0]-la)/(b[0]-b[1])*H]}}
-let P0,CB;const pj=(la,lo)=>P0.pj(la,lo),pl=a=>a.map(([la,lo])=>pj(la,lo));
+let P0,CB,NUMS={};const pj=(la,lo)=>P0.pj(la,lo),pl=a=>a.map(([la,lo])=>pj(la,lo));
 function arrowHead(a,b,col){const [x1,y1]=a,[x2,y2]=b,an=Math.atan2(y2-y1,x2-x1),L=11;return `<path d="M${x2-L*Math.cos(an-.45)},${y2-L*Math.sin(an-.45)} L${x2},${y2} L${x2-L*Math.cos(an+.45)},${y2-L*Math.sin(an+.45)}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`}
 function route(pts,col,dash='8 5',w=2.4){const P=pl(pts);return `<path d="${wob(P,1.2,false,10)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`+arrowHead(P[P.length-2],P[P.length-1],col)}
 function range(pts,out,size=15,gap=19){const P=pl(pts);let g='';for(let i=0;i<P.length-1;i++){const [x0,y0]=P[i],[x1,y1]=P[i+1],L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.round(L/gap)),nx=-(y1-y0)/L*out,ny=(x1-x0)/L*out;
@@ -335,7 +336,7 @@ function range(pts,out,size=15,gap=19){const P=pl(pts);let g='';for(let i=0;i<P.
 function river(pts,w=5,amp=2.2){const P=pl(pts);return `<path d="${wob(P,amp,false,10)}" fill="none" stroke="#7ea9a8" stroke-width="${w}" stroke-linecap="round" opacity=".8"/><path d="${wob(P,amp*.7,false,10)}" fill="none" stroke="#4f7f7e" stroke-width="1.3" stroke-linecap="round"/>`}
 const T=(t,la,lo,sz,c='#5d5b57',rot=0,anchor='start')=>{const [x,y]=pj(la,lo);return `<text class="lbl" x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${sz}" fill="${c}" text-anchor="${anchor}" ${rot?`transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})"`:''}>${t}</text>`};
 const F=(n,inner)=>`<g class="rf" data-r="${n}" tabindex="0" role="button" aria-label="${n}">${inner}</g>`;
-function pt(n,la,lo,{r=5,col='#2a2522',lab=n,sz=17,dx=9,dy=6,anchor='start'}={}){const [x,y]=pj(la,lo);return F(n,`<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col}" stroke="#efe4c9" stroke-width="1.5"/><text class="lb" x="${(x+(anchor==='end'?-dx:dx)).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${anchor}" style="font-size:${sz}px">${lab}</text>`)}
+function pt(n,la,lo,{r=5,col='#2a2522',lab=n,sz=17,dx=9,dy=6,anchor='start'}={}){const [x,y]=pj(la,lo);if(NUMS[n])lab=NUMS[n]+' '+lab;return F(n,`<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col}" stroke="#efe4c9" stroke-width="1.5"/><text class="lb" x="${(x+(anchor==='end'?-dx:dx)).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${anchor}" style="font-size:${sz}px">${lab}</text>`)}
 function rectLL(n,la0,la1,lo0,lo1,{col='#2a2522',fill='none',fo=.15,w=2.4,dash='',amp=1.2,lab='',lsz=18,lla,llo}={}){const p=pl([[la1,lo0],[la1,lo1],[la0,lo1],[la0,lo0]]);const d=wob(p,amp,true,8);return F(n,`<path d="${d}" fill="${fill}" fill-opacity="${fo}" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linecap="round"/>`+(lab?T(lab,lla??la1,llo??lo0,lsz,col):''))}
 function frame(id,title,scale){const {W,H}=P0;return `<defs><filter id="pp${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .2  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
  <filter id="ww${id}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="12" result="d"/><feGaussianBlur in="d" stdDeviation="1.5"/></filter>
@@ -674,6 +675,9 @@ INFO.hc={
 '凝和庙':I('雍正八年（1730）建，祭祀云神，俗称云神庙。','北池子大街 46 号，现为北池子小学。','皇城里专门为天气修的庙。'),
 '陈独秀旧居':I('1917 年陈独秀任北大文科学长，住在这里，《新青年》编辑部也设在这个小院。','箭杆胡同 20 号，已修缮开放。','一个小院，编出了改变中国思想的一本杂志。')};
 function boxLL(la0,la1,lo0,lo1,{col='#2a2522',fill='none',fo=.15,w=2,dash=''}={}){const d=wob(pl([[la1,lo0],[la1,lo1],[la0,lo1],[la0,lo0]]),1.2,true,8);return `<path d="${d}" fill="${fill}" fill-opacity="${fo}" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`}
+const HC_LIST=[[1,'故宫（紫禁城）','故宫'],[2,'天安门','天安门'],[3,'太庙、社稷坛','太庙|社稷坛'],[4,'景山','景山'],[5,'北海、团城','北海|团城'],[6,'中南海','中南海'],[7,'大高玄殿','大高玄殿'],[8,'西什库教堂（北堂）','西什库教堂'],[9,'北京水准原点旧址','北京水准原点旧址'],[10,'北平图书馆旧址','北平图书馆旧址'],[11,'盛新中学与佑贞女中旧址','盛新中学与佑贞女中旧址'],[12,'恭俭冰窖','恭俭冰窖'],[13,'雪池冰窖','雪池冰窖'],[14,'永佑庙','永佑庙'],[15,'张自忠故居','张自忠故居'],[16,'万寿兴隆寺','万寿兴隆寺'],[17,'福佑寺','福佑寺'],[18,'昭显庙','昭显庙'],[19,'升平署戏楼','升平署戏楼'],[20,'皇城墙遗址','皇城墙遗址'],[21,'毛主席故居','毛主席故居'],[22,'吉安所遗址','吉安所'],[23,'嵩祝寺、智珠寺','嵩祝寺与智珠寺'],[24,'京师大学堂建筑遗存','京师大学堂'],[25,'北京大学地质馆旧址','北京大学地质馆旧址'],[26,'北京大学女生宿舍旧址','北京大学女生宿舍旧址'],[27,'孑民堂','孑民堂'],[28,'北京大学红楼','北大红楼'],[29,'宣仁庙（风神庙）','宣仁庙'],[30,'凝和庙（云神庙）','凝和庙'],[31,'陈独秀旧居','陈独秀旧居'],[32,'军调部1946年中共代表团驻地（翠明庄）','翠明庄'],[33,'普度寺大殿','普度寺大殿'],[34,'皇史宬','皇史宬'],[35,'普胜寺（欧美同学会）','普胜寺']];
+const LISTS={hc:HC_LIST};
+const HC_NUM={};HC_LIST.forEach(([k,,r])=>r.split('|').forEach(n=>HC_NUM[n]=k));
 const HC_WALL=[[39.9335,116.3750],[39.9335,116.4100],[39.9070,116.4100],[39.9070,116.4010],[39.9056,116.4010],[39.9056,116.3995],[39.9022,116.3995],[39.9022,116.3955],[39.9056,116.3955],[39.9056,116.3940],[39.9070,116.3940],[39.9070,116.3800],[39.9175,116.3800],[39.9175,116.3750]];
 const ZJC=[[39.9212,116.3926],[39.9212,116.4014],[39.9125,116.4014],[39.9125,116.3926]];
 /* hand-drawn oblique wall: dark south face + red body + yellow tile cap */
@@ -700,20 +704,20 @@ MAPS.hc=[
  g+=boxLL(39.914,39.934,116.3735,116.3985,{col:'#5d5b57',w:1.2,dash:'3 5'})+T('西北片 ▸ 见下一张图',39.9148,116.3742,12,'#5d5b57');
  g+=boxLL(39.915,39.932,116.3995,116.4135,{col:'#5d5b57',w:1.2,dash:'3 5'})+T('东北片 ▸',39.9158,116.4128,12,'#5d5b57',0,'end');
  /* palace */
- g+=F('故宫',`<path d="${wob(pl(ZJC),1,true,8)}" fill="${RED}" fill-opacity=".16" stroke="none"/>`+zjc()+T('故宫',39.9175,116.3970,17,'#8a2a1d',0,'middle')+T('（紫禁城）',39.9160,116.3970,12,'#8a2a1d',0,'middle'));
+ g+=F('故宫',`<path d="${wob(pl(ZJC),1,true,8)}" fill="${RED}" fill-opacity=".16" stroke="none"/>`+zjc()+T('1 故宫',39.9175,116.3970,17,'#8a2a1d',0,'middle')+T('（紫禁城）',39.9160,116.3970,12,'#8a2a1d',0,'middle'));
  g+=F('午门',tower(...pj(39.9128,116.3970),.9));
  g+=T('午门',39.9140,116.3985,12,'#8a2a1d');
- g+=F('景山',hill(...pj(39.9258,116.3968),10)+hill(...pj(39.9254,116.3948),6)+hill(...pj(39.9254,116.3988),6))+T('景山',39.9278,116.3968,15,INK,0,'middle');
- g+=F('北海',T('北海',39.9300,116.3840,15,'#2f5a58',0,'middle')+`<g>${hill(...pj(39.9254,116.3888),6)}</g>`);
- g+=F('团城',`<circle cx="${pj(39.9218,116.3893)[0]}" cy="${pj(39.9218,116.3893)[1]}" r="5" fill="#c9cfb4" stroke="${INK}" stroke-width="1.3"/>`)+T('团城',39.9212,116.3902,12,INK);
- g+=F('中南海',T('中海',39.9165,116.3832,13,'#2f5a58',0,'end')+T('南海',39.9085,116.3815,13,'#2f5a58',0,'end'));
+ g+=F('景山',hill(...pj(39.9258,116.3968),10)+hill(...pj(39.9254,116.3948),6)+hill(...pj(39.9254,116.3988),6))+T('4 景山',39.9278,116.3968,15,INK,0,'middle');
+ g+=F('北海',T('5 北海',39.9300,116.3840,15,'#2f5a58',0,'middle')+`<g>${hill(...pj(39.9254,116.3888),6)}</g>`);
+ g+=F('团城',`<circle cx="${pj(39.9218,116.3893)[0]}" cy="${pj(39.9218,116.3893)[1]}" r="5" fill="#c9cfb4" stroke="${INK}" stroke-width="1.3"/>`)+T('5 团城',39.9212,116.3902,12,INK);
+ g+=F('中南海',T('6 中海',39.9165,116.3832,13,'#2f5a58',0,'end')+T('6 南海',39.9085,116.3815,13,'#2f5a58',0,'end'));
  g+=pt('大高玄殿',39.9228,116.3930,{r:4,col:RED,sz:13,anchor:'end',dx:7,dy:-4});
- g+=rectLL('太庙',39.9081,39.9117,116.3990,116.4036,{col:'#2c6e6a',fill:'#2c6e6a',fo:.18,w:1.8,lab:'太庙',lsz:13,lla:39.9093,llo:116.3998});
- g+=rectLL('社稷坛',39.9081,39.9117,116.3910,116.3955,{col:'#2c6e6a',fill:'#2c6e6a',fo:.18,w:1.8,lab:'社稷坛',lsz:13,lla:39.9093,llo:116.3918});
+ g+=rectLL('太庙',39.9081,39.9117,116.3990,116.4036,{col:'#2c6e6a',fill:'#2c6e6a',fo:.18,w:1.8,lab:'3 太庙',lsz:13,lla:39.9093,llo:116.3998});
+ g+=rectLL('社稷坛',39.9081,39.9117,116.3910,116.3955,{col:'#2c6e6a',fill:'#2c6e6a',fo:.18,w:1.8,lab:'3 社稷坛',lsz:13,lla:39.9093,llo:116.3918});
  g+=F('端门',tower(...pj(39.9097,116.3975),.75));
  g+=F('中轴',`<path d="${wob(pl([[39.9065,116.3975],[39.9343,116.3960]]),.6,false,10)}" stroke="#c98a12" stroke-width="1.8" stroke-dasharray="2 6" fill="none"/>`);
  /* gates */
- const gate=(n,la,lo,anchor,dx,dy)=>{const [x,y]=pj(la,lo);return F(n,tower(x,y-3,1)+`<text class="lbl" x="${x+dx}" y="${y+dy}" font-size="15" fill="#8a2a1d" text-anchor="${anchor}">${n}</text>`)};
+ const gate=(n,la,lo,anchor,dx,dy)=>{const [x,y]=pj(la,lo);return F(n,tower(x,y-3,1)+`<text class="lbl" x="${x+dx}" y="${y+dy}" font-size="15" fill="#8a2a1d" text-anchor="${anchor}">${HC_NUM[n]?HC_NUM[n]+' '+n:n}</text>`)};
  g+=gate('天安门',39.9070,116.3975,'start',10,12)+gate('地安门',39.9335,116.3962,'middle',0,-12)+gate('东安门',39.9145,116.4100,'start',10,5)+gate('西安门',39.9250,116.3750,'end',-10,5);
  g+=T('端门',39.9100,116.3982,11,'#8a2a1d');
  g+=F('T字形广场',(()=>{const [x,y]=pj(39.9022,116.3975);return tower(x,y-3,.9)})()+T('大明门（清称大清门）',39.9008,116.3975,13,'#8a2a1d',0,'middle')+T('千步廊',39.9040,116.3990,11,'#8a2a1d')+T('长安左门',39.9047,116.4012,11,'#8a2a1d')+T('长安右门',39.9047,116.3938,11,'#8a2a1d',0,'end'));
@@ -725,7 +729,7 @@ MAPS.hc=[
  g+=pt('皇史宬',39.9097,116.4045,{r:4,col:INK,sz:12,dx:6,dy:-4});
  g+=pt('普胜寺',39.9122,116.4088,{r:4,col:INK,sz:12,anchor:'end',dx:6,dy:-3});
  g+=pt('翠明庄',39.9082,116.4092,{r:4,col:INK,sz:12,dx:6,dy:12});
- g+=F('皇城墙遗址',`<path d="${wob(pl([[39.9085,116.4103],[39.9325,116.4103]]),.6,false,9)}" stroke="#b4271c" stroke-width="6" opacity=".28" fill="none"/>`)+T('皇城根遗址公园',39.9235,116.4112,12,'#8a2a1d',90);
+ g+=F('皇城墙遗址',`<path d="${wob(pl([[39.9085,116.4103],[39.9325,116.4103]]),.6,false,9)}" stroke="#b4271c" stroke-width="6" opacity=".28" fill="none"/>`)+T('20 皇城墙遗址',39.9285,116.4112,12,'#8a2a1d',90);
  g+=T('南北池子',39.9165,116.4048,11,'#5d5b57',90)+T('南北长街',39.9165,116.3898,11,'#5d5b57',90);
  g+=F('玉河',T('玉河（今南北河沿）',39.9318,116.4040,12,'#2f5a58',0,'middle'));
  g+=refPt('长安街',39.9052,116.3850);
@@ -769,7 +773,7 @@ MAPS.hc=[
  g+=T('五四大街 →',39.9236,116.4125,12,'#5d5b57',0,'end');
  return g}}];
 const mapbox=document.querySelector('.paper');const mtog=document.getElementById('mtog');const built={};
-function getMap(m){if(built[m.k])return built[m.k];P0=mkP(m.b);CB=m.b;seed=m.k.length*97+13;const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
+function getMap(m){if(built[m.k])return built[m.k];P0=mkP(m.b);CB=m.b;NUMS=m.k.startsWith('hc')?HC_NUM:{};seed=m.k.length*97+13;const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
  el.setAttribute('viewBox',`0 0 ${P0.W} ${P0.H}`);el.setAttribute('role','img');el.setAttribute('aria-label',m.title);el.classList.add('cmap');
  el.innerHTML=frame(m.k,m.title)+m.draw(m.k)+tail(m.title,m.km);
  el.addEventListener('click',ev=>{const g=ev.target.closest('[data-r]');if(g)pickR(g.dataset.r)});
@@ -784,20 +788,20 @@ function setupMaps(id,col){const ms=MAPS[id]||[];mtog.hidden=!ms.length;
  showMap(ms.length?ms[0].k:'city')}
 mtog.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)showMap(b.dataset.m)});
 function findMapFor(n){return (MAPS[cur]||[]).find(m=>{const el=getMap(m);return el.querySelector(`[data-r="${CSS.escape(n)}"]`)})}
-function pickR(n){const info=(INFO[cur]||{})[n];if(!info)return;
+function pickR(r){const ns=r.split('|').filter(n=>(INFO[cur]||{})[n]);if(!ns.length)return;const n=ns[0];
  const cm=mapbox.querySelector('.cmap:not([hidden])');if(!cm||!cm.querySelector(`[data-r="${CSS.escape(n)}"]`)){const m=findMapFor(n);if(m)showMap(m.k)}
- mapbox.querySelectorAll('.cmap [data-r]').forEach(g=>g.classList.toggle('hl',g.dataset.r===n));
- panel.querySelectorAll('.pill[data-r]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.r===n));
- const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=`<b>${esc(n)}</b><div><span class="tg">古时</span>${esc(info.t)}</div><div><span class="tg">今天</span>${esc(info.n)}</div><div><span class="tg">意义</span>${esc(info.m)}</div>`}}
+ mapbox.querySelectorAll('.cmap [data-r]').forEach(g=>g.classList.toggle('hl',ns.includes(g.dataset.r)));
+ panel.querySelectorAll('.pill[data-r]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.r===r));
+ const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=ns.map(n=>{const info=INFO[cur][n];return `<b>${esc(n)}</b><div><span class="tg">古时</span>${esc(info.t)}</div><div><span class="tg">今天</span>${esc(info.n)}</div><div><span class="tg">意义</span>${esc(info.m)}</div>`}).join('<div class="sep"></div>')}}
 
 chips.innerHTML=E.map(e=>`<button class="chip" data-e="${e.id}" style="--c:${e.c}" aria-pressed="false">${esc(e.id==='pre'?'总览':e.n)}${e.y?`<small>${esc(e.y)}</small>`:''}</button>`).join('');
 const PALL=['皇城','皇城外东片','皇城外西片','内城南片（一）','内城南片（二）','内城北片（一）','内城北片（二）','内城东片（一）','内城东片（二）','内城西片（一）','内城西片（二）','前门外西片','前门外东片','外城南片','外城西片','外城东片'];
 const pgrid=document.getElementById('pgrid');
-pgrid.innerHTML=PALL.map((n,k)=>{const p=PIAN.find(x=>x.n===n);return p?`<button class="pc" data-e="${p.id}" style="--c:${p.c}" aria-pressed="false">${k+1}. ${esc(n)}<small>${esc(p.y)}</small></button>`:`<button class="pc" disabled>${k+1}. ${esc(n)}<small>待续</small></button>`}).join('');
+pgrid.innerHTML=PALL.map((n,k)=>{const p=PIAN.find(x=>x.n===n);return p?`<button class="pc" data-e="${p.id}" style="--c:${p.c}" aria-pressed="false">${k+1}. ${esc(n)}<small>${esc(p.cnt||'')}</small></button>`:`<button class="pc" disabled>${k+1}. ${esc(n)}<small>待续</small></button>`}).join('');
 pgrid.addEventListener('click',ev=>{const b=ev.target.closest('.pc');if(!b||b.disabled)return;setEra(b.dataset.e);document.querySelector('.grid').scrollIntoView({behavior:'smooth',block:'start'})});
 chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)setEra(b.dataset.e)});
 let cur='pre';
-function setEra(id){cur=id;const e=EI[id],isP=PIAN.includes(e),L=isP?PIAN:E,i=L.indexOf(e);pgrid.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===id));
+function setEra(id,nopush){if(!EI[id])id='pre';if(!nopush&&id!==cur)history.pushState({id},'',id==='pre'?location.pathname+location.search:'#'+id);cur=id;const e=EI[id],isP=PIAN.includes(e),L=isP?PIAN:E,i=L.indexOf(e);pgrid.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===id));
  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===id));
  const show=id==='pre'||['ming','qing','qm','mg'].includes(id)&&false?null:id;
  svg.querySelectorAll('.old').forEach(g=>g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id||(id==='liao'&&g.dataset.e==='tang'))));
@@ -805,7 +809,7 @@ function setEra(id){cur=id;const e=EI[id],isP=PIAN.includes(e),L=isP?PIAN:E,i=L.
  panel.style.setProperty('--c',e.c);svg.classList.toggle('all',id==='pre');setupMaps(id,e.c);
  panel.innerHTML=`<div class="no">${isP?'旧城分片导览 · 第 '+(i+1)+' 片 · '+esc(e.n):i?'第 '+i+' 章 · '+esc(e.n):'序章'}</div><h2>${esc(e.title)}</h2>${e.y?`<div class="yr">${esc(e.y)}</div>`:''}
  <p class="lead">${esc(e.lead)}</p>${e.body.map(b=>`<p>${esc(b)}</p>`).join('')}${e.quote?`<p class="q">${esc(e.quote)}</p>`:''}${e.after?`<p>${esc(e.after)}</p>`:''}
- ${INFO[e.id]?`<div class="left"><h3>提到的地方（点一点，看古今对比）</h3><div class="pills">${Object.keys(INFO[e.id]).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:e.sites.length?`<div class="left"><h3>在地图上找</h3><div class="pills">${e.sites.map(n=>`<button class="pill" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:''}
+ ${LISTS[e.id]?`<div class="left"><h3>本片 ${LISTS[e.id].length} 处古建筑（按书中顺序，点一点看古今对比）</h3><ol class="blist">${LISTS[e.id].map(([k,nm,r])=>`<li><button class="pill" data-r="${esc(r)}" aria-pressed="false"><b>${k}</b> ${esc(nm)}</button></li>`).join('')}</ol><h3 style="margin-top:14px">图上其他地方</h3><div class="pills">${Object.keys(INFO[e.id]).filter(n=>!LISTS[e.id].some(x=>x[2].split('|').includes(n))).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:INFO[e.id]?`<div class="left"><h3>提到的地方（点一点，看古今对比）</h3><div class="pills">${Object.keys(INFO[e.id]).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:e.sites.length?`<div class="left"><h3>在地图上找</h3><div class="pills">${e.sites.map(n=>`<button class="pill" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:''}
  ${i<L.length-1?`<p><button class="pill" data-next="${L[i+1].id}" style="--c:${L[i+1].c}">${isP?'下一片':'下一章'}：${esc(L[i+1].n)} →</button></p>`:isP?'':`<p><button class="pill" data-next="${PIAN[0].id}" style="--c:${PIAN[0].c}">接着看：旧城分片导览 · ${esc(PIAN[0].n)} →</button></p>`}`;
 }
 panel.addEventListener('click',ev=>{const b=ev.target.closest('.pill');if(!b)return;if(b.dataset.next){setEra(b.dataset.next);panel.scrollIntoView({behavior:'smooth',block:'start'});return}if(b.dataset.r){pickR(b.dataset.r);return}pick(b.dataset.n)});
@@ -813,7 +817,8 @@ function pick(n){showMap('city');const id=siteEra[n];if(cur!==id&&cur!=='pre')se
  svg.querySelectorAll('.site').forEach(g=>g.classList.toggle('hl',g.dataset.n===n));
  panel.querySelectorAll('.pill[data-n]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.n===n));
  const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=`<b>${esc(n)}</b>：${esc(H[n])}`}}
-setEra('pre');
+let cur0=location.hash.slice(1);cur='';setEra(EI[cur0]?cur0:'pre',true);history.replaceState({id:cur},'');
+window.addEventListener('popstate',ev=>{const id=(ev.state&&ev.state.id)||location.hash.slice(1)||'pre';setEra(id,true)});
 }
 </script>
 </body>
