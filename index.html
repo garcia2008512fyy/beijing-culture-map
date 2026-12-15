@@ -63,18 +63,23 @@ svg{display:block;width:100%;height:auto}svg[hidden]{display:none}
 .lbl{font-family:"Ma Shan Zheng",serif}
 @media(prefers-reduced-motion:reduce){.old{transition:none}}
 footer{font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;background:transparent;padding:8px 16px;font-weight:700;font-size:15px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.soon{align-self:center;font-size:13px;color:var(--mute);padding:0 6px}
 </style>
 </head>
 <body>
 <section class="band"><div class="wrap">
 <h1>北京文化地图</h1>
-<p class="lede">三千年里，北京城“搬”过好几次家：先在西南的蓟丘旁生根，一千多年后元朝在东北的湖边另起新城，明朝又把它往南推成一个“凸”字。点一个朝代，看那一段北京的故事。</p>
+<p class="lede">三千年里，北京城“搬”过好几次家：先在西南的蓟丘旁生根，一千多年后元朝在东北的湖边另起新城，明朝又把它往南推成一个“凸”字。点一个朝代，看那一段北京的故事；换到“旧城分片导览”，再一片一片走进老城里的古建筑。</p>
 <div class="links"><a href="https://claude.ai/artifact/GgBUPpvGipfP8o2RX6qhwu">北京内城九门复原图 →</a><a href="https://claude.ai/artifact/XQbPmNjyfajv2znr5DWsR2">北京胡同结构图解 →</a></div>
 <div class="grid">
  <div class="mapcol"><div class="paper"><svg id="map" viewBox="0 0 640 640" role="img" aria-label="手绘北京古城变迁图"></svg></div>
  <div class="chips" id="mtog" hidden style="margin-top:10px"></div>
  <p class="note">手绘示意图，城址和古建位置依历代城址变迁图和今天的地理位置画出，只表示大概方位。总览只标圆点，点朝代或圆点看名字。</p></div>
  <div>
+  <div class="seg" id="seg"><button data-part="his" aria-pressed="true">城的故事</button><button data-part="pian" aria-pressed="false">旧城分片导览</button></div>
   <div class="chips" id="chips"></div>
   <article class="panel" id="panel" aria-live="polite"></article>
  </div>
@@ -166,7 +171,15 @@ const H={
 '交通银行':'杨廷宝设计，现代建筑配中国传统细部，在西交民巷。'
 };
 
-const EI=Object.fromEntries(E.map(e=>[e.id,e]));
+const PIAN=[
+{id:'hc',n:'皇城',y:'书 p49–140',c:'#9c2f22',title:'一道红墙里的城中之城',
+ lead:'紫禁城外面，还有一座城。它曾是天下最森严的禁地，后来红墙一段段倒下，禁地里长出了胡同、学校和一场新文化运动。',
+ body:['在明清北京内城的正中，有一圈周长约 11 公里的红墙，墙高约 6 米，顶上铺着黄琉璃瓦，这就是皇城。它东到今天的东黄城根，西到西黄城根和府右街，南起长安街，北到平安大街，大约 6.8 平方公里，是整座北京城的十分之一。墙里是皇家禁地，“民间不得出入”。','皇城开四座门。正门是天安门，明代叫承天门，取“承天启运、受命于天”的意思；北门地安门，明代叫北安门。一南一北，两座门之间就是皇城的中轴线。东安门、西安门都只是单层门殿，远不及天安门宏伟。进了天安门，是一模一样的端门，再往北，午门像一只张开双臂的巨兽，那就是紫禁城。','紫禁城并不在皇城的正中，而是偏向东南。天安门和午门之间的御道两旁，东边是太庙，西边是社稷坛，正合《考工记》“左祖右社”：太庙以巍峨的大殿为中心，社稷坛以低矮空旷的方坛为中心，一实一虚。紫禁城北面是景山，用挖护城河的土堆成，正压在元朝皇宫后殿的旧址上，是镇压前朝“王气”的“镇山”。紫禁城西面，是一池碧水的西苑，就是今天的北海和中南海，皇城里最大的园林。','如果你站在地图上看，会发现皇城西南角缺了一块。原来那里有两座金元时期留下来的庆寿寺双塔，修皇城时绕开了它们。这两座塔一直立到 1950 年代，拓宽长安街时才被拆除。一道城墙的形状，就这样被两座更老的塔改变了。','明代的皇城里，除了宫殿和园林，大部分地方是宦官的二十四衙门、宫廷作坊和仓库，东南角还有一片“南内”，明英宗曾被软禁在那里。清朝裁撤了二十四衙门，皇城东北和西苑以西的大片地方变成了寺庙和胡同民居。南内只留下皇史宬、缎库和一座喇嘛庙，就是今天的普度寺。到了清代，皇城的墙和门都还在，可禁地早已名存实亡，墙内是一派四合院密布的市井气象。','民国以后，皇城被彻底打开了。紫禁城东西两侧开出了南北池子、南北长街两条大街；东、西、北三面城墙几乎全被拆光，城砖拿去把玉河的明沟砌成暗渠，上面铺成马路，就是今天的南、北河沿大街。“红墙黄瓦玉河柳”，这幅明清北京最美的风景，从此只能在诗里读到了。','可皇城并没有死去，它换了一种活法。光绪二十四年（1898），京师大学堂在马神庙的公主府里开学；二十年后，北大红楼在沙滩落成。1918 年，一个叫毛泽东的湖南青年住进了三眼井边的小屋，在红楼里当图书馆助理员；附近箭杆胡同的小院里，陈独秀正在编《新青年》。1919 年 5 月 4 日，学生的队伍从红楼出发。曾经的帝王禁地，成了新思想出发的地方。'],
+ after:'皇城一片收录的古建筑共 35 处。地图分成三张：“皇城全图”看整体格局和南部的建筑，“西北片”是北海周边、府右街和北长街，“东北片”是沙滩和北池子。',
+ sites:[],view:'city'}
+];
+
+const EI=Object.fromEntries([...E,...PIAN].map(e=>[e.id,e]));
 const siteEra={};E.forEach(e=>e.sites.forEach(s=>siteEra[s]=e.id));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- hand-drawn helpers ---------- */
@@ -571,7 +584,7 @@ MAPS.ming=[
  /* palaces */
  let cross='';{const a=pj(39.926,116.3925),b=pj(39.916,116.4015);cross=`<path d="M${a[0]},${a[1]} L${b[0]},${b[1]} M${b[0]},${a[1]} L${a[0]},${b[1]}" stroke="${RED}" stroke-width="1.4" opacity=".6"/>`}
  g+=rectLL('元大内',39.916,39.926,116.3925,116.4015,{col:RED,w:1.8,dash:'4 3'})+F('元大内',cross+T('元大内（铲平）',39.9275,116.4025,13,'#8a2a1d'));
- g+=rectLL('紫禁城',39.9119,39.924,116.391,116.403,{col:INK,fill:'#3e4247',fo:.22,w:2.4})+T('紫禁城 1406–1420',39.9088,116.397,14,INK,0,'middle');
+ g+=rectLL('紫禁城',39.9125,39.9212,116.3926,116.4014,{col:INK,fill:'#3e4247',fo:.22,w:2.4})+T('紫禁城 1406–1420',39.9088,116.397,14,INK,0,'middle');
  g+=F('景山',hill(...pj(39.9256,116.3968),9))+T('景山',39.9262,116.3935,13,INK,0,'end');
  g+=F('北平改北京',T('1368 改称北平 · 1403 改称北京',39.8955,116.4352,13,'#5d5b57',0,'end'));
  return g}},
@@ -593,7 +606,7 @@ MAPS.ming=[
  g+=gg;
  /* imperial city */
  g+=rectLL('皇城',39.9045,39.9335,116.3795,116.4075,{col:RED,w:2,dash:'4 4',lab:'皇城',lsz:14,lla:39.9318,llo:116.4,amp:1});
- g+=rectLL('紫禁城',39.9119,39.924,116.391,116.403,{col:RED,fill:RED,fo:.25,w:2.4,lab:'紫禁城',lsz:14,lla:39.9175,llo:116.3925});
+ g+=rectLL('紫禁城',39.9125,39.9212,116.3926,116.4014,{col:RED,fill:RED,fo:.25,w:2.4,lab:'紫禁城',lsz:14,lla:39.9175,llo:116.3925});
  g+=F('景山',hill(...pj(39.9256,116.3968),8))+T('景山',39.9275,116.4005,13,INK);
  g+=pt('太庙',39.9095,116.4015,{r:4,col:'#2c6e6a',sz:13,dx:7})+pt('社稷坛',39.9095,116.3935,{r:4,col:'#2c6e6a',sz:13,anchor:'end',dx:-7});
  /* axis */
@@ -609,6 +622,138 @@ MAPS.ming=[
  g+=pt('东南角楼',39.8995,116.4352,{r:5,col:RED,sz:13,dy:22,anchor:'end',dx:-4,lab:'东南角楼 ★'});
  g+=T('★ 今天还在的四座：正阳门城楼、箭楼，德胜门箭楼，东南角楼',39.9025,116.4325,11,'#8a2a1d',0,'end');
  return g}}];
+INFO.hc={
+'皇城':I('紫禁城外面的一圈城墙，周长约 11 公里，墙高约 6 米，红墙黄瓦。墙里是皇家禁地，“民间不得出入”，除宫苑外多是内府衙门、作坊和仓库。','东起东黄城根，西到西黄城根、府右街，南起长安街，北到平安大街，约 6.8 平方公里，是全国面积最大的历史文化保护区之一。','北京古城最精华的一块地方，也是皇家文化最集中的地方。'),
+'西南缺角':I('皇城西南角缺了一块，因为那里有金元时期留下的庆寿寺双塔，修皇城时绕了过去。','双塔在 1950 年代拓宽长安街时拆除，原址约在今电报大楼一带；缺角就是今天府右街和西黄城根南街之间的那一折。','一座城的形状，被两座更老的塔改变了。'),
+'玉河':I('从什刹海流出，经万宁桥，沿皇城东墙内侧南下。“红墙黄瓦玉河柳”是明清北京最美的景致之一。','民国时用拆下的城砖把明沟改成暗渠，上面铺成马路，就是今天的南、北河沿大街；北段近年部分恢复了河道。','河填平了，路名还记得它。'),
+'故宫':I('明清两代的皇宫，叫紫禁城。永乐十五年（1417）始建，十八年（1420）建成。南北 961 米，东西 753 米，四周有城墙和 52 米宽的护城河（筒子河）。前面是“外朝”三大殿，后面是“内廷”后三宫和东西六宫。','故宫博物院，世界文化遗产。','整座皇城、整座北京城，都是围着它排开的。'),
+'午门':I('紫禁城正门，城台呈“凹”字形，正楼两侧伸出雁翅楼，俗称“五凤楼”。地面到正脊高约 38 米，是紫禁城最高的建筑，比太和殿还高。','故宫南门，游客从这里进宫。','进宫之前，先被这座门压一下气势。'),
+'天安门':I('皇城正门，永乐十五年（1417）始建，名“承天门”。天顺元年（1457）焚毁，成化元年（1465）重建；清顺治八年（1651）重建后改称“天安门”。','天安门城楼，1949 年开国大典在这里举行，今天它的形象就在国徽正中。','从皇城的门，变成了一个国家的象征。'),
+'端门':I('天安门北面的第二道门，形制和天安门完全一样。端门到午门的御道两旁是六科值房。','故宫售票处前那座城楼。','天安门、端门、午门一重重排开，把人一步步引向宫城。'),
+'地安门':I('皇城北门，明代叫北安门，清代改称地安门，和天安门一南一北构成皇城的中轴线。','1954 年拆除，只剩地名，在地安门内外大街交口。','天安、地安，天地之间就是皇城。'),
+'东安门':I('皇城东门，面阔七间的单层门殿，远不及天安门宏伟。','已拆除。皇城根遗址公园里发掘展示了东安门和门内石桥的遗址。','皇城东边的出口，门外就是王府井。'),
+'西安门':I('皇城西门，也是单层门殿。','1950 年焚毁，只剩西安门大街的地名。','皇城西边的出口。'),
+'太庙':I('皇帝的祖庙，在天安门与午门之间御道东侧。永乐十八年（1420）建成，嘉靖二十年（1541）遭雷击焚毁，后重建。殿前古柏多在五百年以上。','劳动人民文化宫。','“左祖”，以巍峨的大殿为中心，与社稷坛一实一虚。'),
+'社稷坛':I('祭土地和五谷之神的地方，在御道西侧，与太庙相对。坛上铺五色土。','中山公园，五色土至今还在。','“右社”，以低矮的方坛为中心，空旷开阔。'),
+'景山':I('明代叫万岁山，俗称煤山，清代改称景山。用挖筒子河的土堆成，位置正压在元代皇宫后部延春阁的旧址上，意在镇压前朝“王气”，所以也是紫禁城的“镇山”。五峰并列，中峰约高 49 米。乾隆十六年（1751）在五峰上建五亭。','景山公园。万春亭是俯瞰北京中轴线的最佳地点。','明北京内城的几何中心，城里最高的地方。'),
+'北海':I('明清西苑的北部，沿袭“一池三山”的皇家园林传统。琼华岛从金代起就是离宫，白塔建于清顺治八年（1651）。','北海公园。','北京城里最老的一片皇家园林，金、元、明、清一路传下来。'),
+'团城':I('北海南门西侧的小城，元代叫圆坻，岛上有仪天殿。','北海团城，承光殿和玉瓮亭里的渎山大玉海都还在。','元大都规划的起点之一。'),
+'中南海':I('明清时和北海一起属于西苑。明代西苑正门西苑门在中海东岸，正对紫禁城西华门。民国初年袁世凯以中南海为总统府，把南海南端的宝月楼改成新华门。','党中央和国务院所在地，不开放。','从皇家园林到国家中枢。'),
+'大高玄殿':I('明清皇家道观，嘉靖二十一年（1542）始建。门前三座牌楼和两座习礼亭，隔着筒子河与紫禁城西北角楼相对，据说习礼亭是造角楼之前的“模型”。','景山前街西口，近年修缮后开放。','角楼、牌楼、景山五亭叠在一起，是老北京最美的画面之一。'),
+'皇城墙遗址':I('皇城墙高约 6 米，墙基厚 2 米，顶上铺黄琉璃瓦，墙身刷红。民国时东、西、北三面几乎全被拆除，只留南墙和西墙一小部分。','天安门两侧和长安街北侧的红墙；东边的皇城根遗址公园复建了一段北墙，标出原来的位置。','红墙一拆，皇城就从地图上消失了，只剩“黄城根”这样的地名。'),
+'升平署戏楼':I('乾隆五年（1740）在南长街南口设“南府”，让太监在这里排戏，道光七年（1827）改称升平署，掌管宫廷演戏奏乐。','北京市第一六一中学校内，戏楼院还在。','宫里的戏，是在这里排出来的。'),
+'普度寺大殿':I('明代南内（小南城）的旧址，清初改成睿亲王多尔衮的府邸，后来改为嘛哈噶喇庙，即普度寺。大殿建在高台上。','南池子大街东侧普度寺前巷，已修缮开放。','南内宫殿只剩这一座大殿，见证了明朝“夺门之变”的那片地方。'),
+'皇史宬':I('嘉靖十三年（1534）建的皇家档案库，全用砖石砌成、不用一根木头，以防火灾，存放实录、圣训和玉牒。','南池子大街 16 号，至今保存完好。','中国现存最完整的皇家档案馆。'),
+'普胜寺':I('清初建的藏传佛教寺院。民国时归欧美同学会，1910 年代起是留学归国学生聚会的地方。','南河沿大街，欧美同学会会址。','从喇嘛庙到留学生会所，皇城里的空间换了主人。'),
+'翠明庄':I('1946 年军事调处执行部（军调部）时期中共代表团的驻地。','南河沿大街 1 号，翠明庄宾馆。','国共和谈最后一段日子的见证。'),
+'西什库教堂':I('天主教北堂，原在中南海蚕池口，1888 年迁到皇城西北角的西什库。哥特式双塔高约 31 米，门前月台东西两侧却建了两座中式黄琉璃瓦碑亭。','西什库大街 33 号，北京最大的天主堂之一。','中西两种建筑，在同一座教堂前并肩而立。'),
+'北京水准原点旧址':I('1915 年建，是北京乃至华北最早的水准原点。屋里的水晶标尺“0”刻度线，就是当时北京海拔的起算高度。','西安门大街 1 号，府右街北口附近的医院院内。','北京城的“高度”，是从这间小石屋量出来的。'),
+'北平图书馆旧址':I('前身是 1909 年设立的京师图书馆。1929–1931 年在北海西墙外建成新馆，中西合璧，1931 年开放。','文津街 7 号，国家图书馆古籍馆。','皇家园林边上，长出了中国最大图书馆的前身。'),
+'盛新中学与佑贞女中旧址':I('法国天主教会办的两所中学，校舍建于 1917–1923 年，是欧洲折中主义风格的红瓦楼。','北海北门西侧，现为北海中学和北京市艺术与体育职业学校。','皇城里开始有了新式学校。'),
+'恭俭冰窖':I('清代宫廷御用冰窖，三座，半地下砖拱结构。冬天从太液池凿冰储存，夏天供宫中用。','恭俭五巷 5 号，现为私房菜馆。','皇宫夏天的“冰箱”。'),
+'雪池冰窖':I('清代官窖，原有六座，沿北海东南排列。每年腊月从太液池取冰存入。','雪池胡同 10 号，现为北海公园所用。','胡同名“雪池”，就是从冰窖来的。'),
+'永佑庙':I('雍正九年（1731）建，是皇城内的城隍庙，“皇城八庙”之一。','府右街北段，现为小学，只剩照壁和后殿。','皇城也有自己的城隍。'),
+'张自忠故居':I('抗日名将张自忠 1935–1937 年住在这里。1940 年他在湖北宜城对日作战中殉国。1948 年子女遵遗愿在此开办自忠小学。','府右街，现为北京自忠小学分校。','一座四合院，变成了一所以他名字命名的学校。'),
+'万寿兴隆寺':I('原为明代兵仗局佛堂，康熙年间改为万寿兴隆寺。清代成了出宫太监养老的地方，建国后仍由政府供养年老太监。','北长街 39 号，现为民居大杂院。','最后一批太监，在这里度过余生。'),
+'福佑寺':I('清初是康熙幼年避痘之处，雍正元年（1723）赐给弘历（后来的乾隆）。1919 年底毛泽东率湖南驱张代表团来北平时曾在这里暂住。','北长街北口东侧，现为班禅驻京办事处。','一座寺，连着三个时代的人。'),
+'昭显庙':I('雍正十年（1732）建，祭祀雷神，俗称雷神庙，“皇城八庙”之一。','北长街，现为北长街小学，存影壁和后殿。','北长街上和福佑寺隔街相望的一座小庙。'),
+'京师大学堂':I('光绪二十四年（1898）创办，是北京大学的前身，校址在马神庙的和嘉公主府。','沙滩后街，部分建筑尚存。','皇城里的公主府，变成了中国第一所现代大学。'),
+'毛主席故居':I('1918 年毛泽东第一次来北京，和七位湖南青年同住在这里的一间小屋，那时他在北大图书馆当助理员。','吉安所左巷 8 号，现为民居。','“八个人挤在一张炕上”，后来写进了《西行漫记》。'),
+'吉安所':I('清代停放和办理宫中嫔妃丧事的地方。','吉安所右巷，只剩部分房屋。','胡同名“吉安所”，记着这段宫廷往事。'),
+'嵩祝寺与智珠寺':I('清雍正、乾隆年间建的一组藏传佛教寺院，嵩祝寺是章嘉活佛的驻锡地。','嵩祝院一带；智珠寺修缮后成了艺术空间。','皇城东北角，一组安静的喇嘛庙。'),
+'北京大学地质馆旧址':I('1930 年代北京大学地质系的教学楼，梁思成、林徽因设计。','沙滩北街，院内。','了解 20 世纪 30 年代中国建筑师作品的实例。'),
+'北京大学女生宿舍旧址':I('北京大学女生宿舍，民国时期的楼房。','沙滩北街乙 2 号，现为民居。','女学生住进了皇城。'),
+'孑民堂':I('原是清代的一座大宅，后归北京大学，为纪念蔡元培（字孑民）而命名。','北河沿大街，紧邻北大红楼北侧。','蔡元培把“兼容并包”带进了北大。'),
+'北大红楼':I('1918 年建成的北京大学一院，红砖砌成。李大钊的图书馆主任室、毛泽东工作过的阅览室都在这里，1919 年五四运动的游行队伍从这里出发。','五四大街 29 号，北京新文化运动纪念馆。','新文化运动和五四运动的起点。'),
+'宣仁庙':I('雍正六年（1728）建，祭祀风神，俗称风神庙，“皇城八庙”之一。','北池子大街 2 号，正在修缮。','和凝和庙一风一云，一南一北。'),
+'凝和庙':I('雍正八年（1730）建，祭祀云神，俗称云神庙。','北池子大街 46 号，现为北池子小学。','皇城里专门为天气修的庙。'),
+'陈独秀旧居':I('1917 年陈独秀任北大文科学长，住在这里，《新青年》编辑部也设在这个小院。','箭杆胡同 20 号，已修缮开放。','一个小院，编出了改变中国思想的一本杂志。')};
+function boxLL(la0,la1,lo0,lo1,{col='#2a2522',fill='none',fo=.15,w=2,dash=''}={}){const d=wob(pl([[la1,lo0],[la1,lo1],[la0,lo1],[la0,lo0]]),1.2,true,8);return `<path d="${d}" fill="${fill}" fill-opacity="${fo}" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`}
+const HC_WALL=[[39.9335,116.3750],[39.9335,116.4100],[39.9070,116.4100],[39.9070,116.3800],[39.9175,116.3800],[39.9175,116.3750]];
+function hcBase(id,{lab=true}={}){let g='';
+ /* water: 北海、中海、南海、筒子河、玉河 */
+ const lake=(la,lo,rx,ry,j=.22)=>{const p=pj(la,lo),k=P0.W/((CB[3]-CB[2])*85300);return `<path d="${blob(p[0],p[1],rx*k,ry*k,j)}" fill="#7ea9a8" opacity=".75"/>`};
+ g+=lake(39.9275,116.3862,260,420)+lake(39.9160,116.3845,110,430,.18)+lake(39.9090,116.3835,200,130,.2);
+ const moat=pl([[39.9218,116.3919],[39.9218,116.4021],[39.9119,116.4021],[39.9119,116.3919]]);
+ g+=`<path d="${wob(moat,.8,true,8)}" fill="none" stroke="#7ea9a8" stroke-width="3" opacity=".8"/>`;
+ g+=F('玉河',river([[39.9343,116.3957],[39.9338,116.3985],[39.9325,116.4088],[39.9200,116.4090],[39.9080,116.4090]],2.6,1));
+ g+=F('皇城',stroke(pl(HC_WALL),3,'#b4271c',true,1.4));
+ return g}
+MAPS.hc=[
+{k:'hc-all',name:'皇城全图',b:[39.938,39.903,116.362,116.415],title:'皇城全图',km:{t:'约 500 米',lon:.5/85.3},draw(id){let g=hcBase(id);
+ const RED='#b4271c',INK='#2a2522';
+ g+=T('皇城',39.9352,116.3755,22,RED);
+ /* zoom boxes */
+ g+=boxLL(39.914,39.934,116.3735,116.3985,{col:'#5d5b57',w:1.2,dash:'3 5'})+T('西北片 ▸ 见下一张图',39.9148,116.3742,12,'#5d5b57');
+ g+=boxLL(39.915,39.932,116.3995,116.4135,{col:'#5d5b57',w:1.2,dash:'3 5'})+T('东北片 ▸',39.9158,116.4128,12,'#5d5b57',0,'end');
+ /* palace */
+ g+=rectLL('故宫',39.9125,39.9212,116.3926,116.4014,{col:RED,fill:RED,fo:.22,w:2.4,lab:'故宫',lsz:16,lla:39.9175,llo:116.3935});
+ g+=F('午门',tower(...pj(39.9128,116.3970),.9));
+ g+=T('午门',39.9140,116.3985,12,'#8a2a1d');
+ g+=F('景山',hill(...pj(39.9258,116.3968),10)+hill(...pj(39.9254,116.3948),6)+hill(...pj(39.9254,116.3988),6))+T('景山',39.9278,116.3968,15,INK,0,'middle');
+ g+=F('北海',T('北海',39.9300,116.3840,15,'#2f5a58',0,'middle')+`<g>${hill(...pj(39.9254,116.3888),6)}</g>`);
+ g+=F('团城',`<circle cx="${pj(39.9218,116.3893)[0]}" cy="${pj(39.9218,116.3893)[1]}" r="5" fill="#c9cfb4" stroke="${INK}" stroke-width="1.3"/>`)+T('团城',39.9212,116.3902,12,INK);
+ g+=F('中南海',T('中海',39.9165,116.3832,13,'#2f5a58',0,'end')+T('南海',39.9085,116.3815,13,'#2f5a58',0,'end'));
+ g+=pt('大高玄殿',39.9228,116.3930,{r:4,col:RED,sz:13,anchor:'end',dx:7,dy:-4});
+ g+=rectLL('太庙',39.9081,39.9117,116.3990,116.4036,{col:'#2c6e6a',fill:'#2c6e6a',fo:.18,w:1.8,lab:'太庙',lsz:13,lla:39.9093,llo:116.3998});
+ g+=rectLL('社稷坛',39.9081,39.9117,116.3910,116.3955,{col:'#2c6e6a',fill:'#2c6e6a',fo:.18,w:1.8,lab:'社稷坛',lsz:13,lla:39.9093,llo:116.3918});
+ g+=F('端门',tower(...pj(39.9097,116.3975),.75));
+ g+=F('中轴',`<path d="${wob(pl([[39.9065,116.3975],[39.9343,116.3960]]),.6,false,10)}" stroke="#c98a12" stroke-width="1.8" stroke-dasharray="2 6" fill="none"/>`);
+ /* gates */
+ const gate=(n,la,lo,anchor,dx,dy)=>{const [x,y]=pj(la,lo);return F(n,tower(x,y-3,1)+`<text class="lbl" x="${x+dx}" y="${y+dy}" font-size="15" fill="#8a2a1d" text-anchor="${anchor}">${n}</text>`)};
+ g+=gate('天安门',39.9070,116.3975,'middle',0,22)+gate('地安门',39.9335,116.3962,'middle',0,-12)+gate('东安门',39.9145,116.4100,'start',10,5)+gate('西安门',39.9250,116.3750,'end',-10,5);
+ g+=T('端门',39.9100,116.3982,11,'#8a2a1d');
+ /* southwest notch */
+ g+=pt('西南缺角',39.9070,116.3735,{r:4,col:'#7656a0',sz:12,anchor:'end',dx:6,dy:-8,lab:'庆寿寺双塔（已拆）'});
+ g+=T('西南缺角',39.9128,116.3768,12,'#5a3d85',0,'middle');
+ g+=pt('升平署戏楼',39.9076,116.3888,{r:4,col:INK,sz:12,dy:-6,anchor:'end',dx:6,lab:'升平署'});
+ g+=pt('普度寺大殿',39.9135,116.4055,{r:4,col:INK,sz:12,dx:6,lab:'普度寺'});
+ g+=pt('皇史宬',39.9097,116.4045,{r:4,col:INK,sz:12,dx:6,dy:-4});
+ g+=pt('普胜寺',39.9122,116.4088,{r:4,col:INK,sz:12,anchor:'end',dx:6,dy:-3});
+ g+=pt('翠明庄',39.9082,116.4092,{r:4,col:INK,sz:12,dx:6,dy:12});
+ g+=F('皇城墙遗址',`<path d="${wob(pl([[39.9085,116.4103],[39.9325,116.4103]]),.6,false,9)}" stroke="#b4271c" stroke-width="6" opacity=".28" fill="none"/>`)+T('皇城根遗址公园',39.9235,116.4112,12,'#8a2a1d',90);
+ g+=T('南北池子',39.9165,116.4048,11,'#5d5b57',90)+T('南北长街',39.9165,116.3898,11,'#5d5b57',90);
+ g+=F('玉河',T('玉河（今南北河沿）',39.9318,116.4040,12,'#2f5a58',0,'middle'));
+ g+=refPt('长安街',39.9052,116.3850);
+ return g}},
+{k:'hc-nw',name:'西北片',b:[39.935,39.9135,116.372,116.400],title:'皇城西北片',km:{t:'约 300 米',lon:.3/85.3},draw(id){let g=hcBase(id);const INK='#2a2522',RED='#b4271c';
+ g+=boxLL(39.9125,39.9212,116.3926,116.4014,{col:RED,fill:RED,fo:.15,w:2})+T('故宫',39.9170,116.3970,16,'#8a2a1d');
+ g+=hill(...pj(39.9262,116.3968),10)+T('景山',39.9278,116.3968,13,INK,0,'middle');
+ g+=T('北海',39.9295,116.3855,16,'#2f5a58',0,'middle')+hill(...pj(39.9254,116.3888),7)+T('中海',39.9160,116.3832,13,'#2f5a58',0,'end');
+ g+=T('北长街',39.9160,116.3895,12,'#5d5b57',90)+T('府右街',39.9200,116.3805,12,'#5d5b57',90)+T('文津街',39.9238,116.3830,11,'#5d5b57');
+ const P=(n,la,lo,o={})=>pt(n,la,lo,Object.assign({r:5,col:INK,sz:14},o));
+ g+=P('西什库教堂',39.9283,116.3768,{dx:8});
+ g+=P('北京水准原点旧址',39.9252,116.3778,{dx:8,dy:-6,lab:'水准原点'});
+ g+=P('北平图书馆旧址',39.9246,116.3835,{dy:16,lab:'北平图书馆'});
+ g+=P('盛新中学与佑贞女中旧址',39.9327,116.3830,{dy:16,lab:'盛新·佑贞'});
+ g+=P('恭俭冰窖',39.9312,116.3922,{dx:8});
+ g+=P('雪池冰窖',39.9287,116.3920,{dx:8});
+ g+=P('大高玄殿',39.9228,116.3930,{col:RED,anchor:'end',dx:8,dy:-4});
+ g+=P('福佑寺',39.9218,116.3899,{dx:8,dy:2});
+ g+=P('昭显庙',39.9208,116.3887,{anchor:'end',dx:8,dy:4});
+ g+=P('万寿兴隆寺',39.9178,116.3887,{anchor:'end',dx:8});
+ g+=P('永佑庙',39.9228,116.3797,{dx:8,dy:2});
+ g+=P('张自忠故居',39.9192,116.3797,{dx:8});
+ g+=T('西安门',39.9262,116.3742,13,'#8a2a1d',0,'end')+T('地安门 →',39.9345,116.3940,12,'#8a2a1d',0,'end');
+ return g}},
+{k:'hc-ne',name:'东北片',b:[39.9325,39.9165,116.3955,116.4135],title:'皇城东北片',km:{t:'约 300 米',lon:.3/85.3},draw(id){let g=hcBase(id);const INK='#2a2522',RED='#b4271c';
+ g+=boxLL(39.9125,39.9212,116.3926,116.4014,{col:RED,fill:RED,fo:.15,w:2})+T('故宫',39.9185,116.3970,16,'#8a2a1d');
+ g+=hill(...pj(39.9262,116.3968),10)+T('景山',39.9282,116.3968,13,INK,0,'middle');
+ g+=T('北池子大街',39.9212,116.4041,12,'#5d5b57',90)+T('沙滩',39.9255,116.4040,13,'#5d5b57')+T('北河沿大街',39.9200,116.4080,12,'#2f5a58',90)+T('三眼井',39.9312,116.4008,12,'#5d5b57');
+ const P=(n,la,lo,o={})=>pt(n,la,lo,Object.assign({r:5,col:INK,sz:14},o));
+ g+=P('毛主席故居',39.9300,116.4025,{anchor:'end',dx:8,dy:-4,col:RED,lab:'毛泽东 1918 年住处'});
+ g+=P('吉安所',39.9306,116.4040,{dx:8,dy:-4});
+ g+=P('嵩祝寺与智珠寺',39.9291,116.4060,{dx:8,lab:'嵩祝寺 · 智珠寺'});
+ g+=P('京师大学堂',39.9274,116.4012,{anchor:'end',dx:8});
+ g+=P('北京大学地质馆旧址',39.9280,116.4074,{dx:8,dy:12,lab:'北大地质馆'});
+ g+=P('北京大学女生宿舍旧址',39.9262,116.4072,{dx:8,lab:'北大女生宿舍'});
+ g+=P('孑民堂',39.9253,116.4090,{anchor:'end',dx:8,dy:2});
+ g+=P('北大红楼',39.9243,116.4092,{col:RED,dx:8,dy:16,anchor:'end'});
+ g+=P('宣仁庙',39.9228,116.4048,{anchor:'end',dx:8,lab:'宣仁庙（风神）'});
+ g+=P('凝和庙',39.9188,116.4048,{anchor:'end',dx:8,lab:'凝和庙（云神）'});
+ g+=P('陈独秀旧居',39.9176,116.4062,{col:RED,dx:8,dy:14});
+ g+=T('五四大街 →',39.9236,116.4125,12,'#5d5b57',0,'end');
+ return g}}];
 const mapbox=document.querySelector('.paper');const mtog=document.getElementById('mtog');const built={};
 function getMap(m){if(built[m.k])return built[m.k];P0=mkP(m.b);CB=m.b;seed=m.k.length*97+13;const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
  el.setAttribute('viewBox',`0 0 ${P0.W} ${P0.H}`);el.setAttribute('role','img');el.setAttribute('aria-label',m.title);el.classList.add('cmap');
@@ -621,7 +766,7 @@ function showMap(k){curMap=k;svg.toggleAttribute('hidden',k!=='city');mapbox.que
  if(k!=='city'){const m=(MAPS[cur]||[]).find(x=>x.k===k);if(m)getMap(m).removeAttribute('hidden')}
  mtog.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k))}
 function setupMaps(id,col){const ms=MAPS[id]||[];mtog.hidden=!ms.length;
- mtog.innerHTML=ms.map(m=>`<button class="chip" data-m="${m.k}" style="--c:${col}" aria-pressed="false">${m.name}</button>`).join('')+(ms.length?`<button class="chip" data-m="city" style="--c:${col}" aria-pressed="false">城址变迁图</button>`:'');
+ mtog.innerHTML=ms.map(m=>`<button class="chip" data-m="${m.k}" style="--c:${col}" aria-pressed="false">${m.name}</button>`).join('')+(ms.length&&!PIAN.includes(EI[id])?`<button class="chip" data-m="city" style="--c:${col}" aria-pressed="false">城址变迁图</button>`:'');
  showMap(ms.length?ms[0].k:'city')}
 mtog.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)showMap(b.dataset.m)});
 function findMapFor(n){return (MAPS[cur]||[]).find(m=>{const el=getMap(m);return el.querySelector(`[data-r="${CSS.escape(n)}"]`)})}
@@ -631,19 +776,21 @@ function pickR(n){const info=(INFO[cur]||{})[n];if(!info)return;
  panel.querySelectorAll('.pill[data-r]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.r===n));
  const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=`<b>${esc(n)}</b><div><span class="tg">古时</span>${esc(info.t)}</div><div><span class="tg">今天</span>${esc(info.n)}</div><div><span class="tg">意义</span>${esc(info.m)}</div>`}}
 
-chips.innerHTML=E.map(e=>`<button class="chip" data-e="${e.id}" style="--c:${e.c}" aria-pressed="false">${esc(e.id==='pre'?'总览':e.n)}${e.y?`<small>${esc(e.y)}</small>`:''}</button>`).join('');
+let part='';function renderChips(pt){if(pt===part)return;part=pt;const L=pt==='pian'?PIAN:E;chips.innerHTML=L.map(e=>`<button class="chip" data-e="${e.id}" style="--c:${e.c}" aria-pressed="false">${esc(e.id==='pre'?'总览':e.n)}${e.y?`<small>${esc(e.y)}</small>`:''}</button>`).join('')+(pt==='pian'?'<span class="soon">其余 15 片陆续加入</span>':'');seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.part===pt))}
+const seg=document.getElementById('seg');seg.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;setEra(b.dataset.part==='pian'?PIAN[0].id:'pre')});
+renderChips('his');
 chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)setEra(b.dataset.e)});
 let cur='pre';
-function setEra(id){cur=id;const e=EI[id],i=E.indexOf(e);
+function setEra(id){cur=id;const e=EI[id],isP=PIAN.includes(e),L=isP?PIAN:E,i=L.indexOf(e);renderChips(isP?'pian':'his');
  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===id));
  const show=id==='pre'||['ming','qing','qm','mg'].includes(id)&&false?null:id;
  svg.querySelectorAll('.old').forEach(g=>g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id||(id==='liao'&&g.dataset.e==='tang'))));
  svg.querySelectorAll('.site').forEach(g=>{g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id));g.classList.remove('hl')});
  panel.style.setProperty('--c',e.c);svg.classList.toggle('all',id==='pre');setupMaps(id,e.c);
- panel.innerHTML=`<div class="no">${i?'第 '+i+' 章 · '+esc(e.n):'序章'}</div><h2>${esc(e.title)}</h2>${e.y?`<div class="yr">${esc(e.y)}</div>`:''}
+ panel.innerHTML=`<div class="no">${isP?'旧城分片导览 · 第 '+(i+1)+' 片 · '+esc(e.n):i?'第 '+i+' 章 · '+esc(e.n):'序章'}</div><h2>${esc(e.title)}</h2>${e.y?`<div class="yr">${esc(e.y)}</div>`:''}
  <p class="lead">${esc(e.lead)}</p>${e.body.map(b=>`<p>${esc(b)}</p>`).join('')}${e.quote?`<p class="q">${esc(e.quote)}</p>`:''}${e.after?`<p>${esc(e.after)}</p>`:''}
  ${INFO[e.id]?`<div class="left"><h3>提到的地方（点一点，看古今对比）</h3><div class="pills">${Object.keys(INFO[e.id]).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:e.sites.length?`<div class="left"><h3>在地图上找</h3><div class="pills">${e.sites.map(n=>`<button class="pill" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:''}
- ${i<E.length-1?`<p><button class="pill" data-next="${E[i+1].id}" style="--c:${E[i+1].c}">下一章：${esc(E[i+1].n)} →</button></p>`:''}`;
+ ${i<L.length-1?`<p><button class="pill" data-next="${L[i+1].id}" style="--c:${L[i+1].c}">${isP?'下一片':'下一章'}：${esc(L[i+1].n)} →</button></p>`:isP?'':`<p><button class="pill" data-next="${PIAN[0].id}" style="--c:${PIAN[0].c}">接着看：旧城分片导览 · ${esc(PIAN[0].n)} →</button></p>`}`;
 }
 panel.addEventListener('click',ev=>{const b=ev.target.closest('.pill');if(!b)return;if(b.dataset.next){setEra(b.dataset.next);panel.scrollIntoView({behavior:'smooth',block:'start'});return}if(b.dataset.r){pickR(b.dataset.r);return}pick(b.dataset.n)});
 function pick(n){showMap('city');const id=siteEra[n];if(cur!==id&&cur!=='pre')setEra(id);if(cur==='pre')setEra(id);
