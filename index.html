@@ -52,7 +52,7 @@ svg{display:block;width:100%;height:auto}svg[hidden]{display:none}
 .pill:hover,.pill[aria-pressed=true]{background:var(--c);color:#fff}
 .tip{margin-top:10px;font-size:15px;line-height:1.7;display:none;background:var(--bg);border-left:4px solid var(--gold);padding:8px 12px}
 .tip.on{display:block}
-.blist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.blist .pill{width:100%;text-align:left;min-height:40px}.blist b{display:inline-block;min-width:1.6em;color:var(--c)}.blist .pill[aria-pressed=true] b,.blist .pill:hover b{color:#fff}.tip .sep{border-top:1px dashed var(--brick);margin:8px 0}
+.blist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.blist .pill{width:100%;text-align:left;min-height:40px}.blist b{display:inline-block;min-width:1.6em;color:var(--c)}.blist .pill[aria-pressed=true] b,.blist .pill:hover b{color:#fff}.blist .go{border-width:3px}.blist .arr{float:right;font-size:13px;opacity:.85}.tip .soonx{margin-top:6px;font-size:13px;color:var(--mute)}.tip .sep{border-top:1px dashed var(--brick);margin:8px 0}
 /* map */
 .site{cursor:pointer}
 .site .lb{font:22px "Ma Shan Zheng",serif;fill:#2a2522;paint-order:stroke;stroke:#efe4c9;stroke-width:4px;stroke-linejoin:round}
@@ -184,7 +184,14 @@ const PIAN=[
  sites:[],view:'city'}
 ];
 
-const EI=Object.fromEntries([...E,...PIAN].map(e=>[e.id,e]));
+const SITES=[
+{id:'gg',parent:'hc',num:1,n:'故宫（紫禁城）',c:'#b4271c',y:'',title:'一条中轴线写成的宫城',
+ lead:'从午门走到神武门不到一公里，可这一路，是先被压低、再被抬高，最后从“国”走回“家”的一段路。',
+ body:['紫禁城从永乐十五年（1417）动工，到十八年（1420）落成，此后明清两代二十四位皇帝住在这里。“紫”指天上的紫微垣，古人认为那是天帝的居所；皇宫是人间的紫微垣，又是禁地，所以叫紫禁城。它南北长 961 米，东西宽 753 米，占地 72 公顷，四面城墙外绕着一圈 52 米宽的护城河，老北京叫它“筒子河”。挖河的土，就堆成了北面的景山。','进宫要先过午门。城台像一个“凹”字，正楼两侧伸出长长的雁翅楼，四角各立一座阙亭，所以叫“五凤楼”。它高约 38 米，比太和殿还高，是整座紫禁城最高的建筑。人站在三面高墙围住的门前，只觉得自己被一点点压低。这正是设计者想要的：每年颁布新历、大军凯旋献俘，皇帝都在这座城楼上俯视群臣。','穿过午门，眼前忽然一亮：太和门前是一片两万多平方米的广场，内金水河弯成一张弓从中间流过，五座汉白玉桥并排架在河上。过了太和门，是整座北京城最大的广场，广场尽头，一座三层的汉白玉台基托起了三大殿。这台基是“土”字形，在五行里，“土”居中央。下雨的时候，台基四周上千个螭首一齐吐水，叫“千龙吐水”。','台上最前面的就是太和殿，俗称金銮殿。皇帝登基、大婚、元旦朝贺，最隆重的典礼都在这里举行。它面阔九间、进深五间，取“九五之尊”；屋顶是重檐庑殿，古代建筑最高的等级；从地面到屋脊 35 米多，是中国现存最大的木构建筑。后面是方形的中和殿，是皇帝上朝前休息的地方；再后面是保和殿，清代殿试就在这里举行，殿后一块雕龙御路石，是故宫最大的石雕。书里说，如果北京的中轴线是一首交响乐，从正阳门到太和殿这一段就是它的华彩乐章：一收一放，到这里达到最高潮。','再往北，一道乾清门把紫禁城分成了两半：前面是皇帝处理国事的“外朝”，后面是皇帝一家生活的“内廷”。内廷中轴线上的乾清宫、交泰殿、坤宁宫，几乎就是前三殿的缩小版。有学者量过：前三殿整组院落的长和宽，恰好是后三宫的两倍，面积是四倍。整座宫城，是以皇帝的“家”为模数放大出来的，“化家为国”，在尺寸里就写好了。','后三宫两旁是东西六宫，十二座整整齐齐的院落，中间隔着一长街、二长街和东西小巷。仔细看，这正是北京城“大街—胡同—四合院”的格局，只是缩小了。雍正以后，皇帝不再住乾清宫，而是住在西边小巧的养心殿，此后两百年，大清真正的心脏就在这座“工”字形的殿里：乾隆在西暖阁的三希堂里赏玩王羲之的字帖，慈安和慈禧在东暖阁垂帘听政。','中轴线两侧还有另一些故事：东边的文华殿是皇帝听讲经史的课堂，殿后的文渊阁专门收藏《四库全书》，它仿照宁波的天一阁，用黑瓦绿柱，是整座金黄色宫城里唯一一处冷色调，意思是以水克火。西边的武英殿，李自成进京后在这里办过公，后来成了清宫印书的地方。东北角的宁寿宫，是乾隆给自己退位后准备的一座“小紫禁城”，里面有九龙壁、畅音阁大戏台和乾隆花园。','一路走到最北，是御花园，紧绷的庄严终于松了下来，古柏、假山和二十多座形式各异的亭子，让人第一次在宫里喘一口气。出了神武门，抬头就是景山。梁思成说，清宫建筑一律黄瓦红墙，整齐严肃，气象雄伟，看它最好的地方，就是景山之巅：整座紫禁城在脚下铺开，一片金色的屋顶，像一片海。'],
+ after:'图是手绘示意，主要门殿按实际位置画出，宫殿的大小只表示大致的主次。点地图上的建筑或下面的名字，看古时、今天和意义。'}
+];
+
+const EI=Object.fromEntries([...E,...PIAN,...SITES].map(e=>[e.id,e]));
 const siteEra={};E.forEach(e=>e.sites.forEach(s=>siteEra[s]=e.id));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- hand-drawn helpers ---------- */
@@ -772,6 +779,88 @@ MAPS.hc=[
  g+=P('陈独秀旧居',39.9176,116.4062,{col:RED,dx:8,dy:14});
  g+=T('五四大街 →',39.9236,116.4125,12,'#5d5b57',0,'end');
  return g}}];
+INFO.gg={
+'午门':I('紫禁城正门，城台呈“凹”字形，正楼九间，两翼各有十三间“雁翅楼”，四角立阙亭，俗称“五凤楼”。从地面到正脊高约 38 米，是紫禁城最高的建筑。每年十月初一在这里颁布新历，大军凯旋时皇帝在城楼上受俘。','故宫南门，游客从这里入宫。','走到这里，人先被压低一头，然后才见得到皇帝。'),
+'太和门':I('三大殿的序幕，面阔九间，重檐歇山顶。明代皇帝在这里“御门听政”。门前广场约 26000 平方米。','门前有一对铜狮，是故宫最大的一对。','从午门的压抑，到这里豁然开朗，是空间的一次“扬”。'),
+'内金水桥':I('内金水河在太和门广场中部弯弯流过，河上并排五座汉白玉石桥。','原样保存。','给森严的广场添了一点柔美，也是紫禁城排水和防火的水源。'),
+'太和殿':I('俗称金銮殿。明初叫奉天殿，明末叫皇极殿，清代改称太和殿。皇帝即位、大婚、元旦冬至大朝会都在这里举行。面阔九间（加侧廊十一间），进深五间，重檐庑殿顶，是古代建筑屋顶的最高等级。现存是康熙时重建，从台下地面到正脊高 35.05 米。','中国现存规模最大的木构建筑。殿前陈设日晷、嘉量、铜龟、铜鹤。','整条中轴线这首“交响乐”的最高潮。'),
+'中和殿':I('明初叫华盖殿，清代改称中和殿。方形，单檐攒尖顶，顶上安铜鎏金宝顶。皇帝去太和殿行礼之前，先在这里休息、准备。','原样保存。','前后两座大殿之间的一个“换气”。'),
+'保和殿':I('明初叫谨身殿，清代改称保和殿。皇帝在这里宴请藩王，清代殿试也在这里举行。殿后台阶中央有一块云龙御路石，是故宫最大的石雕。','原样保存，御路石重约两百吨。','读书人一生最高的考场。'),
+'三台':I('三大殿共同坐在一座“土”字形的三层汉白玉台基上，高 8.13 米，四周汉白玉栏杆。每根望柱下伸出一个螭首，下雨时上千个螭首一齐吐水，叫“千龙吐水”。','原样保存，大雨天还能看到“千龙吐水”。','“土”在五行中居中，台基本身就在说：这里是天下的中心。'),
+'乾清门':I('内廷正门，外朝和内廷的分界。清代皇帝在这里“御门听政”。门前东西横长的广场，东通宁寿宫，西通慈宁宫。','原样保存，门前有一对鎏金铜狮。','跨过这道门，就从“国”走进了“家”。'),
+'乾清宫':I('明代和清初是皇帝的寝宫，雍正以后皇帝搬去养心殿，这里改为日常理政、召见大臣的地方。“正大光明”匾后面放过秘密立储的诏书。','原样保存。','后三宫的第一座，形制对应太和殿。'),
+'交泰殿':I('嘉靖年间在乾清宫和坤宁宫之间加建的方殿，单檐攒尖顶，对应中和殿。清代存放皇帝的二十五方宝玺。','原样保存。','“天地交泰”，正好夹在帝、后两宫之间。'),
+'坤宁宫':I('明代皇后的寝宫。清代按满族习俗在中间几间设炕和灶，作为萨满祭祀的场所；东边两间是皇帝大婚的洞房。','原样保存。','整个故宫最能看出满族生活习惯的地方。'),
+'东六宫':I('后三宫东侧的六座院落，每座约 2000 平方米，由前殿、配殿、寝殿组成，嫔妃居住。院落之间有一长街、二长街和东西向的巷子。','东六宫较多保留了明代格局，部分辟为展厅。','街—巷—院，和北京城的大街—胡同—四合院一模一样，只是尺度小了。'),
+'西六宫':I('后三宫西侧的六座院落，和东六宫对称。慈禧曾住在储秀宫。清代改建较多。','部分开放。','宫里的“胡同四合院”。'),
+'养心殿':I('“工”字形平面的宫殿。雍正把内廷的中心从乾清宫移到这里，此后八位皇帝都在这里居住、理政。西暖阁的小室“三希堂”藏王羲之《快雪时晴帖》等三件珍品；东暖阁是两宫太后“垂帘听政”的地方。','正在长期修缮。','清朝两百年真正的权力中心，比太和殿小得多，也离皇帝近得多。'),
+'御花园':I('中轴线北端的园林，主殿钦安殿。二十多座亭台形式各不相同，配以假山、古树。','原样保存，园中古柏多为明代所植。','一路庄严走到最后，终于有了一点自然的气息。'),
+'神武门':I('紫禁城北门，明代叫玄武门，清康熙时为避“玄烨”的讳改称神武门。门楼里设钟鼓报时，清代选秀女也从这里进出。','故宫北门，现在是出口，门上挂着“故宫博物院”匾。','从这里出去，正对景山。'),
+'东华门':I('紫禁城东门，大臣和内阁官员上朝出入的门。','故宫东门，近年开放为展厅。','大臣们每天进宫的门。'),
+'西华门':I('紫禁城西门，皇帝和后妃去西苑（今北海、中南海）时从这里进出。','故宫西门。','宫城与西苑之间的通道。'),
+'角楼':I('紫禁城四角各一座。方亭四面出抱厦，平面像不对称的“十”字，屋顶层层重叠交错，被称为“九梁十八柱七十二条脊”。','四座都在，筒子河边看角楼是北京最美的景色之一。','紫禁城里造型最精巧、轮廓最优美的建筑。'),
+'文华殿':I('外朝东路，“工”字形平面。明清皇帝在这里举行“经筵”，听大臣讲经史。','现为陶瓷馆。','皇帝的课堂。'),
+'文渊阁':I('乾隆四十一年（1776）建成，专门收藏《四库全书》。仿宁波范钦的藏书楼“天一阁”，外看两层、内有夹层；屋顶用黑琉璃瓦，柱子漆成深绿，色调和整座紫禁城的暖色截然不同，取“天一生水”、以水克火的意思。','原样保存，《四库全书》文渊阁本今在台北故宫。','紫禁城里一座地道的南方建筑。'),
+'武英殿':I('外朝西路，明代皇帝斋居、召见大臣的地方。李自成进京后曾在这里办公。清乾隆时成为宫廷修书、印书的地方，所印叫“殿本”。','现为书画馆。','从帝王居所变成了皇家出版社。'),
+'宁寿宫':I('外东路，乾隆三十七年（1772）为自己退位后当太上皇而大规模改建，是紫禁城里的“城中城”。前面有九龙壁、皇极殿，后面有乐寿堂、畅音阁大戏台和宁寿宫花园（乾隆花园）。','珍宝馆、钟表馆一带，九龙壁和畅音阁都在。','一位皇帝给自己晚年准备的一座小紫禁城。'),
+'慈宁宫':I('外西路，太后、太妃居住的宫殿。','现为雕塑馆。','皇宫里的“老人区”。'),
+'雨花阁':I('乾隆十四年（1749）建的藏传佛教楼阁，外看三层、内为四层，顶上覆镀金铜瓦，四条脊上各饰金龙。','原样保存，不开放。','清代“扬佛抑道”的见证：它的前身是明代宫廷的道教中心。'),
+'筒子河':I('紫禁城外一周宽 52 米的护城河。挖河的土堆成了北面的景山。','原样保存，河边是看角楼的最佳位置。','护城河和景山，一挖一堆，是同一件事。')};
+/* hand-drawn building seen slightly from the south: red body + yellow roof */
+function hallB(la,lo,wm,dm,{roof='#e0b23a',body='#b4271c',dbl=false,dark=false}={}){const k=P0.W/((CB[3]-CB[2])*85300);const [x,y]=pj(la,lo);const w=wm*k,d=dm*k;const x0=x-w/2,x1=x+w/2,y0=y-d/2,y1=y+d/2,hb=Math.max(3,d*.38);
+ const rc=dark?'#3a3d3f':roof;let g=`<path d="${wob([[x0,y1-hb],[x1,y1-hb],[x1,y1],[x0,y1]],.4,true,5)}" fill="${body}" stroke="#4a1510" stroke-width=".8"/>`;
+ const ry=y1-hb,inset=Math.min(w*.2,d*.35);g+=`<path d="${wob([[x0-2,ry],[x1+2,ry],[x1-inset,y0],[x0+inset,y0]],.5,true,5)}" fill="${rc}" stroke="#5a3a10" stroke-width=".9"/>`;
+ g+=`<path d="M${x0+inset},${y0+.5} L${x1-inset},${y0+.5}" stroke="#5a3a10" stroke-width="1.2"/>`;
+ if(dbl){const ry2=ry-(ry-y0)*.45;g+=`<path d="M${x0+inset*.45},${ry2} L${x1-inset*.45},${ry2}" stroke="#5a3a10" stroke-width=".9"/>`}
+ return g}
+function courtB(la0,la1,lo0,lo1,col='#e9dcc0'){return `<path d="${wob(pl([[la1,lo0],[la1,lo1],[la0,lo1],[la0,lo0]]),.6,true,7)}" fill="${col}" stroke="#a0846a" stroke-width=".9" opacity=".9"/>`}
+const GM=(x,y)=>[39.9125+y/111000,116.3926+x/85300];
+function gH(n,x,y,w,d,o){const [la,lo]=GM(x,y);return F(n,hallB(la,lo,w,d,o||{}))}
+function gC(x0,y0,x1,y1,col){const [a,b]=GM(x0,y0),[c,d]=GM(x1,y1);return courtB(a,c,b,d,col)}
+function gT(t,x,y,o={}){const [la,lo]=GM(x,y);return T(t,la,lo,o.s||13,o.c||'#2a2522',0,o.a||'start')}
+MAPS.gg=[{k:'gg-plan',name:'故宫平面图',b:[39.9228,39.9100,116.3898,116.4042],title:'故宫（紫禁城）',km:{t:'约 200 米',lon:.2/85.3},draw(id){let g='';const INK='#2a2522',RED='#b4271c';
+ const moat=[GM(-26,987),GM(779,987),GM(779,-26),GM(-26,-26)];g+=F('筒子河',`<path d="${wob(pl(moat),.8,true,8)}" fill="none" stroke="#7ea9a8" stroke-width="8" opacity=".85"/>`);
+ g+=`<path d="${wob(pl(ZJC),1,true,8)}" fill="#efe2c6" stroke="none"/>`;
+ g+=gC(311,20,441,190);/* 太和门广场 */
+ g+=gC(259,190,493,570,'#e6d6b4');/* 前朝院 */
+ g+=gC(317,580,435,770,'#e6d6b4');/* 后三宫院 */
+ const tai=[[311,332],[441,332],[441,560],[311,560]].map(([x,y])=>GM(x,y));
+ g+=F('三台',`<path d="${wob(pl([GM(316,330),GM(436,330),GM(436,380),GM(441,385),GM(441,450),GM(426,460),GM(426,560),GM(326,560),GM(326,460),GM(311,450),GM(311,385),GM(316,380)]),.6,true,6)}" fill="#f7f3ea" stroke="#8d8a80" stroke-width="1.2"/>`);
+ g+=zjc();
+ g+=F('内金水桥',`<path d="${wob(pl([GM(311,95),GM(340,70),GM(376,62),GM(412,70),GM(441,95)]),.6,false,8)}" fill="none" stroke="#5f9a98" stroke-width="2.4"/>`+[352,364,376,388,400].map(x=>{const [x1,y1]=pj(...GM(x,63));return `<rect x="${x1-1.2}" y="${y1-4}" width="2.4" height="8" fill="#f7f3ea" stroke="#8d8a80" stroke-width=".5"/>`}).join(''));
+ g+=F('午门',hallB(...GM(376,10),60,25,{dbl:true})+hallB(...GM(300,-45),16,95)+hallB(...GM(452,-45),16,95)+`<path d="${wob(pl([GM(292,0),GM(292,-92),GM(308,-92),GM(308,0)]),.4,true,5)}" fill="#b4271c" opacity=".55"/><path d="${wob(pl([GM(444,0),GM(444,-92),GM(460,-92),GM(460,0)]),.4,true,5)}" fill="#b4271c" opacity=".55"/>`);
+ g+=gH('太和门',376,195,52,26,{dbl:true});
+ g+=gH('太和殿',376,375,64,37,{dbl:true});
+ g+=gH('中和殿',376,425,24,24);
+ g+=gH('保和殿',376,470,50,25,{dbl:true});
+ g+=gH('乾清门',376,585,32,14);
+ g+=gH('乾清宫',376,635,46,22,{dbl:true});
+ g+=gH('交泰殿',376,675,16,16);
+ g+=gH('坤宁宫',376,710,46,18,{dbl:true});
+ g+=F('御花园',gC(311,780,441,905,'#cfdcb8')+(()=>{const a=pj(...GM(335,830)),b=pj(...GM(418,830));return `<path d="${blob(a[0],a[1],6,4,.3)}" fill="#7f9b6f"/><path d="${blob(b[0],b[1],6,4,.3)}" fill="#7f9b6f"/>`})()+hallB(...GM(376,870),22,14));
+ const six=(n,x0)=>{let s='';[0,1].forEach(c=>[0,1,2].forEach(r=>{const x=x0+c*55,y=740-r*55;s+=gC(x-24,y-23,x+24,y+23,'#ecdfc4')+hallB(...GM(x,y+4),26,12)}));return F(n,s)};
+ g+=six('东六宫',475)+six('西六宫',222);
+ g+=gH('养心殿',230,585,32,16);
+ g+=gH('文华殿',590,215,34,16)+gH('文渊阁',590,300,26,14,{dark:true,body:'#2f5d52'});
+ g+=gH('武英殿',160,215,34,16);
+ g+=F('宁寿宫',gC(640,390,735,880,'#ecdfc4')+hallB(...GM(688,480),24,14,{dbl:true})+hallB(...GM(688,600),22,12)+hallB(...GM(688,700),18,12)+(()=>{const a=pj(...GM(652,650));return `<path d="${blob(a[0],a[1],4,14,.3)}" fill="#7f9b6f" opacity=".8"/>`})());
+ g+=F('慈宁宫',gC(40,380,140,520,'#ecdfc4')+hallB(...GM(90,450),26,14,{dbl:true}));
+ g+=gH('雨花阁',135,630,12,12,{dbl:true});
+ g+=gH('神武门',376,961,30,14,{dbl:true});
+ g+=gH('东华门',753,225,14,24,{dbl:true})+gH('西华门',0,225,14,24,{dbl:true});
+ g+=F('角楼',[[0,961],[753,961],[753,0],[0,0]].map(([x,y])=>hallB(...GM(x,y),14,14,{dbl:true})).join(''));
+ g+=`<path d="${wob(pl([GM(376,-110),GM(376,990)]),.5,false,10)}" stroke="#c98a12" stroke-width="1.4" stroke-dasharray="2 6" fill="none" opacity=".7"/>`;
+ g+=gT('午门',376,-115,{a:'middle',s:15,c:'#8a2a1d'})+gT('太和门',410,192,{s:13})+gT('内金水桥',448,62,{s:11,c:'#2f5a58'});
+ g+=gT('太和殿',418,372,{s:16,c:'#8a2a1d'})+gT('中和殿',396,422,{s:12})+gT('保和殿',408,467,{s:13})+gT('三台',305,345,{s:11,a:'end'});
+ g+=gT('乾清门',398,582,{s:11})+gT('乾清宫',404,632,{s:12})+gT('交泰殿',390,672,{s:11})+gT('坤宁宫',404,707,{s:12})+gT('御花园',376,915,{a:'middle',s:12,c:'#3f6a35'});
+ g+=gT('东六宫',502,775,{a:'middle',s:12})+gT('西六宫',250,775,{a:'middle',s:12})+gT('养心殿',230,562,{a:'middle',s:12,c:'#8a2a1d'});
+ g+=gT('文华殿',590,190,{a:'middle',s:12})+gT('文渊阁',590,322,{a:'middle',s:12,c:'#2f5d52'})+gT('武英殿',160,190,{a:'middle',s:12});
+ g+=gT('宁寿宫',688,370,{a:'middle',s:12})+gT('（外东路）',688,350,{a:'middle',s:10,c:'#5d5b57'})+gT('慈宁宫',90,360,{a:'middle',s:12})+gT('雨花阁',135,650,{a:'middle',s:11});
+ g+=gT('神武门',376,1010,{a:'middle',s:14,c:'#8a2a1d'})+gT('东华门',790,220,{s:13,c:'#8a2a1d'})+gT('西华门',-38,220,{a:'end',s:13,c:'#8a2a1d'});
+ g+=gT('角楼',775,1000,{s:12,c:'#8a2a1d'})+gT('筒子河',790,-40,{s:12,c:'#2f5a58'});
+ g+=gT('外朝',-50,420,{a:'end',s:15,c:'#8a5a20'})+gT('内廷',-50,700,{a:'end',s:15,c:'#8a5a20'})+`<path d="${wob(pl([GM(-110,578),GM(-20,578)]),.5,false,6)}" stroke="#8a5a20" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+ g+=gT('↑ 景山',300,1010,{a:'end',s:12,c:'#5d5b57'})+gT('↓ 端门 · 天安门',440,-115,{s:12,c:'#5d5b57'});
+ return g}}];
 const mapbox=document.querySelector('.paper');const mtog=document.getElementById('mtog');const built={};
 function getMap(m){if(built[m.k])return built[m.k];P0=mkP(m.b);CB=m.b;NUMS=m.k.startsWith('hc')?HC_NUM:{};seed=m.k.length*97+13;const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
  el.setAttribute('viewBox',`0 0 ${P0.W} ${P0.H}`);el.setAttribute('role','img');el.setAttribute('aria-label',m.title);el.classList.add('cmap');
@@ -784,7 +873,7 @@ function showMap(k){curMap=k;svg.toggleAttribute('hidden',k!=='city');mapbox.que
  if(k!=='city'){const m=(MAPS[cur]||[]).find(x=>x.k===k);if(m)getMap(m).removeAttribute('hidden')}
  mtog.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k))}
 function setupMaps(id,col){const ms=MAPS[id]||[];mtog.hidden=!ms.length;
- mtog.innerHTML=ms.map(m=>`<button class="chip" data-m="${m.k}" style="--c:${col}" aria-pressed="false">${m.name}</button>`).join('')+(ms.length&&!PIAN.includes(EI[id])?`<button class="chip" data-m="city" style="--c:${col}" aria-pressed="false">城址变迁图</button>`:'');
+ mtog.innerHTML=ms.map(m=>`<button class="chip" data-m="${m.k}" style="--c:${col}" aria-pressed="false">${m.name}</button>`).join('')+(ms.length&&!PIAN.includes(EI[id])&&!SITES.includes(EI[id])?`<button class="chip" data-m="city" style="--c:${col}" aria-pressed="false">城址变迁图</button>`:'');
  showMap(ms.length?ms[0].k:'city')}
 mtog.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)showMap(b.dataset.m)});
 function findMapFor(n){return (MAPS[cur]||[]).find(m=>{const el=getMap(m);return el.querySelector(`[data-r="${CSS.escape(n)}"]`)})}
@@ -792,7 +881,7 @@ function pickR(r){const ns=r.split('|').filter(n=>(INFO[cur]||{})[n]);if(!ns.len
  const cm=mapbox.querySelector('.cmap:not([hidden])');if(!cm||!cm.querySelector(`[data-r="${CSS.escape(n)}"]`)){const m=findMapFor(n);if(m)showMap(m.k)}
  mapbox.querySelectorAll('.cmap [data-r]').forEach(g=>g.classList.toggle('hl',ns.includes(g.dataset.r)));
  panel.querySelectorAll('.pill[data-r]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.r===r));
- const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=ns.map(n=>{const info=INFO[cur][n];return `<b>${esc(n)}</b><div><span class="tg">古时</span>${esc(info.t)}</div><div><span class="tg">今天</span>${esc(info.n)}</div><div><span class="tg">意义</span>${esc(info.m)}</div>`}).join('<div class="sep"></div>')}}
+ const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=ns.map(n=>{const info=INFO[cur][n];return `<b>${esc(n)}</b><div><span class="tg">古时</span>${esc(info.t)}</div><div><span class="tg">今天</span>${esc(info.n)}</div><div><span class="tg">意义</span>${esc(info.m)}</div>`}).join('<div class="sep"></div>')+(PIAN.includes(EI[cur])&&LISTS[cur]&&LISTS[cur].some(x=>x[2]===r)?'<div class="soonx">这一处的详细介绍待续。</div>':'')}}
 
 chips.innerHTML=E.map(e=>`<button class="chip" data-e="${e.id}" style="--c:${e.c}" aria-pressed="false">${esc(e.id==='pre'?'总览':e.n)}${e.y?`<small>${esc(e.y)}</small>`:''}</button>`).join('');
 const PALL=['皇城','皇城外东片','皇城外西片','内城南片（一）','内城南片（二）','内城北片（一）','内城北片（二）','内城东片（一）','内城东片（二）','内城西片（一）','内城西片（二）','前门外西片','前门外东片','外城南片','外城西片','外城东片'];
@@ -801,16 +890,16 @@ pgrid.innerHTML=PALL.map((n,k)=>{const p=PIAN.find(x=>x.n===n);return p?`<button
 pgrid.addEventListener('click',ev=>{const b=ev.target.closest('.pc');if(!b||b.disabled)return;setEra(b.dataset.e);document.querySelector('.grid').scrollIntoView({behavior:'smooth',block:'start'})});
 chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)setEra(b.dataset.e)});
 let cur='pre';
-function setEra(id,nopush){if(!EI[id])id='pre';if(!nopush&&id!==cur)history.pushState({id},'',id==='pre'?location.pathname+location.search:'#'+id);cur=id;const e=EI[id],isP=PIAN.includes(e),L=isP?PIAN:E,i=L.indexOf(e);pgrid.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===id));
+function setEra(id,nopush){if(!EI[id])id='pre';if(!nopush&&id!==cur)history.pushState({id},'',id==='pre'?location.pathname+location.search:'#'+id);cur=id;const e=EI[id],isS=SITES.includes(e),isP=PIAN.includes(e),L=isP?PIAN:E,i=L.indexOf(e);pgrid.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===(isS?e.parent:id)));if(isS)window.scrollTo({top:document.querySelector('.grid').offsetTop-10,behavior:'smooth'});
  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===id));
  const show=id==='pre'||['ming','qing','qm','mg'].includes(id)&&false?null:id;
  svg.querySelectorAll('.old').forEach(g=>g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id||(id==='liao'&&g.dataset.e==='tang'))));
  svg.querySelectorAll('.site').forEach(g=>{g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id));g.classList.remove('hl')});
  panel.style.setProperty('--c',e.c);svg.classList.toggle('all',id==='pre');setupMaps(id,e.c);
- panel.innerHTML=`<div class="no">${isP?'旧城分片导览 · 第 '+(i+1)+' 片 · '+esc(e.n):i?'第 '+i+' 章 · '+esc(e.n):'序章'}</div><h2>${esc(e.title)}</h2>${e.y?`<div class="yr">${esc(e.y)}</div>`:''}
+ panel.innerHTML=`${isS?`<p style="margin:0 0 8px"><button class="pill" data-next="${e.parent}" style="--c:${EI[e.parent].c}">← 回到${esc(EI[e.parent].n)} ${LISTS[e.parent].length} 处</button></p>`:''}<div class="no">${isS?'旧城分片导览 · '+esc(EI[e.parent].n)+' · 第 '+e.num+' 处':isP?'旧城分片导览 · 第 '+(i+1)+' 片 · '+esc(e.n):i?'第 '+i+' 章 · '+esc(e.n):'序章'}</div><h2>${esc(e.title)}</h2>${e.y?`<div class="yr">${esc(e.y)}</div>`:''}
  <p class="lead">${esc(e.lead)}</p>${e.body.map(b=>`<p>${esc(b)}</p>`).join('')}${e.quote?`<p class="q">${esc(e.quote)}</p>`:''}${e.after?`<p>${esc(e.after)}</p>`:''}
- ${LISTS[e.id]?`<div class="left"><h3>本片 ${LISTS[e.id].length} 处古建筑（按书中顺序，点一点看古今对比）</h3><ol class="blist">${LISTS[e.id].map(([k,nm,r])=>`<li><button class="pill" data-r="${esc(r)}" aria-pressed="false"><b>${k}</b> ${esc(nm)}</button></li>`).join('')}</ol><h3 style="margin-top:14px">图上其他地方</h3><div class="pills">${Object.keys(INFO[e.id]).filter(n=>!LISTS[e.id].some(x=>x[2].split('|').includes(n))).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:INFO[e.id]?`<div class="left"><h3>提到的地方（点一点，看古今对比）</h3><div class="pills">${Object.keys(INFO[e.id]).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:e.sites.length?`<div class="left"><h3>在地图上找</h3><div class="pills">${e.sites.map(n=>`<button class="pill" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:''}
- ${i<L.length-1?`<p><button class="pill" data-next="${L[i+1].id}" style="--c:${L[i+1].c}">${isP?'下一片':'下一章'}：${esc(L[i+1].n)} →</button></p>`:isP?'':`<p><button class="pill" data-next="${PIAN[0].id}" style="--c:${PIAN[0].c}">接着看：旧城分片导览 · ${esc(PIAN[0].n)} →</button></p>`}`;
+ ${LISTS[e.id]?`<div class="left"><h3>本片 ${LISTS[e.id].length} 处古建筑（按书中顺序，点一点看古今对比）</h3><ol class="blist">${LISTS[e.id].map(([k,nm,r])=>(()=>{const s=SITES.find(x=>x.parent===e.id&&x.num===k);return s?`<li><button class="pill go" data-next="${s.id}" aria-pressed="false"><b>${k}</b> ${esc(nm)} <span class="arr">详情 →</span></button></li>`:`<li><button class="pill" data-r="${esc(r)}" aria-pressed="false"><b>${k}</b> ${esc(nm)}</button></li>`})()).join('')}</ol><h3 style="margin-top:14px">图上其他地方</h3><div class="pills">${Object.keys(INFO[e.id]).filter(n=>!LISTS[e.id].some(x=>x[2].split('|').includes(n))).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:INFO[e.id]?`<div class="left"><h3>提到的地方（点一点，看古今对比）</h3><div class="pills">${Object.keys(INFO[e.id]).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:e.sites.length?`<div class="left"><h3>在地图上找</h3><div class="pills">${e.sites.map(n=>`<button class="pill" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:''}
+ ${isS?'':i<L.length-1?`<p><button class="pill" data-next="${L[i+1].id}" style="--c:${L[i+1].c}">${isP?'下一片':'下一章'}：${esc(L[i+1].n)} →</button></p>`:isP?'':`<p><button class="pill" data-next="${PIAN[0].id}" style="--c:${PIAN[0].c}">接着看：旧城分片导览 · ${esc(PIAN[0].n)} →</button></p>`}`;
 }
 panel.addEventListener('click',ev=>{const b=ev.target.closest('.pill');if(!b)return;if(b.dataset.next){setEra(b.dataset.next);panel.scrollIntoView({behavior:'smooth',block:'start'});return}if(b.dataset.r){pickR(b.dataset.r);return}pick(b.dataset.n)});
 function pick(n){showMap('city');const id=siteEra[n];if(cur!==id&&cur!=='pre')setEra(id);if(cur==='pre')setEra(id);
