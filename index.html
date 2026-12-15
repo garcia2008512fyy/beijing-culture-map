@@ -52,6 +52,8 @@ svg{display:block;width:100%;height:auto}svg[hidden]{display:none}
 .pill:hover,.pill[aria-pressed=true]{background:var(--c);color:#fff}
 .tip{margin-top:10px;font-size:15px;line-height:1.7;display:none;background:var(--bg);border-left:4px solid var(--gold);padding:8px 12px}
 .tip.on{display:block}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0 18px}.gal figure,.tph{margin:0}.gal img,.tph img{width:100%;display:block;border-radius:4px;cursor:zoom-in;background:#d8d2c4}.gal img{aspect-ratio:4/3;object-fit:cover}.gal figcaption,.tph figcaption{font-size:13px;line-height:1.5;margin-top:4px}.cr{display:block;font-size:11px;color:var(--mute)}.cr a{color:inherit}.tph{max-width:420px;margin:6px 0 2px}
+#lbx{position:fixed;inset:0;background:rgba(15,14,12,.88);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:99;padding:16px;cursor:zoom-out}#lbx.on{display:flex}#lbx img{max-width:100%;max-height:82vh;border-radius:4px}#lbx p{color:#eee;font-size:14px;margin:10px 0 0;text-align:center;max-width:70ch}#lbx .cr{color:#bbb}
 .blist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.blist .pill{width:100%;text-align:left;min-height:40px}.blist b{display:inline-block;min-width:1.6em;color:var(--c)}.blist .pill[aria-pressed=true] b,.blist .pill:hover b{color:#fff}.blist .go{border-width:3px}.blist .arr{float:right;font-size:13px;opacity:.85}.tip .soonx{margin-top:6px;font-size:13px;color:var(--mute)}.tip .sep{border-top:1px dashed var(--brick);margin:8px 0}
 /* map */
 .site{cursor:pointer}
@@ -194,6 +196,26 @@ const SITES=[
  body:['永乐十五年（1417），皇城的正门和紫禁城同时动工，叫“承天门”，取“承天启运、受命于天”的意思。它是皇城四座门里形制最高的一座：东安、西安、地安三门都只是单层的门殿，只有它下有城台、上有城楼。天顺元年（1457）承天门被雷火焚毁，成化元年（1465）重建。明末李自成撤出北京时，它再次毁于战火。清顺治八年（1651）重建后，改名“天安门”，意思是“受命于天，安邦治民”。','站在它面前，先看到的是一条弯成弓形的外金水河，河上并排五座汉白玉桥；桥前桥后各立一对华表、一对石狮。门外那对华表面朝南，叫“望君归”，盼出巡的皇帝早点回宫；门内那对面朝北，叫“望君出”，劝深居宫中的皇帝常出来看看百姓。连石柱也在替人说话。','再往上看，是一横一纵两块构图。城台东西宽 120 米，深 40 米，高 12.3 米，下有石须弥座，中间是向上收分的红墙，顶上是灰色女墙和黄瓦墙帽；城楼面阔九间、进深五间，重檐歇山，台基宽 61.48 米，正好是城台的一半，楼高 22.4 米，又差不多是城台高度的两倍。宽的托着高的，稳重又挺拔。','城台上开了五个门洞，正对河上的五座桥。正中的御路门最高最宽，只有皇帝能走；两侧是王公门；最外边是品级门，给三品以上的官员。一座门，就把整个朝廷的等级排得清清楚楚。','明清时，天安门前不是今天这样空旷的广场，而是一个被红墙围住的“T”字形宫廷广场：东西两头是长安左门、长安右门，南端是大明门，中间两侧是长长的千步廊，廊外排着吏、户、礼、兵、工各部的衙门。科举放榜时，新科进士从长安左门出去，人称“龙门”；秋审的死囚从长安右门押出，人称“虎门”。国家的大政，就在这道门前一字排开。','二十世纪，天安门见证的不再是皇帝的仪仗。1919 年五四运动，学生在这里集会；1926 年的三一八惨案、1935 年的一二·九运动，都发生在它的周围。1949 年 10 月 1 日，开国大典在天安门城楼上举行。第二年，梁思成领导的国徽设计小组把天安门的正立面放进了国徽正中。如今，城楼上原来挂“天安门”匾的地方，挂的正是国徽：天安门在国徽上，国徽又挂在天安门上。','1950 年代起，长安街被拓宽打通，门外那对华表整体向北挪了 6 米；红墙、千步廊和大明门陆续拆除，“T”字形的宫廷广场变成了今天的天安门广场。1970 年天安门落架重修，为安装国徽抬高了上层檐，城楼比原来高了 87 厘米。'],
  after:'两张图：“天安门古今”把明清的“T”字形宫廷广场和今天的长安街、广场叠在一起看；“城楼立面”按书中尺寸画出城台和城楼的比例。'}
 ];
+
+// 实景照片：均来自维基共享资源（Wikimedia Commons），开放授权，本地压缩存放
+const CM='https://commons.wikimedia.org/wiki/File:';
+const PH={
+ jingshanview:{c:'从景山上南望紫禁城：一片金黄的屋顶，沿中轴线层层向南',by:'EditQ',lic:'CC BY-SA 4.0',f:'Views_of_the_Forbidden_City_from_Jingshan_Park_1.jpg'},
+ wumen:{c:'午门：凹字形的正门，两翼向南伸出，像张开的臂膀',by:'Morio',lic:'CC BY-SA 4.0',f:'Meridian_Gate_(Forbidden_City)_2015_December.jpg'},
+ taihemen:{c:'太和门和门前广场，前景是内金水河的汉白玉石栏',by:'Gerd Eichmann',lic:'CC BY-SA 4.0',f:'Beijing-Verbotene_Stadt-Tor_der_hoechsten_Harmonie-02-gje.jpg'},
+ jinshui:{c:'内金水桥：弯弯的内金水河从太和门广场流过',by:'Gerd Eichmann',lic:'CC BY-SA 4.0',f:'Beijing-Verbotene_Stadt-Goldkanal-02-gje.jpg'},
+ taihedian:{c:'太和殿：立在三层汉白玉台基上，紫禁城里最大的殿',by:'Peter K Burian',lic:'CC BY 4.0',f:'Hall_of_Supreme_Harmony_2018._Forbidden_City.jpg'},
+ yangxin:{c:'遵义门：走进去就是养心殿的院子',by:'Dennis G. Jarvis',lic:'CC BY-SA 2.0',f:'Flickr_-_archer10_(Dennis)_-_China-6232.jpg'},
+ jiaolou:{c:'角楼和筒子河：九梁十八柱七十二条脊',by:'ZhengZhou',lic:'CC BY-SA 4.0',f:'Corner_Tower_of_the_Forbidden_City,_Beijing.jpg'},
+ shenwu:{c:'神武门：紫禁城的北门，今天挂着“故宫博物院”的匾',by:'kallgan',lic:'GFDL',f:'Forbidden_City_Beijing_Shenwumen_Gate.JPG'},
+ tam:{c:'天安门城楼：重檐歇山，面阔九间、进深五间',by:'Rabs003',lic:'CC BY-SA 3.0',f:'Tiananmen_Gate.jpg'},
+ tam2:{c:"天安门城台与城楼，前面是金水河畔的绿地",by:'Stanislav Kozlovskiy',lic:'CC BY-SA 3.0 / GFDL',f:'Tiananmen.JPG'},
+ huabiao:{c:'天安门前的华表，后面是城台和石狮',by:'Another Believer',lic:'CC BY-SA 4.0',f:'Beijing_(November_2016)_-_038.jpg'},
+ duanmen:{c:'穿过天安门向北，迎面就是端门',by:'EditQ',lic:'CC BY-SA 4.0',f:'Duanmen_1.jpg'},
+ duanmen1901:{c:'1901 年的端门（老照片），门前还是荒草地',by:'佚名',lic:'公有领域',f:'Duanmen_1901.jpg'}
+};
+const GAL={gg:['jingshanview','wumen','taihemen','jinshui','taihedian','yangxin','jiaolou','shenwu'],tam:['tam','tam2','huabiao','duanmen','duanmen1901']};
+const PHK={'午门':'wumen','太和门':'taihemen','内金水桥':'jinshui','太和殿':'taihedian','养心殿':'yangxin','角楼':'jiaolou','神武门':'shenwu','天安门城楼':'tam','天安门城台':'tam2','华表':'huabiao','端门':'duanmen'};
 
 const EI=Object.fromEntries([...E,...PIAN,...SITES].map(e=>[e.id,e]));
 const siteEra={};E.forEach(e=>e.sites.forEach(s=>siteEra[s]=e.id));
@@ -950,6 +972,11 @@ MAPS.tam=[
  g+=tx('面阔九间 · 进深五间 · 重檐歇山',cx,c3-5.2*s-48,14,'#8a2a1d');
  g+=tx('一横一纵：城台宽，城楼高，彼此恰好一半与两倍',cx,base+80,15,'#8a5a20');
  return g}}];
+function phCr(k){const p=PH[k];return `<span class="cr">摄影：${esc(p.by)} · ${esc(p.lic)} · <a href="${CM}${encodeURIComponent(p.f)}" target="_blank" rel="noopener">维基共享资源</a></span>`}
+function phFig(k,cls){const p=PH[k];return `<figure${cls?` class="${cls}"`:''}><img src="img/${k}.jpg" alt="${esc(p.c)}" loading="lazy" data-ph="${k}"><figcaption>${esc(p.c)}${phCr(k)}</figcaption></figure>`}
+const lbx=document.createElement('div');lbx.id='lbx';lbx.setAttribute('role','dialog');document.body.appendChild(lbx);
+document.addEventListener('click',ev=>{const im=ev.target.closest('img[data-ph]');if(im){const k=im.dataset.ph;lbx.innerHTML=`<img src="img/${k}.jpg" alt="${esc(PH[k].c)}"><p>${esc(PH[k].c)}${phCr(k)}</p>`;lbx.classList.add('on');return}if(ev.target.closest('#lbx')&&!ev.target.closest('a'))lbx.classList.remove('on')});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lbx.classList.remove('on')});
 const mapbox=document.querySelector('.paper');const mtog=document.getElementById('mtog');const built={};
 function getMap(m){if(built[m.k])return built[m.k];P0=mkP(m.b);CB=m.b;NUMS=m.k.startsWith('hc')?HC_NUM:{};seed=m.k.length*97+13;const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
  el.setAttribute('viewBox',`0 0 ${P0.W} ${P0.H}`);el.setAttribute('role','img');el.setAttribute('aria-label',m.title);el.classList.add('cmap');
@@ -970,7 +997,7 @@ function pickR(r){const ns=r.split('|').filter(n=>(INFO[cur]||{})[n]);if(!ns.len
  const cm=mapbox.querySelector('.cmap:not([hidden])');if(!cm||!cm.querySelector(`[data-r="${CSS.escape(n)}"]`)){const m=findMapFor(n);if(m)showMap(m.k)}
  mapbox.querySelectorAll('.cmap [data-r]').forEach(g=>g.classList.toggle('hl',ns.includes(g.dataset.r)));
  panel.querySelectorAll('.pill[data-r]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.r===r));
- const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=ns.map(n=>{const info=INFO[cur][n];return `<b>${esc(n)}</b><div><span class="tg">古时</span>${esc(info.t)}</div><div><span class="tg">今天</span>${esc(info.n)}</div><div><span class="tg">意义</span>${esc(info.m)}</div>`}).join('<div class="sep"></div>')+(PIAN.includes(EI[cur])&&LISTS[cur]&&LISTS[cur].some(x=>x[2]===r)?'<div class="soonx">这一处的详细介绍待续。</div>':'')}}
+ const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=ns.map(n=>{const info=INFO[cur][n];return `<b>${esc(n)}</b><div><span class="tg">古时</span>${esc(info.t)}</div><div><span class="tg">今天</span>${esc(info.n)}</div><div><span class="tg">意义</span>${esc(info.m)}</div>${PHK[n]?phFig(PHK[n],'tph'):''}`}).join('<div class="sep"></div>')+(PIAN.includes(EI[cur])&&LISTS[cur]&&LISTS[cur].some(x=>x[2]===r)?'<div class="soonx">这一处的详细介绍待续。</div>':'')}}
 
 chips.innerHTML=E.map(e=>`<button class="chip" data-e="${e.id}" style="--c:${e.c}" aria-pressed="false">${esc(e.id==='pre'?'总览':e.n)}${e.y?`<small>${esc(e.y)}</small>`:''}</button>`).join('');
 const PALL=['皇城','皇城外东片','皇城外西片','内城南片（一）','内城南片（二）','内城北片（一）','内城北片（二）','内城东片（一）','内城东片（二）','内城西片（一）','内城西片（二）','前门外西片','前门外东片','外城南片','外城西片','外城东片'];
@@ -986,7 +1013,7 @@ function setEra(id,nopush){if(!EI[id])id='pre';if(!nopush&&id!==cur)history.push
  svg.querySelectorAll('.site').forEach(g=>{g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id));g.classList.remove('hl')});
  panel.style.setProperty('--c',e.c);svg.classList.toggle('all',id==='pre');setupMaps(id,e.c);
  panel.innerHTML=`${isS?`<p style="margin:0 0 8px"><button class="pill" data-next="${e.parent}" style="--c:${EI[e.parent].c}">← 回到${esc(EI[e.parent].n)} ${LISTS[e.parent].length} 处</button></p>`:''}<div class="no">${isS?'旧城分片导览 · '+esc(EI[e.parent].n)+' · 第 '+e.num+' 处':isP?'旧城分片导览 · 第 '+(i+1)+' 片 · '+esc(e.n):i?'第 '+i+' 章 · '+esc(e.n):'序章'}</div><h2>${esc(e.title)}</h2>${e.y?`<div class="yr">${esc(e.y)}</div>`:''}
- <p class="lead">${esc(e.lead)}</p>${e.body.map(b=>`<p>${esc(b)}</p>`).join('')}${e.quote?`<p class="q">${esc(e.quote)}</p>`:''}${e.after?`<p>${esc(e.after)}</p>`:''}
+ <p class="lead">${esc(e.lead)}</p>${e.body.map(b=>`<p>${esc(b)}</p>`).join('')}${e.quote?`<p class="q">${esc(e.quote)}</p>`:''}${e.after?`<p>${esc(e.after)}</p>`:''}${GAL[e.id]?`<h3 style="margin-top:16px">实景照片</h3><div class="gal">${GAL[e.id].map(k=>phFig(k)).join('')}</div>`:''}
  ${LISTS[e.id]?`<div class="left"><h3>本片 ${LISTS[e.id].length} 处古建筑（按书中顺序，点一点看古今对比）</h3><ol class="blist">${LISTS[e.id].map(([k,nm,r])=>(()=>{const s=SITES.find(x=>x.parent===e.id&&x.num===k);return s?`<li><button class="pill go" data-next="${s.id}" aria-pressed="false"><b>${k}</b> ${esc(nm)} <span class="arr">详情 →</span></button></li>`:`<li><button class="pill" data-r="${esc(r)}" aria-pressed="false"><b>${k}</b> ${esc(nm)}</button></li>`})()).join('')}</ol><h3 style="margin-top:14px">图上其他地方</h3><div class="pills">${Object.keys(INFO[e.id]).filter(n=>!LISTS[e.id].some(x=>x[2].split('|').includes(n))).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:INFO[e.id]?`<div class="left"><h3>提到的地方（点一点，看古今对比）</h3><div class="pills">${Object.keys(INFO[e.id]).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:e.sites.length?`<div class="left"><h3>在地图上找</h3><div class="pills">${e.sites.map(n=>`<button class="pill" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:''}
  ${isS?'':i<L.length-1?`<p><button class="pill" data-next="${L[i+1].id}" style="--c:${L[i+1].c}">${isP?'下一片':'下一章'}：${esc(L[i+1].n)} →</button></p>`:isP?'':`<p><button class="pill" data-next="${PIAN[0].id}" style="--c:${PIAN[0].c}">接着看：旧城分片导览 · ${esc(PIAN[0].n)} →</button></p>`}`;
 }
