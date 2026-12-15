@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北京文化地图</title>
+<meta name="claude:search" content="北京文化地图：一张手绘感的北京古城地图，墨线、淡彩和宣纸底色，叠画蓟城、唐幽州、辽南京、金中都、元大都和明清北京的城址。点选一个朝代，右侧讲出那一段北京城的故事，地图上同时亮起当时的城和留下的古建，点圆点看来历。类似手绘历史地图、城市故事图册。">
+<link rel="preload" href="fonts/msz.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Ma Shan Zheng";src:url(fonts/msz.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url(fonts/serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url(fonts/sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+</style>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ece9e2,#131416);--ink:light-dark(#1d1d1f,#ecebe7);--mute:light-dark(#5d5b57,#a9a69f);
+--wall:light-dark(#3e4247,#b9bcc0);--brick:light-dark(#dedad1,#25272b);--card:light-dark(#f7f5f0,#1c1d20);
+--red:light-dark(#b4271c,#ef5a43);--gold:light-dark(#d99a1e,#e7b347)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+a{color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.site:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.lede{color:var(--mute);margin:10px 0 0;max-width:64ch}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+.mapcol{position:sticky;top:12px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.mapcol{position:static}}
+.paper{border-radius:4px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+svg{display:block;width:100%;height:auto}svg[hidden]{display:none}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:4px 12px;border-radius:4px;border:2px solid var(--c);background:transparent;font-weight:700;font-size:15px;line-height:1.25;text-align:left}
+.chip small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.chip[aria-pressed=true]{background:var(--c);color:#fff}
+.panel{margin-top:14px;background:var(--card);border-radius:6px;padding:clamp(18px,2.5vw,28px);border-top:6px solid var(--c)}
+.no{font:700 14px "Noto Sans SC",sans-serif;color:var(--c)}
+.panel h2{font-size:clamp(24px,2.8vw,32px);margin:6px 0 4px}
+.yr{color:var(--mute);font-size:15px}
+.panel p{margin:14px 0 0}
+.panel p.lead{font:600 19px/1.7 "Noto Serif SC",serif;color:var(--c)}
+.q{border-left:4px solid var(--c);padding:2px 0 2px 14px;font-family:"Noto Serif SC",serif;color:var(--mute)}
+.left{margin-top:20px;border-top:1px solid var(--brick);padding-top:14px}
+.left h3{font-size:16px;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:2px solid var(--c);background:transparent;border-radius:4px;padding:4px 10px;min-height:40px;font-size:15px}
+.pill:hover,.pill[aria-pressed=true]{background:var(--c);color:#fff}
+.tip{margin-top:10px;font-size:15px;line-height:1.7;display:none;background:var(--bg);border-left:4px solid var(--gold);padding:8px 12px}
+.tip.on{display:block}
+/* map */
+.site{cursor:pointer}
+.site .lb{font:22px "Ma Shan Zheng",serif;fill:#2a2522;paint-order:stroke;stroke:#efe4c9;stroke-width:4px;stroke-linejoin:round}
+.site.dim{opacity:0;pointer-events:none}
+#map.all .site .lb{display:none}
+.site.hl .dot{stroke:#2a2522;stroke-width:3}
+.cmap .rf{cursor:pointer}.cmap .rf:focus-visible{outline:3px solid var(--gold)}.cmap .rf.hl{filter:drop-shadow(0 0 4px #d99a1e) drop-shadow(0 0 2px #d99a1e)}.cmap .rf.hl .dot{stroke:#2a2522;stroke-width:3}.cmap .lb{font:22px "Ma Shan Zheng",serif;fill:#2a2522;paint-order:stroke;stroke:#efe4c9;stroke-width:4px;stroke-linejoin:round}.tip div{margin-top:4px}.tg{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:3px;padding:0 6px;margin-right:8px;line-height:1.6}
+.old{transition:opacity .4s}.old.dim{opacity:.0}
+.lbl{font-family:"Ma Shan Zheng",serif}
+@media(prefers-reduced-motion:reduce){.old{transition:none}}
+footer{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>北京文化地图</h1>
+<p class="lede">三千年里，北京城“搬”过好几次家：先在西南的蓟丘旁生根，一千多年后元朝在东北的湖边另起新城，明朝又把它往南推成一个“凸”字。点一个朝代，看那一段北京的故事。</p>
+<div class="links"><a href="https://claude.ai/artifact/GgBUPpvGipfP8o2RX6qhwu">北京内城九门复原图 →</a><a href="https://claude.ai/artifact/XQbPmNjyfajv2znr5DWsR2">北京胡同结构图解 →</a></div>
+<div class="grid">
+ <div class="mapcol"><div class="paper"><svg id="map" viewBox="0 0 640 640" role="img" aria-label="手绘北京古城变迁图"></svg></div>
+ <div class="chips" id="mtog" hidden style="margin-top:10px"></div>
+ <p class="note">手绘示意图，城址和古建位置依历代城址变迁图和今天的地理位置画出，只表示大概方位。总览只标圆点，点朝代或圆点看名字。</p></div>
+ <div>
+  <div class="chips" id="chips"></div>
+  <article class="panel" id="panel" aria-live="polite"></article>
+ </div>
+</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><footer>故事内容主要依据李路珂等编著《北京古建筑地图（上）》（清华大学出版社，2009）“北京古城史略”一章。</footer></div></section>
+<script>
+{
+const E=[
+{id:'pre',n:'序',y:'',c:'#3e4247',title:'一座会搬家的城',
+ lead:'北京的城址挪过好几次，每一次背后都有一个理由：水、战争，或者一个王朝的面子。',
+ body:['今天的二环路，大致就是明清北京城墙的位置。可在它之前，这片平原上已经先后立起过蓟城、幽州、辽南京、金中都和元大都。前四座城一直叠在西南角的同一块地方，一座压着一座；元朝忽必烈第一次离开那里，到东北的湖边另起新城；明朝又把元大都往南推了一截，才有了明清北京的模样。','这张手绘图上，北边方正的是明清内城，南边扁宽的是外城；用彩色虚线勾出的，是早已消失的几座古城。点上面的朝代，一座一座看。'],
+ sites:[],view:'all'},
+{id:'ji',n:'蓟城',y:'前1046年起',c:'#8c7f66',title:'山口与平原之间的一座城',
+ lead:'北京城最初的样子，是一座守着门户的城：南边只有一条路，北边有两道山口。',
+ body:['燕国的都城叫做“蓟”，这就是北京城最初的前身。公元前 1046 年，周武王把北方分封给蓟和燕；后来燕国吞并了蓟，却舍弃了自己在房山琉璃河的旧都，搬进了蓟城，连名字也一并沿用下来。征服者看中了被征服者的家，因为这块地方实在太好了。','蓟城坐落在一片不大的平原上，就是今天所说的北京小平原。它西、北、东三面都被重山环抱：西边是太行山的余脉西山，北边是军都山和燕山；只有正南一面，敞向辽阔的华北大平原。永定河从西山峡谷里冲出来，堆出了这片平原，河东岸的莲花池，又给城里送来了水。','可南面也不是处处能走。古时候小平原的东南一带，分布着大片沼泽，挡住了去华北的路。幸好西南一角挨着太行山东麓，地势高，路也好走，它就成了小平原通往华北大平原唯一的门户。蓟城，正卡在这扇门口。','回头往北看，环抱的群山里有几道天然峡谷。西北角的南口，离城大约一百里，穿过口内的居庸关、八达岭，一路翻过大小山间盆地，就能登上蒙古高原；东北角的古北口，离城大约二百里，越过丘陵山地，是通往松辽平原的捷径。山后的草原、林海，山前的大平原，南来北往的人和货，都要从这片小平原经过，蓟城就是它们交汇的枢纽。','从秦始皇统一天下起，到唐朝末年，前后大约一千年，蓟城一直是这个统一国家东北方向的重镇。太平年月里，它是汉族和东北各民族互通有无的集市，司马迁说这里物产丰饶，处在南北之间，是北方的一大都会。可一旦遇上好大喜功的帝王，同样的交通优势就让它变成经略东北的前线基地。隋炀帝、唐太宗都曾亲自领兵来到蓟城。7 世纪初，隋炀帝开凿运河，南起江都（今扬州），北到涿郡的治所，也就是蓟城，这就是后来南北大运河的先声。','一千多年里，城址几乎没有动过，可地面上什么也没留下。唐代诗人陈子昂登上幽州台时，眼前的城已经老了一千七百年，他写下的是：'],
+ quote:'前不见古人，后不见来者。念天地之悠悠，独怆然而涕下。',
+ after:'蓟城的位置，大致在今天广安门一带，就在明清外城西墙的广安门外。点下面的地名，看它古时什么样、今天在哪、为什么重要。',
+ sites:['蓟城故址'],view:['ji']},
+{id:'tang',n:'唐幽州',y:'618–907',c:'#c0732a',title:'边城，和一座为亡魂建的寺',
+ lead:'一场打输了的仗，留下了北京城里历史最悠久的古刹。',
+ body:['唐代的幽州是边关重镇，诗里写它“沙场烽火侵胡月”。贞观十八年（644）冬，唐太宗决意亲征高丽，第二年四月在幽州南郊誓师出发。高丽顽强抵抗，大军被迫撤退，十月退回幽州。','为了安抚军心，太宗下令在城东南角建一座寺，悼念战死的将士。这座寺修了半个世纪，到武则天万岁通天元年（696）才建成，名字就叫“悯忠寺”。寺中观音阁高耸，当时的俗话说“悯忠高阁，去天一握”，它是整座幽州城最高的地标。','悯忠寺就是今天宣南的法源寺。一千三百年过去，它还在原地，没挪过地方。','那时的幽州实行里坊制：坊墙围起一块块住区，入夜关闭坊门，谁也不许上街，近乎军事管制。安史之乱时，史思明索性把子城改成“皇城”，在边城里做起了皇帝梦。'],
+ after:'城外西南的房山云居寺，还留着隋唐开凿的雷音洞，是北京最古老的建筑遗存；西山的戒台寺、卧佛寺也始建于这时。',
+ sites:['法源寺'],view:['tang']},
+{id:'liao',n:'辽南京',y:'938–1122',c:'#7656a0',title:'草原上来的“南京”',
+ lead:'契丹人从西拉木伦河畔南下，把幽州变成了陪都。北京第一次成了一个王朝的都城。',
+ body:['唐朝没落以后，中原接连换了五个短命的小王朝，史称五代。就在这段混乱里，幽州和它周围的土地落进了契丹人手中：936 年，石敬瑭为了借契丹的兵当上皇帝，把“幽云十六州”拱手割让。','契丹兴起于今天西辽河上游、西拉木伦河一带的山区。他们一拿下幽州，就在这里建立陪都，改称南京，又叫燕京，把它当作南下进攻华北大平原的据点。这就是历史上与北宋对峙了一百多年的辽。对中原王朝，这是一段屈辱；对北京，却是命运的转折：从这一刻起，它不再只是边城，而是一步步走向政治中心。','不过，辽虽然给了幽州一个都城的名分，却没有大规模建设，基本沿用了幽州旧城。今天的牛街到南樱桃园，就是当年城里的南北大街；广安门内外大街，就是东西大街。子城里修了宫城，从子城南门丹凤门到大城北门通天门，第一次出现了一条南北中轴线。子城东北角的“燕角楼”是全城的地标，今天“南线阁、北线阁”的地名，有学者认为就是“燕角”叫走了样。','辽代皇帝极度崇佛，道宗据说“一岁饭僧三十六万，一日而祝发三千”，城里的寺庙“如棋布星列，无虑数百”。如今它们几乎都化成了尘土，只剩一座塔还站着，那就是天宁寺塔，北京城区最古老的建筑。','辽守住了南京一百八十多年，却没能守住自己。松花江上，又一个民族正在崛起。'],
+ sites:['天宁寺塔','牛街'],view:['tang']},
+{id:'jin',n:'金中都',y:'1153–1215',c:'#c98a12',title:'女真人的都城，汉人工匠的手艺',
+ lead:'一座少数民族王朝下令修建、汉族工匠设计施工的都城，修得极尽豪华，却不到一百年就被一把火烧光。',
+ body:['兴起于松花江上的女真人建立金朝，灭辽之后占据了幽州城。和辽不一样，女真人第一次把都城从松花江畔迁到了这里：1153 年，海陵王完颜亮迁都燕京，正式改名中都。北京第一次成为一个王朝的正式首都。','金人不只是住进来，还动手改建。先把大城向东、西、南三面扩展，北面大体不动，面积大为增加；再在城内中部的前方修筑皇城和宫殿，宫里宫外点缀着苑林，工事极尽豪华。宫城的北面、大城北门以内，是全城最大的市场，时人说“陆海百货，聚于其中”。','工程浩大，相传征调的民夫多达八十万，兵工也有四十万。更值得注意的是：下令修城的是女真统治者，参与设计和施工的却都是汉族工匠，规制也照着汉族都城的传统和本地的特点来做，宫殿图样就是派画工照北宋汴京描下来的。建材里，有从真定府“潭园”运来的木材，有从汴梁拆来的门窗，还有宋徽宗在汴梁城东北角堆起的假山“艮岳”上的太湖石。今天北海琼华岛上那些玲珑的石头，据说就有从开封来的。','宫城前用千步廊围出“T”字形广场，后来元、明的宫前广场都照这个格局来做。金章宗爱游赏，选定了“燕京八景”，卢沟晓月、琼岛春阴、太液秋风，这个名单流传了八百年。','可这座城扩建之后不到一百年就毁了。1215 年，蒙古骑兵突破南口一带的天险，冲进小平原，杀入中都。那时他们还没打算在这里建都，大肆抢掠之后纵火焚城，大火时燃时熄，前后烧了一个多月。最豪华的宫城，荡然无存。','只有“燕京”这个名字一直没丢：北宋人叫它燕京、燕山府，蒙古人在这里设“燕京路”。又过了四十多年，1260 年，成吉思汗的孙子忽必烈怀着灭南宋、统一中国的雄心，从蒙古高原上的都城和林来到了燕京。'],
+ after:'金代留下的：西四的万松老人塔（二环以内最古老的建筑）、宫中御苑鱼藻池（今青年湖）、城外的卢沟桥，还有几段城墙遗迹。',
+ sites:['万松老人塔','鱼藻池','白云观','琼华岛'],view:['jin']},
+{id:'yuan',n:'元大都',y:'1267–1368',c:'#b4271c',title:'不住废墟，围着一座湖另起新城',
+ lead:'忽必烈没有住进烧毁的旧城，而是住进了城外幸存的离宫。一座新的都城，就围着这座离宫长了出来。',
+ body:['中都被毁之后，“燕京”这个名字一直没丢。四十多年后的 1260 年，成吉思汗的孙子忽必烈怀着消灭南宋、统一中国的雄心，从蒙古高原上的都城和林来到燕京。可城里的金朝宫殿早成了废墟，战乱后一片萧条。他没有住进城里，而是“驻跸燕京近郊”。','他住的，是中都城东北几里外的一座离宫。那里原本是一片天然湖沼，历代人在湖边开出水田，有了北方少见的江南景色。金世宗大定十九年（1179），在这里正式建起离宫，名叫大宁宫，后来改称寿安宫、万宁宫。大概就在那时，湖沼被大加疏浚，挖出的泥土堆成了湖中的琼华岛，相传岛上从汴梁艮岳运来的太湖石，也是这时堆上去的。金章宗常来游息，奢华到要下令“减万宁宫陈设九十四所”。1215 年蒙古骑兵突破南口、围攻中都时，万宁宫在城外东北，成了战场的后方；城里的宫殿烧成灰烬，它却侥幸保全了下来。','忽必烈一住下，就开始经营这座岛。1262 年修琼华岛，1264 年再修。1265 年，工匠用一整块黑质白章的玉石雕成一只大酒瓮，叫“渎山大玉海”，他很高兴，命人放进岛上的广寒殿；第二年又献上一张精雕的卧床“五山珍御榻”，也放进广寒殿，同年三修琼华岛。1264 年他宣布定都燕京，恢复“中都”之名；1267 年，新城开始动工；1271 年改国号为“元”，第二年新城定名“大都”。','大都并不建在金中都的旧址上。如果说金中都是在北京最早的城址上建起的最后、也是最大的一座城，那么大都就是在一片新址上，为今天的北京城打下了最初的基础。','动工之前，先做了详细的地形测量，再定下全城的总体规划；先按地势的倾斜铺好地下的排水道，再在地面上分区设计。宫殿不是机械地摆在城中央，而是以琼华岛和周围的湖泊太液池（今天的北海和中海，南海那时还没有）为中心，把三组宫殿环湖排开：东岸南边是皇帝的大内，就是紫禁城的前身；东岸北边留作大片绿地，养着珍禽异兽，叫“灵囿”，大约在今天景山一带，那时景山还不存在；西岸南北两组，是太子的隆福宫和太后的兴圣宫，隔湖与大内鼎足而三。两宫之间，一座大木桥横跨湖心，通到东岸，它是今天北海大桥最初的前身。严整的宫殿和妩媚的湖山，就这样融成了一体。','这个核心外面围了一道萧墙，后来叫皇城；再外面才是大城。大城北面只有两座门，其余三面各三座，共十一门，相对的城门之间是宽阔平直的大道。大道之间是一排排街巷，为了采光、抵挡北风，以东西向的横街为主，排得很密，南北向的只是次要的。全城分为五十坊。皇城东边是祭祖的太庙，西边是祭土地五谷的社稷坛，左右对称，更衬出大内的分量。','大内正殿里皇帝的宝座，正在东西两面城墙的中点上，从这里画一条南北的垂线，就是全城的中轴线。沿着它向北，在另一片湖泊海子（今什刹海）的东北岸，立起了钟楼和鼓楼，这里离东西两墙、南北两墙都大致相等，是全城的几何中心，也是城里最大的市场。','这正是《周礼·考工记》里帝都的理想：方城，每面三门，城内正中前面是朝廷，后面是市场，左边太庙，右边社稷，简单说就是“前朝后市，左祖右社”。大都不是正方形，北面也只有两门，可主要的布局都合乎这个原则，又结合了本地的山水。它不是机械的模仿，而是创造。','还有一个巧合：大内的正殿叫“大明殿”。大都建成刚刚一百年，1368 年，朱元璋在南京称帝，建立的王朝就叫“明”。'],
+ after:'今天还能看到的元代痕迹：北海白塔山（琼华岛）和团城的渎山大玉海、地安门外的万宁桥、北边的元大都城垣遗址公园、妙应寺白塔、孔庙大门；东四、西四、南锣鼓巷一带的胡同，还保留着元代的格局。',
+ sites:['积水潭','万宁桥','钟鼓楼','妙应寺白塔','孔庙','和义门','古观象台','东岳庙','元土城'],view:['yuan']},
+{id:'ming',n:'明北京',y:'1368–1644',c:'#3e4247',title:'把城往南推，推成一个“凸”字',
+ lead:'北墙缩进去，南墙推出去，最后因为没钱，城变成了一个“凸”字。',
+ body:['1368 年，徐达攻入大都，改名北平。为了“削王气”，元朝的宫殿被拆毁。北部人烟稀少，又不好防守，于是北墙往南缩了五里，新开两座门：德胜门、安定门。刚打完仗的人，把愿望都写进了门的名字里。被丢在城外的那段元代北墙从此无人照管，反倒保存到了今天。','朱棣迁都北京后，从 1406 年到 1420 年修建宫殿城垣，南墙往南推了二里。挖紫禁城护城河的土堆成一座山，就是景山，成了全城的制高点。','到嘉靖年间，蒙古骑兵几次打到城下，城外的居民又越来越多，朝廷决定在四面加筑一圈外城。可钱不够，只修完南面一段，就只好把两头折回来接上内城的角楼。北京就这样成了“凸”字形，也就是地图上的样子：上面方正的是内城，下面扁宽的是外城。','内城九门，外城七门，城楼、箭楼、角楼加起来原有四十座，今天只剩四座：正阳门城楼和箭楼、德胜门箭楼、东南角楼。从永定门到钟鼓楼的中轴线长近 8 公里，梁思成说它像一出戏：永定门是序幕，正阳门是开端，午门到景山是高潮，钟鼓楼是尾声。'],
+ sites:['德胜门箭楼','景山','正阳门','东南角楼','永定门','天坛'],view:'city'},
+{id:'qing',n:'清北京',y:'1644–1860',c:'#2c6e6a',title:'城没变，人搬了家',
+ lead:'一道城墙，把一座城分成了两种生活。',
+ body:['清朝几乎原样接收了明北京城，变的是住在里面的人。1648 年，顺治下令满汉分居：内城归八旗，汉族官员和商民一律迁到外城；白天可以进内城，夜里不许留宿。','内城建起一座座王府，从亲王到奉恩将军分十二等，正门几间、正殿几间，都有定制，不能僭越。王府里规矩最少的地方是花园，也因此成了最有创造力的地方。','外城的宣武门外成了汉族士大夫的天下。各地会馆一座挨一座，进京赶考的举子住进来，琉璃厂的书肆飘着墨香，这就是“宣南文化”。商业也跟着人走，从明代宫前的棋盘街南移到前门大街，大栅栏、鲜鱼口热闹得“恒日暮不休”。','城外西北，康熙、雍正、乾隆三代人经营“三山五园”，一座园林之城和凸字形的帝都并肩而立。内城一座挨一座的王府，外城密密麻麻的会馆和小街，就是这段历史留下的样子。'],
+ sites:['前门大街','琉璃厂','宣南会馆'],view:'city'},
+{id:'qm',n:'清末',y:'1860–1911',c:'#5b7a2e',title:'洋楼进城',
+ lead:'古城第一次被迫改变自己的模样。',
+ body:['1860 年，英法联军烧毁了圆明园。四十年后，八国联军进京。1900 年以后，正阳门东边的东交民巷被划为使馆区，各国按自己的想法盖楼，围起一座占地约 100 公顷、差不多一个半紫禁城大的“城中之城”。','洋风随之刮进城里：大理院、京师女子师范学堂、北京饭店老楼、户部银行、正阳门火车东站……民间也纷纷给铺面装上西洋式门脸。梁思成后来感叹，那是一个“凡是西方的都是好的”的年代。','马路、火车站、自来水、电灯，也都是这时进的城。'],
+ sites:['东交民巷','北京饭店'],view:'city'},
+{id:'mg',n:'民国',y:'1912–1949',c:'#3e5f9e',title:'古都学着做一座现代城市',
+ lead:'皇家的东西，变成了大家的。',
+ body:['清帝退位后，1914 年朱启钤创办京都市政公所，这是中国第一个城市规划与市政部门。他改造正阳门，让车马不必再挤城门洞；修环城铁路；把皇家禁地开放成公园；故宫成了博物院。','建筑上出现了三种声音。一种照搬西方，比如盐业银行、大陆银行、劝业场。一种是西方建筑师给新楼戴上中国的大屋顶，比如协和医学院、燕京大学、北平图书馆，先声是 1907 年南沟沿的中华圣公会教堂。还有一种来自中国自己的建筑师杨廷宝、梁思成，他们想做有中国味道的现代建筑，比如交通银行、仁立地毯公司铺面。','到 1949 年，明清北京城的绝大部分依然完好。美国规划师培根说，北京“可能是人类在地球上最伟大的单一作品”。'],
+ sites:['协和医学院','北平图书馆','中华圣公会','交通银行'],view:'city'}
+];
+const H={
+'蓟城故址':'北京建城之始（前1046）。蓟城因城西北的蓟丘得名，位置在今广安门一带，地面已无遗存。',
+'法源寺':'唐代的悯忠寺，唐太宗为悼念东征阵亡将士下令修建，696 年建成。',
+'天宁寺塔':'辽代砖塔，北京城区最古老的建筑。在广安门外。',
+'牛街':'辽南京城里的南北大街，就是今天的牛街到南樱桃园一线。',
+'鱼藻池':'金中都宫中的御苑，今天的青年湖就是它的遗址。',
+'万松老人塔':'金元之间的砖塔，二环以内最古老的建筑，在西四牌楼西南的砖塔胡同口。砖塔胡同的名字从元代用到今天。',
+'琼华岛':'金代离宫里的岛，山上的太湖石是从北宋汴京拆运来的。元大都就以这里为中心规划。',
+'白云观':'金中都北城墙就在白云观北边不远。它也是元代的著名道观，保存至今，但已无元代建筑。',
+'积水潭':'元代叫“海子”，通惠河漕运的终点，东岸的斜街市就是“前朝后市”的“市”。',
+'万宁桥':'元大都中轴线上的桥，俗称“后门桥”，是城区仅存的元代遗存之一。',
+'钟鼓楼':'元代在全城中心台北面建鼓楼、钟楼，明清重建；明清中轴线的“尾声”。',
+'妙应寺白塔':'元代白塔，俗称白塔寺，在阜成门内。',
+'孔庙':'孔庙的大门是元代遗存。紧挨着国子监。',
+'和义门':'元大都的和义门，明代改建为西直门。1969 年拆西直门箭楼时发现了包在里面的元代城门。',
+'古观象台':'原本是元大都的东南角楼，明清在这里观测天象。',
+'东岳庙':'朝阳门外的元代道观，主建筑群仍保留元代的“工”字形布局。',
+'元土城':'明朝放弃的元大都北城墙，在明城北面，今元大都城垣遗址公园。',
+'德胜门箭楼':'明初北墙南缩后新开的城门，箭楼今存。',
+'景山':'用挖紫禁城护城河的土堆成，明北京的制高点和几何中心。',
+'正阳门':'俗称前门，城楼是今天北京城楼中最大、也是硕果仅存的一座。',
+'东南角楼':'内城东南角楼，今天仅存的四座城门建筑之一。',
+'永定门':'外城正门，中轴线的起点、整出“戏”的序幕。',
+'天坛':'明代郊坛，在中轴线“序幕”段的东侧。',
+'前门大街':'清代商业中心从棋盘街南移到这里，两侧是大栅栏、鲜鱼口。',
+'琉璃厂':'宣南书肆集中地，汉族士大夫文化的象征。',
+'宣南会馆':'满汉分居后，宣武门外成了会馆和士大夫聚居的地方。',
+'东交民巷':'1900 年后的使馆区。',
+'北京饭店':'清末“洋风”公共建筑，老楼今存，在东长安街。',
+'协和医学院':'1925 年新校舍，建在豫亲王府旧址上，西洋建筑师给它戴上了中国大屋顶。',
+'北平图书馆':'1931 年新馆，在北海西南的文津街，“中国传统复兴式”的代表。',
+'中华圣公会':'1907 年建于南沟沿，北京最早的“宫殿式”教堂。当时南沟沿还是一条水沟。',
+'交通银行':'杨廷宝设计，现代建筑配中国传统细部，在西交民巷。'
+};
+
+const EI=Object.fromEntries(E.map(e=>[e.id,e]));
+const siteEra={};E.forEach(e=>e.sites.forEach(s=>siteEra[s]=e.id));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- hand-drawn helpers ---------- */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function wob(pts,amp=1.6,closed=true,step=9){
+ const P=closed?[...pts,pts[0]]:pts;const out=[];let ph=rnd()*6,ph2=rnd()*6;let t=0;
+ for(let i=0;i<P.length-1;i++){const [x0,y0]=P[i],[x1,y1]=P[i+1];const L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.round(L/step)),nx=-(y1-y0)/L,ny=(x1-x0)/L;
+  for(let k=0;k<n;k++){const u=k/n;t+=step;const o=amp*(Math.sin(t*.045+ph)*.7+Math.sin(t*.13+ph2)*.3)+(rnd()-.5)*amp*.5;out.push([x0+(x1-x0)*u+nx*o,y0+(y1-y0)*u+ny*o])}}
+ if(!closed)out.push(P[P.length-1]);
+ let d=`M${out[0][0].toFixed(1)},${out[0][1].toFixed(1)}`;
+ for(let i=1;i<out.length-1;i++){const m=[(out[i][0]+out[i+1][0])/2,(out[i][1]+out[i+1][1])/2];d+=`Q${out[i][0].toFixed(1)},${out[i][1].toFixed(1)} ${m[0].toFixed(1)},${m[1].toFixed(1)}`}
+ const l=out[out.length-1];d+=`L${l[0].toFixed(1)},${l[1].toFixed(1)}`;return d+(closed?'Z':'')}
+function blob(cx,cy,rx,ry,irr=.22,n=14){const p=[];const ph=rnd()*6;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,r=1+irr*(Math.sin(a*3+ph)*.6+(rnd()-.5));p.push([cx+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r])}return wob(p,.8,true,7)}
+const ink='#2a2522';
+function stroke(pts,w=2.2,col=ink,closed=true,amp=1.6,extra=''){return `<path d="${wob(pts,amp,closed)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/><path d="${wob(pts,amp*1.2,closed)}" fill="none" stroke="${col}" stroke-width="${w*.45}" opacity=".45" stroke-linecap="round"/>`}
+function tower(x,y,s=1){const r=()=>((rnd()-.5)*1.2).toFixed(1);return `<g transform="translate(${x},${y}) scale(${s})"><path d="M${-9+ +r()},1 Q0,${-3+ +r()} ${9+ +r()},1" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/><path d="M-6,0 L-6,6 M6,0 L6,6 M-7,6 L7,6" stroke="${ink}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M-5,-2 Q0,-7 5,-2" fill="none" stroke="${ink}" stroke-width="1.3"/></g>`}
+function hill(x,y,w){return `<path d="M${x-w},${y} Q${x-w*.4},${y-w*.9} ${x},${y-w*.2} Q${x+w*.35},${y-w*1.1} ${x+w},${y}" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/><path d="M${x-w*.5},${y-2} q${w*.2},-${w*.25} ${w*.35},0" fill="none" stroke="${ink}" stroke-width="1" opacity=".6"/>`}
+/* ---------- geometry (schematic) ---------- */
+const INNER=[[200,174],[223,150],[500,150],[500,400],[200,400]];
+const OUTER=[[170,400],[530,400],[530,528],[170,528]];
+const OLD={yuan:{p:[[205,42],[505,42],[505,352],[205,352]],l:'元大都',lx:214,ly:72},
+ jin:{p:[[44,368],[262,372],[260,582],[46,578]],l:'金中都',lx:54,ly:566},
+ tang:{p:[[100,384],[246,386],[244,520],[102,518]],l:'唐幽州·辽南京',lx:108,ly:508},
+ ji:{c:[172,452,30],l:'蓟城',lx:128,ly:418}};
+const S={'蓟城故址':[172,452],'法源寺':[232,466],'天宁寺塔':[140,428],'牛街':[214,500],'鱼藻池':[150,488],'万松老人塔':[262,262],
+'琼华岛':[314,210],'白云观':[180,394],'积水潭':[266,166],'万宁桥':[343,182],'钟鼓楼':[346,158],'妙应寺白塔':[228,240],'孔庙':[428,162],
+'和义门':[200,190],'古观象台':[486,384],'东岳庙':[552,262],'元土城':[300,42],'德胜门箭楼':[272,150],'景山':[350,228],'正阳门':[350,400],
+'东南角楼':[500,400],'永定门':[350,528],'天坛':[408,474],'前门大街':[352,440],'琉璃厂':[300,430],'宣南会馆':[262,446],'东交民巷':[398,388],
+'北京饭店':[420,350],'协和医学院':[440,318],'北平图书馆':[300,250],'中华圣公会':[244,300],'交通银行':[322,386]};
+const svg=document.getElementById('map');
+function build(){
+ seed=11;
+ const defs=`<defs><filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .2  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <filter id="blot" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter>
+ <filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9" result="d"/><feGaussianBlur in="d" stdDeviation="1.2"/></filter>
+ <radialGradient id="vig" cx="50%" cy="48%" r="70%"><stop offset="60%" stop-color="#7a5a2a" stop-opacity="0"/><stop offset="100%" stop-color="#7a5a2a" stop-opacity=".28"/></radialGradient>
+ <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0,0 L0,6" stroke="#6f8d6a" stroke-width="1" opacity=".5"/></pattern></defs>`;
+ let g='';
+ g+=`<rect width="640" height="640" fill="#efe4c9"/><rect width="640" height="640" filter="url(#paper)" fill="#fff"/><rect width="640" height="640" fill="url(#vig)"/>`;
+ /* western hills */
+ g+=`<g opacity=".75">${hill(40,120,26)}${hill(78,104,20)}${hill(24,170,18)}${hill(60,150,14)}</g><text class="lbl" x="30" y="200" font-size="20" fill="#5d5b57">西山</text>`;
+ /* water washes */
+ const W='#9fbfbd';
+ g+=`<g filter="url(#wash)" fill="${W}" opacity=".85"><path d="${blob(272,165,24,11,.3)}"/><path d="${blob(302,186,14,15,.3)}"/><path d="${blob(310,216,14,22,.25)}"/><path d="${blob(306,272,11,30,.22)}"/><path d="${blob(470,488,10,8)}"/><path d="${blob(196,470,9,7)}"/><path d="${blob(110,432,12,10)}"/></g>`;
+ g+=`<text class="lbl" x="250" y="146" font-size="16" fill="#3d6a68" opacity=".9">什刹海</text>`;
+ /* moat */
+ g+=`<g opacity=".8">${stroke([[192,168],[218,142],[508,142],[508,394],[538,394],[538,536],[162,536],[162,394],[192,394]],2,'#7ea9a8',true,1.4)}</g>`;
+ /* old cities */
+ Object.entries(OLD).forEach(([id,o])=>{const c=EI[id].c;
+  const shape=o.c?wob(Array.from({length:16},(_,i)=>[o.c[0]+Math.cos(i/16*6.283)*o.c[2]*(1+(rnd()-.5)*.12),o.c[1]+Math.sin(i/16*6.283)*o.c[2]*(1+(rnd()-.5)*.12)]),1,true,6):wob(o.p,2.2,true,10);
+  g+=`<g class="old" data-e="${id}"><path d="${shape}" fill="${c}" fill-opacity=".1" filter="url(#wash)"/><path d="${shape}" fill="none" stroke="${c}" stroke-width="2.6" stroke-dasharray="14 7 3 7" stroke-linecap="round"/><text class="lbl" x="${o.lx}" y="${o.ly}" font-size="${id==='tang'?20:26}" fill="${c}">${esc(o.l)}</text></g>`});
+ /* Ming–Qing walls */
+ g+=`<g filter="url(#blot)">${stroke(INNER,3.4,ink,true,2.3)}${stroke(OUTER,3,ink,true,2.3)}</g>`;
+ /* imperial city & palace */
+ g+=`<g filter="url(#blot)">${stroke([[284,196],[332,196],[332,202],[420,202],[420,350],[280,350],[280,236],[284,236]],1.8,'#b4271c')}<path d="${wob([[326,262],[374,262],[374,336],[326,336]],1,true,6)}" fill="#c9553f" fill-opacity=".22" stroke="#b4271c" stroke-width="2"/></g>`;
+ g+=`<text class="lbl" x="333" y="306" font-size="15" fill="#8a2a1d">紫禁城</text>`;
+ g+=hill(350,234,13);
+ /* altars */
+ g+=`<g filter="url(#blot)"><path d="${wob([[378,520],[378,470],[392,452],[426,450],[442,468],[442,520]],1.3,true,7)}" fill="url(#hatch)" stroke="${ink}" stroke-width="1.6"/><path d="${wob([[284,520],[284,458],[328,458],[328,520]],1.3,true,7)}" fill="url(#hatch)" stroke="${ink}" stroke-width="1.6"/></g><text class="lbl" x="290" y="508" font-size="15" fill="#4a5a44">先农坛</text>`;
+ /* axis */
+ g+=`<path d="${wob([[350,150],[350,528]],1,false,12)}" stroke="#c98a12" stroke-width="1.6" stroke-dasharray="2 7" fill="none" stroke-linecap="round"/>`;
+ /* streets, a few brush lines */
+ const st=[[[200,262],[500,262]],[[200,312],[280,312]],[[420,312],[500,312]],[[266,150],[266,400]],[[440,150],[440,400]],[[175,465],[525,465]]];
+ g+=`<g opacity=".35">${st.map(s=>`<path d="${wob(s,1,false,12)}" stroke="${ink}" stroke-width="1.2" fill="none"/>`).join('')}</g>`;
+ /* gates */
+ const gates=[[272,150],[420,150],[200,190],[200,262],[500,190],[500,262],[262,400],[350,400],[440,400],[350,528],[268,528],[438,528],[170,452],[530,452],[184,400],[516,400]];
+ g+=gates.map(([x,y])=>tower(x,y-4,1)).join('');
+ /* compass seal */
+ g+=`<g transform="translate(598,44) rotate(-4)"><rect x="-17" y="-17" width="34" height="34" rx="3" fill="#b4271c" opacity=".88"/><text class="lbl" x="-11" y="10" font-size="24" fill="#f4e9d0">北</text></g><path d="M598,72 l0,22 M592,80 l6,-8 6,8" stroke="${ink}" stroke-width="1.4" fill="none"/>`;
+ g+=`<text class="lbl" x="22" y="620" font-size="15" fill="#5d5b57">京师古城变迁图 · 手绘示意</text>`;
+ /* sites */
+ g+=`<g id="sites">${Object.keys(H).map(n=>{const [x,y]=S[n];const e=EI[siteEra[n]];const left=x>470&&x<540;return `<g class="site" data-n="${esc(n)}" data-e="${e.id}" tabindex="0" role="button" aria-label="${esc(n)}"><circle class="dot" cx="${x}" cy="${y}" r="5.5" fill="${e.c}" stroke="#efe4c9" stroke-width="1.5"/><text class="lb" x="${left?x-8:x+8}" y="${y+5}" font-size="16" text-anchor="${left?'end':'start'}" style="font-size:16px">${esc(n)}</text></g>`}).join('')}</g>`;
+ svg.innerHTML=defs+g;
+}
+build();
+const sg=svg.querySelector('#sites');
+sg.addEventListener('click',ev=>{const g=ev.target.closest('.site');if(g)pick(g.dataset.n)});
+sg.addEventListener('keydown',ev=>{const g=ev.target.closest('.site');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();pick(g.dataset.n)}});
+/* chips + panel */
+const chips=document.getElementById('chips'),panel=document.getElementById('panel');
+/* ---------- chapter maps ---------- */
+const I=(t,n,m)=>({t,n,m});
+const INFO={
+ji:{
+'蓟城':I('燕国的都城“蓟”，因城西北的蓟丘得名。','广安门内外一带，广安门外滨河公园立有“蓟城纪念柱”。','北京建城之始。它守在小平原南下的门户上，又是北上两条山路的交汇点；后来的幽州、辽南京、金中都都在它的旧址上生长。'),
+'莲花池':I('蓟城西边的天然湖泊，古称西湖，湖水向东流过城南。','西三环六里桥旁的莲花池公园，北京西站就在它东边。','从蓟城到金中都的一千多年，城都靠这片水活着；元朝水不够用了，才搬到高梁河边另建大都。'),
+'永定河':I('古称㶟水、卢沟河、浑河，泥沙多，常改道，清康熙年间才改名永定河。','从门头沟三家店出山，经卢沟桥向东南流，河道已被堤防固定。','北京小平原就是它冲出来的冲积扇；卢沟渡口是西南门户上的要津。图上画的是大致走向。'),
+'西山':I('太行山北端的余脉，挡在小平原西面。','香山、八大处、门头沟一带的群山。','西面的屏障；后来也是北京寺庙和皇家园林最集中的地方。'),
+'太行山东麓':I('沿太行山脚的一条地势较高的地带，古代的南北大道就沿着它走。','大致是今天京广铁路、京港澳高速经涿州、保定南下的路线。','东南是沼泽，这条山脚大道就成了小平原南通中原的唯一门户。'),
+'军都山':I('小平原北面的山，关沟峡谷从中穿过。','昌平和延庆之间的山地，八达岭长城就在山脊上。','北面的屏障，也是通往蒙古高原的山路所在。'),
+'燕山':I('小平原东北面的重山，相传燕国就因它得名。','怀柔、密云、平谷以北的山区，一直延伸到承德、唐山。','东北的屏障；古北口等山口连着松辽平原。'),
+'东南沼泽':I('古时小平原东南低洼，河湖沼泽连片，后来辽金帝王游猎的延芳淀就在这一带。','通州、大兴东南到廊坊、天津一带，早已成了农田和城镇。','它挡住了向东南直下华北平原的路，逼得南北交通只能走西南一角。'),
+'西南门户':I('太行山东麓的高地通道，小平原南下华北的唯一门户。','大致是今天房山、涿州一线，京广铁路、京港澳高速也走这里。','蓟城正坐在门口，谁要南来北往，都得经过它。'),
+'琉璃河':I('燕国最初的都城所在。','房山区琉璃河镇董家林村，建有西周燕都遗址博物馆。','燕国后来舍弃这里、迁都蓟城，说明蓟城的位置更好。'),
+'南口':I('关沟的南口，北京西北的山口，离城约一百里。','昌平区南口镇，京藏高速、京包铁路从这里进山。','北上蒙古高原的第一道门；1215 年蒙古骑兵就是突破这一带天险冲进小平原的。'),
+'居庸关':I('关沟中段的关城，太行八陉之一“军都陉”的咽喉。','昌平区居庸关长城，关城里还有元代的云台。','守住它，就守住了西北通道，所以历代都在这里设关。'),
+'八达岭':I('关沟的北口，翻过这里就出了山。','延庆区八达岭长城，城墙是明代修的。','出了八达岭，穿过一串山间盆地，就上了蒙古高原。'),
+'古北口':I('东北方的山口，离城约二百里，潮河从这里穿过燕山。','密云区古北口镇，附近有司马台、金山岭长城。','通往松辽平原的捷径，也是北方民族南下常走的路。'),
+'永济渠':I('隋炀帝 608 年开凿，南接黄河，北到涿郡，与通济渠、邗沟连成从江都到涿郡的大运河。','河北、天津境内的卫河、南运河等河段是它的后身。','南方的粮食和兵员第一次能用船直送蓟城，这是南北大运河的先声，也让蓟城成了东征的后方基地。图中只示意方向。')},
+tang:{
+'幽州城':I('唐幽州大城：东到烂缦胡同，西到会城门，南到白纸坊，北到头发胡同一线。','西城区宣武门以西、广安门内外这一片。','城址一千多年几乎没动，唐幽州就是蓟城的延续。'),
+'子城':I('大城西南角的内城，官署所在；安史之乱时史思明把它改作“皇城”。','约在今广安门外南侧、白纸坊以西。','边将能在这里称帝，说明幽州已经是能和长安叫板的一方势力。'),
+'悯忠寺':I('唐太宗为东征阵亡将士下令建造，696 年建成，寺中观音阁“去天一握”。','西城区法源寺，中国佛学院就设在这里。','北京城区历史最悠久的古刹之一，也是幽州城东南角的坐标。'),
+'幽州北市':I('大城北部集中的市场，“幽州北市”。','约在今广安门内大街以北、宣武门以西一带。','蓟城作为南北贸易中心的传统，在这里延续。'),
+'里坊':I('城里用坊墙围起来的方块住区，入夜关坊门，实行宵禁。','坊墙早已无存，一些坊名一直沿用到辽金。','和元以后开放的街巷胡同不同，里坊城更像一座座军营。图中格子只是示意。'),
+'云居寺':I('隋代高僧静琬在石经山开凿雷音洞刻经，唐代续刻。','房山区云居寺，珍藏石经一万四千多块。','雷音洞是北京最古老的建筑遗存；一部石刻佛经，前后刻了一千年。'),
+'戒台寺':I('唐代始建，当时叫慧聚寺。','门头沟区马鞍山上的戒台寺，辽代起设立戒坛。','西山佛寺兴盛的开端之一。'),
+'卧佛寺':I('唐代始建，当时叫兜率寺。','海淀区北京植物园里的卧佛寺，殿中有元代铜卧佛。','和戒台寺一起，标出了唐代佛寺向西山扩展。'),
+'东征路线':I('645 年唐太宗从幽州誓师，经辽西走廊东征高丽，十月败退回幽州。','大致是沿渤海北岸、经山海关去辽宁的路线。','正是这场失利的战争留下了悯忠寺；也说明幽州是经略东北的前线。')},
+liao:{
+'西拉木伦河':I('西辽河的上游，契丹人兴起的地方。','内蒙古赤峰、通辽一带的西拉木伦河。','一个草原民族从这里南下，最终把北京变成了自己的陪都。'),
+'辽上京':I('辽的首都临潢府。','内蒙古赤峰市巴林左旗林东镇的辽上京遗址。','辽的根在草原，南京是它伸向中原的据点。'),
+'幽云十六州':I('936 年石敬瑭割给契丹的幽州、云州等十六州。','大致是今天北京、天津北部和河北、山西北部。','中原失去了燕山、太行一线的屏障，北宋一百多年都处在被动防守中。'),
+'宋辽边界':I('1005 年澶渊之盟后，两国大致以白沟河（拒马河下游）为界。','河北雄县、霸州一带。','南京离边界只有一百多公里，是辽进攻华北大平原的前沿据点。'),
+'北宋汴梁':I('北宋都城东京开封府。','河南开封。','与辽对峙一百多年的另一方。'),
+'南京城':I('沿用幽州旧城，升为辽的陪都“南京”，又称燕京。','宣南一带，与唐幽州范围大致相同。','北京第一次成为一个王朝的都城之一。'),
+'南北大街':I('辽南京城的南北干道。','牛街到南樱桃园一线。','今天走在牛街上，就是走在辽南京的主街上。'),
+'东西大街':I('辽南京城的东西干道。','广安门内大街、广安门外大街一线。','这条路从蓟城时代一直用到今天。'),
+'宫城':I('子城中部偏东的宫殿区，东有内果园，西有西苑。','约在今广安门外南侧一带。','有了宫城，幽州才真正像一座都城。'),
+'燕角楼':I('子城东北角的高楼，几乎正在全城中心，是辽南京最重要的地标。','今天的南线阁、北线阁一带，有学者认为“线阁”就是“燕角”的讹音。','一座消失千年的楼，只留下一个被叫走了样的地名。'),
+'辽中轴线':I('从子城南门丹凤门，到大城北门通天门的南北轴线。','约在今广安门以南、牛街以西一线。','北京城最早有规划的中轴线。'),
+'天宁寺塔':I('辽代建造的密檐砖塔，在辽南京城内。','西城区广安门外天宁寺，塔高约 57 米。','北京城区最古老的建筑，也是辽南京唯一留在原地的遗存。')},
+jin:{
+'松花江':I('女真人兴起于松花江支流按出虎水（今阿什河）一带。','黑龙江哈尔滨阿城区。','女真人第一次把都城从松花江畔迁到了燕京。'),
+'金上京':I('金的首都会宁府。','哈尔滨阿城区的金上京遗址。','1153 年海陵王从这里迁都中都，北京第一次成为正式首都。'),
+'真定府':I('金代真定府，营建中都所用的“潭园”木材从这里运来。','河北正定。','修一座都城，要调动整个华北的物资。'),
+'汴梁·艮岳':I('北宋都城；宋徽宗在城东北角堆起假山艮岳（万岁山）。金攻破汴梁后，把门窗和艮岳的太湖石拆运北上。','河南开封；北海琼华岛上的太湖石，据说就有艮岳旧物。','一个王朝的精华，被搬去装点另一个王朝的首都。'),
+'南口天险':I('1215 年蒙古骑兵突破南口一带的天险，冲入小平原，攻陷中都。','昌平南口、居庸关一带。','天险一破，平原无险可守；中都宫阙大火烧了一个多月。'),
+'和林':I('蒙古帝国的都城哈拉和林。','蒙古国前杭爱省的哈尔和林。','1260 年忽必烈从这里来到燕京，北京的下一章由此开始。'),
+'中都大城':I('在辽城基础上向东、西、南三面扩展，北面大体不动；相传征调民夫八十万、兵工四十万。','西到丽泽、凤凰嘴，南到右安门外，东到宣武门外，北到白云观北。','面积大增，成为北京第一座正式的首都城。'),
+'皇城':I('在大城中部偏西的前方，内有宫城和苑林。','约在今广安门外滨河路以西一带。','宫殿放在城中前部，是照汉族都城的传统来布局的。'),
+'宫城':I('宫殿区，“殿三十六所，楼阁倍之”，正殿大安殿相当于后来的太和殿。','广安门南、滨河公园一带，地面已无遗存。','1215 年被大火焚毁，荡然无存。'),
+'千步廊':I('皇城南门宣阳门到宫城应天门之间，两侧各两百多间廊房，围成“T”字形广场。','已无存。','元大都、明清北京的宫前广场都继承了这一格局，今天的天安门广场是它的远亲。'),
+'龙津桥':I('宣阳门前的白石桥，桥分三道，中间是御道。','已无存。','相当于后来天安门前的金水桥。'),
+'鱼藻池':I('宫城西部的御苑。','西城区青年湖，就是鱼藻池遗址。','金中都宫苑今天唯一还能看到的遗迹。'),
+'北市':I('大城北门以内的全城最大市场，“陆海百货，聚于其中”。','约在今广安门内大街以北、白云观以东。','宫在前、市在后；元大都的“前朝后市”是这个格局的延伸。'),
+'金中轴线':I('南起丰宜门，经宣阳门、应天门，北到通玄门。','大致在今西二环南段、广安门滨河路一线。','辽代中轴的扩展，也是后来北京中轴线的前身。'),
+'琼华岛':I('金代东北郊离宫大宁宫里的岛，岛上堆着从艮岳运来的太湖石。','北海公园琼华岛。','元大都就以这里为中心规划，北京的重心从此东移。'),
+'莲花池':I('中都城西的湖泊，全城的水源。','莲花池公园。','金中都是靠莲花池水系供水的最后一座城。'),
+'万松老人塔':I('金元之际为高僧万松行秀建的砖塔。','西四南的砖塔胡同口。','二环以内最古老的建筑。')}
+};
+/* projection: bounds [latN,latS,lonW,lonE] */
+function mkP(b,W=640){const k=Math.cos((b[0]+b[1])/2*Math.PI/180);const H=Math.round(W*(b[0]-b[1])/((b[3]-b[2])*k));return {W,H,pj:(la,lo)=>[(lo-b[2])/(b[3]-b[2])*W,(b[0]-la)/(b[0]-b[1])*H]}}
+let P0,CB;const pj=(la,lo)=>P0.pj(la,lo),pl=a=>a.map(([la,lo])=>pj(la,lo));
+function arrowHead(a,b,col){const [x1,y1]=a,[x2,y2]=b,an=Math.atan2(y2-y1,x2-x1),L=11;return `<path d="M${x2-L*Math.cos(an-.45)},${y2-L*Math.sin(an-.45)} L${x2},${y2} L${x2-L*Math.cos(an+.45)},${y2-L*Math.sin(an+.45)}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`}
+function route(pts,col,dash='8 5',w=2.4){const P=pl(pts);return `<path d="${wob(P,1.2,false,10)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`+arrowHead(P[P.length-2],P[P.length-1],col)}
+function range(pts,out,size=15,gap=19){const P=pl(pts);let g='';for(let i=0;i<P.length-1;i++){const [x0,y0]=P[i],[x1,y1]=P[i+1],L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.round(L/gap)),nx=-(y1-y0)/L*out,ny=(x1-x0)/L*out;
+ for(let k=0;k<n;k++){const u=(k+rnd()*.3)/n,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u;const s=size*(.75+rnd()*.5);g+=hill(x+nx*8,y+ny*8+s*.3,s);if(rnd()>.35)g+=hill(x+nx*(22+rnd()*8),y+ny*(22+rnd()*8)+s*.3,s*.8)}}return `<g opacity=".8">${g}</g>`}
+function river(pts,w=5,amp=2.2){const P=pl(pts);return `<path d="${wob(P,amp,false,10)}" fill="none" stroke="#7ea9a8" stroke-width="${w}" stroke-linecap="round" opacity=".8"/><path d="${wob(P,amp*.7,false,10)}" fill="none" stroke="#4f7f7e" stroke-width="1.3" stroke-linecap="round"/>`}
+const T=(t,la,lo,sz,c='#5d5b57',rot=0,anchor='start')=>{const [x,y]=pj(la,lo);return `<text class="lbl" x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${sz}" fill="${c}" text-anchor="${anchor}" ${rot?`transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})"`:''}>${t}</text>`};
+const F=(n,inner)=>`<g class="rf" data-r="${n}" tabindex="0" role="button" aria-label="${n}">${inner}</g>`;
+function pt(n,la,lo,{r=5,col='#2a2522',lab=n,sz=17,dx=9,dy=6,anchor='start'}={}){const [x,y]=pj(la,lo);return F(n,`<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col}" stroke="#efe4c9" stroke-width="1.5"/><text class="lb" x="${(x+(anchor==='end'?-dx:dx)).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${anchor}" style="font-size:${sz}px">${lab}</text>`)}
+function rectLL(n,la0,la1,lo0,lo1,{col='#2a2522',fill='none',fo=.15,w=2.4,dash='',amp=1.2,lab='',lsz=18,lla,llo}={}){const p=pl([[la1,lo0],[la1,lo1],[la0,lo1],[la0,lo0]]);const d=wob(p,amp,true,8);return F(n,`<path d="${d}" fill="${fill}" fill-opacity="${fo}" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linecap="round"/>`+(lab?T(lab,lla??la1,llo??lo0,lsz,col):''))}
+function frame(id,title,scale){const {W,H}=P0;return `<defs><filter id="pp${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .2  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <filter id="ww${id}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="12" result="d"/><feGaussianBlur in="d" stdDeviation="1.5"/></filter>
+ <radialGradient id="vg${id}" cx="50%" cy="50%" r="72%"><stop offset="60%" stop-color="#7a5a2a" stop-opacity="0"/><stop offset="100%" stop-color="#7a5a2a" stop-opacity=".28"/></radialGradient></defs>
+ <rect width="${W}" height="${H}" fill="#efe4c9"/><rect width="${W}" height="${H}" filter="url(#pp${id})" fill="#fff"/><rect width="${W}" height="${H}" fill="url(#vg${id})"/>`}
+function tail(title,km){const {W,H}=P0;const seal=`<g transform="translate(${W-40},44) rotate(-4)"><rect x="-17" y="-17" width="34" height="34" rx="3" fill="#b4271c" opacity=".88"/><text class="lbl" x="-11" y="10" font-size="24" fill="#f4e9d0">北</text></g>`;
+ const kmpx=km?(()=>{const [x0]=pj(0,0),[x1]=pj(0,km.lon);return x1-x0})():0;
+ return seal+(km?`<path d="${wob([[24,H-32],[24+kmpx,H-32]],.6,false,8)}" stroke="${ink}" stroke-width="2" fill="none"/>`:'')+`<text class="lbl" x="24" y="${H-10}" font-size="14" fill="#5d5b57">${km?km.t+' · ':''}${title} · 手绘示意</text>`}
+/* reference: Ming–Qing walls, drawn faint, for city-scale maps */
+function mingRef(ila){const inner=pl([[39.9478,116.3555],[39.9488,116.4335],[39.899,116.4352],[39.8995,116.3525],[39.9405,116.3525]]),outer=pl([[39.8995,116.3505],[39.8995,116.4475],[39.8655,116.4475],[39.8655,116.3505]]);
+ return `<g opacity=".38"><path d="${wob(inner,1.2,true,9)}" fill="none" stroke="${ink}" stroke-width="2.4"/><path d="${wob(outer,1.2,true,9)}" fill="none" stroke="${ink}" stroke-width="2"/></g>`+T('明清内城（今二环一线）',ila??CB[0]-.0085,CB[3]-.002,14,'#8a8577',0,'end')+T('明清外城',CB[1]+.006,CB[3]-.002,14,'#8a8577',0,'end')}
+function refPt(n,la,lo,anchor='start'){const [x,y]=pj(la,lo);return `<g opacity=".6"><circle cx="${x}" cy="${y}" r="2.6" fill="#5d5b57"/><text class="lbl" x="${anchor==='end'?x-6:x+6}" y="${y+5}" font-size="14" fill="#5d5b57" text-anchor="${anchor}">${n}</text></g>`}
+/* --- plain base (北京小平原) --- */
+const B_PLAIN=[40.95,38.9,115.25,117.75];
+function plainBase(id){let g=`<path d="${wob(pl([[40.12,116.06],[40.30,116.35],[40.40,116.75],[40.35,117.25],[40.05,117.55],[39.55,117.4],[39.35,116.6],[39.45,116.0],[39.75,115.9]]),6,true,14)}" fill="#e3d6a8" opacity=".55" filter="url(#ww${id})"/>`;
+ g+=range([[39.72,115.88],[39.86,115.97],[40.0,116.04],[40.1,116.06]],1)+range([[39.72,115.88],[39.5,115.7],[39.25,115.52],[39.0,115.42]],1)+range([[40.1,116.06],[40.25,116.12],[40.36,116.32],[40.42,116.56],[40.47,116.82]],-1)+range([[40.47,116.82],[40.56,117.02],[40.6,117.28],[40.42,117.48],[40.2,117.62],[40.02,117.72]],-1);
+ g+=river([[40.33,115.32],[40.24,115.6],[40.1,115.86],[39.97,116.08],[39.85,116.21],[39.66,116.3],[39.45,116.36],[39.26,116.55],[39.1,116.84],[38.93,117.1]]);
+ return g}
+/* --- North China / East Asia base --- */
+const B_ASIA=[50,33,100,131];
+const COAST=[[42.6,131],[42.4,130.6],[41.4,129.7],[39.9,127.6],[38.4,128.5],[37.5,129.2],[35.9,129.5],[35.1,129.0],[34.8,127.6],[34.4,126.5],[35.0,126.3],[36.5,126.5],[37.6,126.6],[38.4,125.1],[39.2,125.3],[39.9,124.3],[39.6,123.0],[38.9,121.6],[39.6,121.5],[40.6,122.2],[41.0,121.1],[40.3,120.3],[39.9,119.6],[39.2,118.5],[38.98,117.7],[38.4,117.6],[37.75,119.2],[37.2,119.9],[37.8,120.7],[37.55,121.4],[37.5,122.1],[37.4,122.7],[36.9,122.4],[36.1,120.4],[35.4,119.5],[34.6,119.4],[33.5,120.4],[33,120.8]];
+function asiaBase(id){const c=pl(COAST);const {W,H}=P0;const sea=wob([...c,[W+5,H+5],[W+5,c[0][1]]],1.5,true,8);
+ let g=`<path d="${sea}" fill="#a9c6c4" opacity=".55" filter="url(#ww${id})"/><path d="${wob(c,1.5,false,8)}" fill="none" stroke="#4f7f7e" stroke-width="1.6"/>`;
+ g+=T('渤海',38.9,119.6,20,'#3d6a68')+T('黄海',35.6,122.6,22,'#3d6a68');
+ g+=river([[40.8,107.2],[40.6,110],[39.6,110.8],[37.5,110.5],[35.6,110.5],[34.7,110.4],[34.9,112.5],[34.9,114.3],[35.6,115.5],[36.6,116.8],[37.4,118.4],[37.75,119.2]],4,1.6)+T('黄河',35.3,111.3,17,'#3d6a68');
+ g+=range([[41.2,110.5],[41.2,112.6],[40.9,114.6],[40.6,116.6],[40.45,118.3],[40.2,119.6]],-1,12,20)+range([[40.2,114.2],[38.8,113.9],[37.2,113.5],[35.6,113.1]],1,12,22);
+ g+=T('燕山',40.95,117.4,16)+T('太行山',37.6,112.7,16,'#5d5b57',-80)+T('蒙古高原',45.3,CB[2]+2.5,28,'#7a6a40')+T('华北平原',36.6,115.6,24,'#7a6a40');
+ return g}
+const BJ=[39.89,116.35];
+/* chapter map definitions */
+const MAPS={
+ji:[{k:'ji-plain',name:'北京小平原',b:B_PLAIN,title:'北京小平原形势图',km:{t:'约 20 公里',lon:20/85.3},draw(id){let g=plainBase(id);
+ const mc=pj(39.62,116.88);let m=`<path d="${blob(mc[0],mc[1],70,38,.3,16)}" fill="#a9c3b3" opacity=".55" filter="url(#ww${id})"/>`;
+ for(let i=0;i<34;i++){const x=mc[0]+(rnd()-.5)*120,y=mc[1]+(rnd()-.5)*58;m+=`<path d="M${x-6},${y} l12,0 M${x-2},${y} l-2,-7 M${x+2},${y} l2,-8" stroke="#4f6b5c" stroke-width="1.1" fill="none" opacity=".75"/>`}
+ g+=F('东南沼泽',m);
+ g+=F('西山',`<rect x="${pj(40.08,115.8)[0]}" y="${pj(40.08,115.8)[1]}" width="45" height="80" fill="transparent"/>`)+F('太行山东麓',`<rect x="${pj(39.6,115.3)[0]}" y="${pj(39.6,115.3)[1]}" width="50" height="160" fill="transparent"/>`)+F('军都山',`<rect x="${pj(40.5,116.15)[0]}" y="${pj(40.5,116.15)[1]}" width="130" height="40" fill="transparent"/>`)+F('燕山',`<rect x="${pj(40.75,116.85)[0]}" y="${pj(40.75,116.85)[1]}" width="200" height="70" fill="transparent"/>`);
+ const riv=pl([[39.97,116.08],[39.85,116.21],[39.66,116.3]]);g+=F('永定河',`<path d="${wob(riv,1,false,10)}" stroke="transparent" stroke-width="16" fill="none"/>`);
+ const lh=pj(39.875,116.30);g+=F('莲花池',`<path d="${blob(lh[0],lh[1],8,5,.3)}" fill="#7ea9a8"/>`);
+ g+=F('西南门户',route([[39.88,116.33],[39.7,116.1],[39.49,115.97],[39.25,115.85],[38.98,115.78]],'#b4271c'));
+ g+=route([[39.92,116.32],[40.23,116.13],[40.29,116.07],[40.36,115.98],[40.55,115.75],[40.8,115.5]],'#b4271c')+route([[39.92,116.4],[40.2,116.75],[40.45,117.0],[40.69,117.15],[40.9,117.3]],'#b4271c');
+ g+=F('永济渠',route([[38.93,116.98],[39.2,116.72],[39.5,116.55],[39.75,116.44],[39.86,116.37]],'#3e5f9e','3 6'));
+ g+=T('北京小平原',40.0,116.52,34,'#7a6a40')+T('华北大平原',39.08,116.05,30,'#7a6a40')+T('往蒙古高原',40.9,115.32,22,'#b4271c')+T('往松辽平原',40.9,117.0,20,'#b4271c')
+ +T('西山',39.98,115.78,20)+T('太行山',39.3,115.3,22,'#5d5b57',-62)+T('军都山',40.47,116.2,20)+T('燕山',40.72,117.32,22)+T('东南沼泽',39.48,116.72,20,'#4f6b5c')+T('永定河',39.55,116.36,18,'#3d6a68',58)
+ +T('唯一门户',39.36,115.98,17,'#b4271c',-70)+T('隋 永济渠 · 南通江都',39.0,116.66,17,'#3e5f9e',-42);
+ g+=pt('蓟城',39.89,116.35,{r:8,col:'#b4271c',sz:24})+pt('琉璃河',39.6,116.03,{lab:'琉璃河（燕初都）'})+pt('南口',40.23,116.13)+pt('居庸关',40.29,116.07)+pt('八达岭',40.36,115.98)+pt('古北口',40.69,117.15);
+ return g}}],
+tang:[{k:'tang-city',name:'幽州城',b:[39.912,39.862,116.305,116.392],title:'唐幽州城图',km:{t:'约 1 公里',lon:1/85.3},draw(id){let g=mingRef();
+ g+=rectLL('幽州城',39.877,39.905,116.325,116.371,{col:'#c0732a',fill:'#c0732a',fo:.12,w:3,lab:'唐幽州大城',lsz:22,lla:39.9015,llo:116.3265});
+ /* li-fang grid */
+ let grid='';for(let i=1;i<6;i++){const la=39.877+i*(39.905-39.877)/6;grid+=`<path d="${wob(pl([[la,116.326],[la,116.370]]),.8,false,10)}" stroke="#c0732a" stroke-width="1" opacity=".45" fill="none"/>`}
+ for(let i=1;i<7;i++){const lo=116.325+i*(116.371-116.325)/7;grid+=`<path d="${wob(pl([[39.904,lo],[39.878,lo]]),.8,false,10)}" stroke="#c0732a" stroke-width="1" opacity=".45" fill="none"/>`}
+ g+=F('里坊',grid+T('里坊',39.896,116.36,15,'#8a5a20'));
+ g+=rectLL('子城',39.877,39.890,116.325,116.348,{col:'#8a4a10',fill:'#8a4a10',fo:.15,w:2.4,lab:'子城（史思明“皇城”）',lsz:16,lla:39.8805,llo:116.3265});
+ g+=F('幽州北市',`<path d="${blob(...pj(39.9005,116.352),34,13,.25)}" fill="#d99a1e" opacity=".35"/>`+T('幽州北市',39.8975,116.346,17,'#8a5a20'));
+ g+=pt('悯忠寺',39.8835,116.3675,{r:7,col:'#b4271c',lab:'悯忠寺（今法源寺）',sz:17});
+ g+=refPt('会城门',39.9035,116.322,'end')+refPt('头发胡同',39.9055,116.368)+refPt('烂缦胡同',39.8875,116.3715)+refPt('白纸坊',39.8755,116.355)+refPt('宣武门',39.8996,116.3747)+refPt('广安门',39.8899,116.3533)+refPt('白云观',39.8995,116.3405,'end')+refPt('陶然亭',39.876,116.381);
+ return g}},
+ {k:'tang-region',name:'幽州周边',b:B_PLAIN,title:'幽州周边图',km:{t:'约 20 公里',lon:20/85.3},draw(id){let g=plainBase(id);
+ g+=T('北京小平原',40.0,116.52,30,'#7a6a40')+T('西山',39.98,115.78,20)+T('永定河',39.55,116.36,18,'#3d6a68',58);
+ g+=F('东征路线',route([[39.9,116.42],[39.95,116.9],[40.0,117.4],[40.05,117.72]],'#b4271c','8 5',2.8)+T('东征高丽 →',39.82,117.02,18,'#b4271c')+T('经辽西走廊',39.72,117.1,15,'#b4271c'));
+ g+=pt('幽州城',39.89,116.35,{r:8,col:'#c0732a',sz:22})+pt('云居寺',39.62,115.77,{lab:'云居寺（雷音洞）'})+pt('戒台寺',39.87,116.08,{lab:'戒台寺（慧聚寺）',anchor:'end'})+pt('卧佛寺',39.998,116.2,{lab:'卧佛寺（兜率寺）'})+pt('悯忠寺',39.8835,116.3675,{r:3,lab:'',sz:1});
+ return g}}],
+liao:[{k:'liao-asia',name:'北方大势',b:[46.5,33.5,107,127],title:'辽宋对峙形势图',km:{t:'约 200 公里',lon:200/(111*Math.cos(41.5*Math.PI/180))},draw(id){let g=asiaBase(id);
+ const yy=pl([[40.8,112.2],[40.95,113.6],[40.8,115.0],[40.65,116.0],[40.55,117.0],[40.25,117.75],[39.7,117.85],[39.1,117.2],[38.4,116.4],[38.4,115.8],[39.0,115.3],[39.3,114.5],[39.1,113.2],[39.0,112.2],[39.6,111.9]]);
+ g+=F('幽云十六州',`<path d="${wob(yy,2,true,10)}" fill="#7656a0" fill-opacity=".18" stroke="#7656a0" stroke-width="2" stroke-dasharray="6 5"/>`+T('幽云十六州',41.35,111.4,20,'#5a3d85'));
+ g+=F('宋辽边界',`<path d="${wob(pl([[39.25,113.9],[39.15,114.9],[39.05,115.8],[39.0,116.6],[38.95,117.5]]),1.5,false,8)}" stroke="#2a2522" stroke-width="3" stroke-dasharray="2 6" fill="none" stroke-linecap="round"/>`+T('宋辽边界（白沟河）',38.7,113.9,15,'#2a2522'));
+ g+=F('西拉木伦河',river([[43.15,116.9],[43.35,118.2],[43.5,119.6],[43.6,121.3],[43.7,122.4],[43.5,123.4],[42.6,123.7],[41.6,122.8],[40.7,122.2]],4.5,1.6)+T('西拉木伦河',43.95,117.3,16,'#3d6a68'));
+ g+=T('契丹',44.6,119.4,30,'#7656a0')+T('北宋',36.2,113.2,30,'#b4271c');
+ g+=route([[43.6,119.2],[42.4,118.6],[41.2,117.6],[40.2,116.6]],'#7656a0','8 5',2.6);
+ g+=pt('辽上京',43.96,119.38,{lab:'辽上京（临潢府）'})+pt('南京城',39.89,116.35,{r:8,col:'#7656a0',lab:'辽南京（燕京）',sz:20,anchor:'end'})+pt('北宋汴梁',34.8,114.35,{r:7,col:'#b4271c',lab:'北宋汴梁（开封）'});
+ return g}},
+ {k:'liao-city',name:'南京城',b:[39.912,39.862,116.305,116.392],title:'辽南京城图',km:{t:'约 1 公里',lon:1/85.3},draw(id){let g=mingRef();
+ g+=rectLL('南京城',39.877,39.905,116.325,116.371,{col:'#7656a0',fill:'#7656a0',fo:.1,w:3,lab:'辽南京大城',lsz:22,lla:39.9015,llo:116.3265});
+ g+=rectLL('宫城',39.877,39.892,116.325,116.348,{col:'#5a3d85',fill:'#5a3d85',fo:.12,w:2.2,lab:'子城·宫城',lsz:16,lla:39.8795,llo:116.3265});
+ g+=F('南北大街',`<path d="${wob(pl([[39.905,116.3625],[39.877,116.3655]]),1,false,10)}" stroke="#2a2522" stroke-width="3.2" fill="none" stroke-linecap="round"/>`+T('南北大街（今牛街—南樱桃园）',39.873,116.36,14,'#2a2522',0,'start'));
+ g+=F('东西大街',`<path d="${wob(pl([[39.8895,116.325],[39.8895,116.371]]),1,false,10)}" stroke="#2a2522" stroke-width="3.2" fill="none" stroke-linecap="round"/>`+T('东西大街（今广安门内外大街）',39.8868,116.3505,14,'#2a2522'));
+ g+=F('辽中轴线',`<path d="${wob(pl([[39.877,116.341],[39.905,116.341]]),.8,false,10)}" stroke="#c98a12" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`+T('丹凤门',39.8745,116.3385,14,'#8a5a20')+T('通天门',39.9075,116.3385,14,'#8a5a20'));
+ g+=pt('燕角楼',39.892,116.348,{r:6,col:'#7656a0',lab:'燕角楼（今南、北线阁一带）',sz:15,dy:-8});
+ g+=pt('天宁寺塔',39.8937,116.3457,{r:7,col:'#7656a0',anchor:'end',dy:-6});
+ g+=refPt('广安门',39.8899,116.3533)+refPt('宣武门',39.8996,116.3747)+refPt('法源寺',39.8835,116.3675);
+ return g}}],
+jin:[{k:'jin-asia',name:'北方大势',b:B_ASIA,title:'金中都兴废图',km:{t:'约 200 公里',lon:200/(111*Math.cos(41.5*Math.PI/180))},draw(id){let g=asiaBase(id);
+ g+=F('松花江',river([[42.1,127.6],[43.6,126.6],[44.6,125.6],[45.2,124.9],[45.75,126.6],[46.3,128.2],[46.9,130.2],[47.2,131]],4.5,1.6)+river([[49.6,124.8],[47.6,124.0],[45.3,124.8]],3.5,1.4)+T('松花江',46.9,127.6,17,'#3d6a68')+T('女真',47.9,124.9,28,'#c98a12'));
+ g+=route([[45.4,126.8],[43.8,124.5],[41.9,121.0],[40.4,117.6],[40.0,116.6]],'#c98a12','8 5',2.6)+T('1153 迁都',42.2,120.4,15,'#8a5a20',-38);
+ g+=F('真定府',route([[38.15,114.57],[38.9,115.6],[39.75,116.25]],'#5d5b57','4 5',2)+pt('真定府',38.15,114.57,{lab:'真定府（潭园木材）',anchor:'end',r:4}));
+ g+=F('汴梁·艮岳',route([[34.8,114.35],[36.6,114.9],[38.6,115.7],[39.7,116.3]],'#5d5b57','4 5',2)+pt('汴梁·艮岳',34.8,114.35,{lab:'汴梁（门窗、艮岳太湖石）',r:6,col:'#b4271c'}));
+ g+=F('南口天险',route([[42.6,113.0],[41.4,115.2],[40.5,115.85],[40.23,116.13]],'#2a2522','8 5',3)+T('1215 蒙古南下',41.9,111.6,15,'#2a2522')+pt('南口天险',40.23,116.13,{r:4,lab:'南口',anchor:'end'}));
+ g+=F('和林',route([[47.2,102.8],[45.6,108.5],[43.3,113.6],[40.9,115.9],[40.05,116.3]],'#b4271c','8 5',2.6)+pt('和林',47.2,102.8,{lab:'和林（蒙古都城）',r:6})+T('1260 忽必烈来燕京',45.2,105.8,15,'#b4271c',22));
+ g+=pt('金上京',45.5,126.95,{lab:'金上京（会宁府）',r:6,anchor:'end'})+pt('中都',39.89,116.35,{r:8,col:'#c98a12',lab:'金中都（燕京）',sz:20,anchor:'end',dy:20});
+ return g}},
+ {k:'jin-city',name:'中都城',b:[39.935,39.853,116.297,116.415],title:'金中都城图',km:{t:'约 1 公里',lon:1/85.3},draw(id){let g=mingRef(39.911);
+ g+=`<path d="${wob(pl([[39.905,116.325],[39.905,116.371],[39.877,116.371],[39.877,116.325]]),1,true,8)}" fill="none" stroke="#7656a0" stroke-width="1.8" stroke-dasharray="4 5" opacity=".8"/>`+T('原辽城',39.8785,116.358,14,'#7656a0');
+ g+=rectLL('中都大城',39.862,39.904,116.312,116.377,{col:'#c98a12',fill:'#c98a12',fo:.1,w:3.2,lab:'金中都大城',lsz:22,lla:39.865,llo:116.3135});
+ g+=T('← 向西扩',39.871,116.302,14,'#8a5a20')+T('向南扩 ↓',39.859,116.36,14,'#8a5a20')+T('向东扩 →',39.872,116.378,14,'#8a5a20');
+ g+=rectLL('皇城',39.869,39.893,116.331,116.356,{col:'#b4271c',fill:'#b4271c',fo:.08,w:2.2,lab:'皇城',lsz:16,lla:39.891,llo:116.3315});
+ g+=rectLL('宫城',39.877,39.890,116.339,116.353,{col:'#b4271c',fill:'#b4271c',fo:.22,w:2.2,lab:'宫城',lsz:16,lla:39.8865,llo:116.3445});
+ g+=F('千步廊',`<path d="${wob(pl([[39.8765,116.3445],[39.8705,116.3445]]),.6,false,6)}" stroke="#8a2a1d" stroke-width="2" fill="none"/><path d="${wob(pl([[39.8765,116.3495],[39.8705,116.3495]]),.6,false,6)}" stroke="#8a2a1d" stroke-width="2" fill="none"/><path d="${wob(pl([[39.8765,116.338],[39.8765,116.356]]),.6,false,6)}" stroke="#8a2a1d" stroke-width="2" fill="none"/>`+T('千步廊',39.8735,116.3505,14,'#8a2a1d'));
+ g+=pt('龙津桥',39.8682,116.347,{r:4,lab:'宣阳门 · 龙津桥',sz:14,col:'#b4271c'});
+ g+=F('金中轴线',`<path d="${wob(pl([[39.862,116.347],[39.904,116.347]]),.8,false,10)}" stroke="#c98a12" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`+T('丰宜门',39.8595,116.3445,14,'#8a5a20')+T('通玄门',39.9065,116.3445,14,'#8a5a20'));
+ g+=F('鱼藻池',`<path d="${blob(...pj(39.8805,116.3415),9,6,.3)}" fill="#7ea9a8"/>`+T('鱼藻池（今青年湖）',39.8825,116.3375,13,'#3d6a68',0,'end'));
+ g+=F('北市',`<path d="${blob(...pj(39.8985,116.348),32,12,.25)}" fill="#d99a1e" opacity=".38"/>`+T('北市（最大市场）',39.897,116.3545,15,'#8a5a20'));
+ g+=F('莲花池',`<path d="${blob(...pj(39.895,116.307),10,7,.3)}" fill="#7ea9a8"/>`+T('莲花池',39.9005,116.302,14,'#3d6a68'));
+ g+=F('琼华岛',`<path d="${blob(...pj(39.926,116.3885),10,13,.3)}" fill="#7ea9a8"/>`+T('大宁宫 · 琼华岛',39.9245,116.3855,15,'#3d6a68',0,'end'));
+ g+=pt('万松老人塔',39.9216,116.3735,{r:5,col:'#c98a12',anchor:'end'});
+ g+=refPt('广安门',39.8899,116.3533)+refPt('宣武门',39.8996,116.3747)+refPt('右安门',39.8655,116.3605);
+ return g}}]
+};
+INFO.yuan={
+'万宁宫':I('金代离宫，先叫大宁宫（1179 年建），后改寿安宫、万宁宫，在中都城东北几里外。1215 年中都被焚，它因在城外而幸存；忽必烈初到燕京就住在这里。','北海公园和中海一带。','大都城就是围着这座离宫建起来的，北京的重心从此由西南移到了这里。'),
+'琼华岛':I('金代疏浚湖沼时堆土成岛，岛上有艮岳太湖石；元初三次修葺，岛顶建广寒殿。','北海公园白塔山。','整座大都城规划的中心。'),
+'广寒殿':I('琼华岛顶的大殿，忽必烈把渎山大玉海和五山珍御榻都放在这里。','白塔的位置大约就是广寒殿旧址；白塔要晚得多，清顺治八年（1651）才建。','大都城还没建成时，这里就是忽必烈的宫殿。'),
+'渎山大玉海':I('1265 年用一整块黑质白章的玉石雕成的大酒瓮，周身浮雕，放在广寒殿里。','北海团城玉瓮亭中，至今完好。','它被放上琼华岛的时候，今天的北京城还没有诞生。'),
+'团城':I('太液池中靠近东岸的小岛，元代叫圆坻，岛上有仪天殿。','北海南门西侧的团城。','渎山大玉海今天的家。'),
+'太液池':I('元宫中的大湖，包括今天的北海和中海；南海是明代才挖的。','北海、中海。','三组宫殿环湖而列，人工与自然在这里相互辉映。'),
+'大内':I('皇帝的宫城，在太液池东岸南部，正殿叫大明殿。','故宫一带；元大内与明紫禁城的中轴线相同，位置略有出入。','紫禁城的前身。'),
+'灵囿':I('大内北面的大片绿地，养着珍禽异兽，是皇家动物园。西边有桥通琼华岛。','景山公园及附近一带；景山是明代用护城河土堆的，元代还没有。','帝都核心里专门留给自然的一块地方。'),
+'隆福宫':I('太子的宫殿，在太液池西岸南部，与大内隔湖相望。','约在今中海以西、府右街一带。','与大内、兴圣宫鼎足而三。'),
+'兴圣宫':I('太后的宫殿，在太液池西岸北部。','约在今北海以西、西什库一带。','与大内、隆福宫鼎足而三。'),
+'大木桥':I('从西岸两宫之间横跨湖心、通往东岸的木桥。','北海大桥（旧称金鳌玉蝀桥），在北海与中海之间。','今天北海大石桥最初的前身。'),
+'萧墙':I('围住三组宫殿和太液池的一道墙，又叫“红门阑马墙”，墙外遍植高树。','明清皇城的前身，范围比明清皇城略小，图中为示意。','宫殿、湖山、园囿被圈成一个整体，这就是全城的核心。'),
+'大城十一门':I('北面两门：健德、安贞；东面：光熙、崇仁、齐化；西面：肃清、和义、平则；南面：文明、丽正、顺承。','健德门在今德胜门外小关，安贞门在今安贞桥一带，光熙门在今和平里东，崇仁门即东直门，齐化门即朝阳门，肃清门在今学院南路西端，和义门即西直门，平则门即阜成门，文明门在今崇文门以北，丽正门在今天安门以南，顺承门在今西单以南。','明代缩北墙、推南墙，但东西四座门的位置一直沿用到今天。'),
+'元土城':I('大都的北城墙，明初放弃后留在了城外。','元大都城垣遗址公园，东西长约 6.7 公里。','七百多年前那座城留在地面上最长的一段痕迹。'),
+'南城墙':I('大都南墙约在今东西长安街一线；筑墙时为避让庆寿寺双塔，特意绕了一个弯。','已无存，大致在长安街南侧。','明代把南墙再向南推了约二里。'),
+'太庙':I('祭祀祖先的地方，在皇城以东。《北京古建筑地图》记为“齐化门（今朝阳门）内”。','约在今朝阳门内、东四以东一带。你给的材料说“东四牌楼附近”，两说指的是同一片区域，图上按齐化门内标注。','“左祖”。'),
+'社稷坛':I('祭祀土地和五谷之神的地方，在皇城以西，平则门内。','约在今阜成门内、西四以西一带（材料说“西四牌楼附近”）。','“右社”，与太庙左右对称。'),
+'中轴线':I('南起丽正门，穿过大内正殿的宝座，向北直到中心阁。','今天北京中轴线的前身；明清中轴线基本沿用了它。','北京的中轴线，从这里开始。'),
+'中心台':I('全城设计的几何中心，1274 年在旁边建起中心阁。','约在今鼓楼以北一带。','大都的规划，是从这一点量出来的。'),
+'钟鼓楼':I('元代的鼓楼（齐政楼）和钟楼在中心阁西侧，是全城报时的中心，周围是最大的市场。','元鼓楼约在今旧鼓楼大街南口一带；明永乐年间钟鼓楼东移到中心阁旧址前后，就是今天的钟楼、鼓楼。','“后市”的中心，也是全城的几何中心。'),
+'海子':I('又叫积水潭，比今天大得多，是通惠河漕运的终点，东北岸有斜街市。','什刹海（前海、后海）和积水潭。','南来的漕船停在这里，岸边就是全城最热闹的市场。'),
+'万宁桥':I('海子出口上的桥，大都中轴线从桥上经过。','地安门外的后门桥。','城区仅存的元代遗存之一，至今还在通车。'),
+'五十坊':I('大城沿街道分为五十坊，每坊有名，不建坊墙；坊内以东西向的胡同为主。','东四、西四、南锣鼓巷一带的胡同，还保留着元代的格局。','从封闭的里坊变成开放的街巷，这是北京胡同的起点。'),
+'金中都旧城':I('被焚毁的金中都，元代称“南城”。','广安门内外一带。','大都另选新址，北京城的位置从此东移北移。')};
+MAPS.yuan=[
+{k:'yuan-city',name:'大都城',b:[39.985,39.852,116.300,116.455],title:'元大都城图',km:{t:'约 1 公里',lon:1/85.3},draw(id){let g='';
+ g+=rectLL('金中都旧城',39.862,39.904,116.312,116.377,{col:'#c98a12',fill:'#c98a12',fo:.08,w:2,dash:'6 5',lab:'金中都旧城（南城）',lsz:16,lla:39.866,llo:116.314});
+ const hz=pj(39.940,116.381);g+=F('海子',`<path d="${blob(hz[0],hz[1],34,14,.35)}" fill="#7ea9a8" opacity=".8"/>`+T('海子',39.9455,116.372,15,'#3d6a68'));
+ const ty1=pj(39.926,116.386),ty2=pj(39.9135,116.384);g+=F('太液池',`<path d="${blob(ty1[0],ty1[1],16,21,.25)}" fill="#7ea9a8" opacity=".8"/><path d="${blob(ty2[0],ty2[1],10,22,.2)}" fill="#7ea9a8" opacity=".8"/>`);
+ g+=rectLL('萧墙',39.909,39.935,116.369,116.404,{col:'#b4271c',w:2,dash:'3 4',lab:'萧墙',lsz:14,lla:39.9105,llo:116.3705});
+ g+=rectLL('大内',39.916,39.926,116.3925,116.4015,{col:'#b4271c',fill:'#b4271c',fo:.25,w:2});
+ /* 50 fang: E–W hutong hatching in blocks */
+ let hut='';const blocks=[[39.965,39.946,116.360,116.380],[39.965,39.946,116.405,116.428],[39.944,39.928,116.408,116.430],[39.932,39.912,116.408,116.43],[39.942,39.910,116.356,116.366],[39.968,39.950,116.383,116.402]];
+ blocks.forEach(([n,s,w,e])=>{for(let la=s+.0015;la<n;la+=.0024)hut+=`<path d="${wob(pl([[la,w],[la,e]]),.5,false,8)}" stroke="#2a2522" stroke-width=".9" opacity=".35" fill="none"/>`});
+ g+=F('五十坊',hut+T('五十坊 · 东西向胡同',39.9575,116.406,14,'#5d5b57'));
+ /* walls */
+ const W=[[39.9735,116.3535],[39.9735,116.4355],[39.9055,116.4355],[39.9055,116.3535]];
+ g+=F('元土城',`<path d="${wob(pl([[39.9735,116.3535],[39.9735,116.4355]]),1.5,false,9)}" stroke="transparent" stroke-width="14" fill="none"/>`);
+ g+=`<g filter="url(#ww${id})" opacity=".9"></g>`+stroke(pl(W),3.4,'#b4271c',true,2);
+ g+=F('南城墙',`<path d="${wob(pl([[39.9055,116.3535],[39.9055,116.4355]]),1,false,9)}" stroke="transparent" stroke-width="14" fill="none"/>`);
+ g+=T('元大都',39.9785,116.3545,26,'#b4271c')+T('北城墙 · 今元大都城垣遗址公园',39.9705,116.4,13,'#8a2a1d');
+ const gates=[['健德',39.9735,116.381,'n'],['安贞',39.9735,116.405,'n'],['光熙',39.968,116.4355,'e'],['崇仁',39.941,116.4355,'e'],['齐化',39.924,116.4355,'e'],['肃清',39.966,116.3535,'w'],['和义',39.9406,116.3535,'w'],['平则',39.9234,116.3535,'w'],['文明',39.9055,116.417,'s'],['丽正',39.9055,116.3975,'s'],['顺承',39.9055,116.374,'s']];
+ let gg='';gates.forEach(([n,la,lo,sd])=>{const [x,y]=pj(la,lo);gg+=tower(x,y-3,.9);const lx=sd==='e'?x+10:sd==='w'?x-10:x,ly=sd==='n'?y-12:sd==='s'?y+20:y+5;gg+=`<text class="lbl" x="${lx}" y="${ly}" font-size="14" fill="#8a2a1d" text-anchor="${sd==='w'?'end':sd==='e'?'start':'middle'}">${n}门</text>`});
+ g+=F('大城十一门',gg);
+ g+=F('中轴线',`<path d="${wob(pl([[39.9055,116.3975],[39.9412,116.394]]),.8,false,10)}" stroke="#c98a12" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`);
+ g+=pt('太庙',39.9255,116.424,{col:'#2c6e6a',lab:'太庙（左祖）',sz:15,anchor:'end'})+pt('社稷坛',39.921,116.3655,{col:'#2c6e6a',lab:'社稷坛（右社）',sz:15,anchor:'end'});
+ g+=pt('中心台',39.9412,116.394,{r:6,col:'#c98a12',lab:'中心台',sz:15})+pt('钟鼓楼',39.9415,116.3895,{r:5,col:'#b4271c',lab:'钟鼓楼',sz:15,anchor:'end',dy:-6});
+ g+=pt('琼华岛',39.9254,116.3888,{r:5,col:'#3d6a68',lab:'琼华岛',sz:14,anchor:'end'})+pt('大内',39.921,116.397,{r:0,lab:'大内',sz:14,dx:-8,dy:4});
+ g+=pt('万宁宫',39.931,116.384,{r:0,lab:'',sz:1});
+ g+=refPt('今天安门',39.9087,116.3975)+refPt('今西单',39.9067,116.374,'end')+refPt('今广安门',39.8899,116.3533);
+ return g}},
+{k:'yuan-core',name:'皇城核心',b:[39.946,39.904,116.362,116.414],title:'大都皇城核心图',km:{t:'约 500 米',lon:.5/85.3},draw(id){let g='';
+ const hz=pj(39.940,116.381);g+=F('海子',`<path d="${blob(hz[0],hz[1],80,30,.35)}" fill="#7ea9a8" opacity=".8"/>`+T('海子（今什刹海）',39.944,116.366,17,'#3d6a68'));
+ const ty1=pj(39.9262,116.3865),ty2=pj(39.9135,116.3845);
+ g+=F('太液池',`<path d="${blob(ty1[0],ty1[1],44,58,.22)}" fill="#7ea9a8" opacity=".85"/><path d="${blob(ty2[0],ty2[1],28,66,.18)}" fill="#7ea9a8" opacity=".85"/>`+T('太液池',39.931,116.3815,18,'#2f5a58')+T('（今北海、中海）',39.9295,116.3815,13,'#2f5a58'));
+ g+=rectLL('萧墙',39.909,39.935,116.369,116.404,{col:'#b4271c',w:2.4,dash:'4 4',lab:'萧墙（后称皇城）',lsz:15,lla:39.9365,llo:116.3895});
+ g+=rectLL('大内',39.916,39.926,116.3925,116.4015,{col:'#b4271c',fill:'#b4271c',fo:.22,w:2.4,lab:'大内（皇帝）',lsz:16,lla:39.9185,llo:116.393});
+ g+=rectLL('灵囿',39.9265,39.9335,116.391,116.402,{col:'#4a7a3a',fill:'#6f8d6a',fo:.25,w:2,lab:'灵囿',lsz:16,lla:39.931,llo:116.3935});
+ g+=rectLL('隆福宫',39.910,39.918,116.371,116.379,{col:'#8a2a1d',fill:'#b4271c',fo:.15,w:2,lab:'隆福宫（太子）',lsz:15,lla:39.914,llo:116.3712});
+ g+=rectLL('兴圣宫',39.921,39.929,116.371,116.379,{col:'#8a2a1d',fill:'#b4271c',fo:.15,w:2,lab:'兴圣宫（太后）',lsz:15,lla:39.925,llo:116.3712});
+ g+=F('大木桥',`<path d="${wob(pl([[39.9195,116.379],[39.9205,116.389]]),.6,false,6)}" stroke="#6b4a2a" stroke-width="4" fill="none"/>`+T('大木桥（今北海大桥）',39.9178,116.380,13,'#6b4a2a'));
+ g+=F('琼华岛',`<path d="${blob(...pj(39.9254,116.3888),12,12,.25)}" fill="#c9cfb4" stroke="#2a2522" stroke-width="1.4"/>`+hill(...pj(39.9254,116.3888),9));
+ g+=pt('广寒殿',39.9258,116.3888,{r:4,col:'#b4271c',lab:'琼华岛 · 广寒殿',sz:15,dy:-12});
+ g+=F('团城',`<path d="${blob(...pj(39.9218,116.3893),6,6,.2)}" fill="#c9cfb4" stroke="#2a2522" stroke-width="1.4"/>`)+pt('渎山大玉海',39.9218,116.3893,{r:3,col:'#2c6e6a',lab:'团城 · 渎山大玉海',sz:13,dy:16});
+ g+=F('中轴线',`<path d="${wob(pl([[39.905,116.3975],[39.9412,116.394]]),.6,false,10)}" stroke="#c98a12" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`+T('中轴线',39.907,116.399,13,'#8a5a20'));
+ g+=pt('万宁桥',39.9343,116.3957,{r:4,col:'#b4271c',sz:14})+pt('中心台',39.9412,116.394,{r:5,col:'#c98a12',sz:14})+pt('钟鼓楼',39.9415,116.3895,{r:4,col:'#b4271c',sz:14,anchor:'end',dy:-6});
+ g+=pt('万宁宫',39.9335,116.3825,{r:0,lab:'（金代万宁宫旧地）',sz:12,dx:0});
+ g+=refPt('今景山',39.9295,116.3968)+refPt('今故宫太和殿',39.9163,116.3972)+refPt('今天安门',39.9087,116.3975);
+ return g}},
+{k:'yuan-ideal',name:'前朝后市',b:[1,0,0,1],title:'《考工记》理想与元大都',draw(id){const {W,H}=P0;let g='';
+ const box=(x,y,w,h,col,fill,fo)=>`<path d="${wob([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],1.3,true,8)}" fill="${fill||'none'}" fill-opacity="${fo||0}" stroke="${col}" stroke-width="2.4"/>`;
+ const tx=(t,x,y,s,c='#2a2522',a='middle')=>`<text class="lbl" x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}">${t}</text>`;
+ /* ideal */
+ let x0=40,y0=110,S=250;g+=tx('《考工记》的理想帝都',x0+S/2,70,22,'#5d5b57')+box(x0,y0,S,S,'#2a2522');
+ [0,1,2].forEach(i=>{const p=S*(i+1)/4;g+=tower(x0+p,y0-3,.8)+tower(x0+p,y0+S-3,.8)+tower(x0-1,y0+p-3,.8)+tower(x0+S-1,y0+p-3,.8)});
+ g+=box(x0+95,y0+130,60,60,'#b4271c','#b4271c',.25)+tx('朝',x0+125,y0+168,24,'#8a2a1d')+box(x0+95,y0+40,60,50,'#c98a12','#d99a1e',.25)+tx('市',x0+125,y0+74,24,'#8a5a20')+box(x0+30,y0+140,45,40,'#2c6e6a','#2c6e6a',.2)+tx('社',x0+52,y0+168,22,'#2c6e6a')+box(x0+175,y0+140,45,40,'#2c6e6a','#2c6e6a',.2)+tx('祖',x0+197,y0+168,22,'#2c6e6a');
+ g+=tx('“左右”以坐北朝南的帝王为准：左＝东，右＝西',W/2,560,15,'#5d5b57')+tx('方城，每面三门',x0+S/2,y0+S+34,16,'#5d5b57')+tx('前朝后市，左祖右社',x0+S/2,y0+S+58,18,'#b4271c');
+ /* dadu */
+ let X=360,Y=96,Wd=240,Hd=280;g+=tx('元大都的落地',X+Wd/2,70,22,'#5d5b57')+box(X,Y,Wd,Hd,'#b4271c');
+ [[.33],[.62]].forEach(([p])=>g+=tower(X+Wd*p,Y-3,.8));[.25,.5,.75].forEach(p=>{g+=tower(X+Wd*p,Y+Hd-3,.8)});[.12,.43,.68].forEach(p=>{g+=tower(X-1,Y+Hd*p-3,.8)+tower(X+Wd-1,Y+Hd*p-3,.8)});
+ g+=`<path d="${blob(X+100,Y+165,20,40,.25)}" fill="#7ea9a8" opacity=".85"/><path d="${blob(X+88,Y+92,34,13,.3)}" fill="#7ea9a8" opacity=".85"/>`;
+ g+=box(X+125,Y+170,40,48,'#b4271c','#b4271c',.25)+tx('朝',X+145,Y+202,20,'#8a2a1d')+tx('大内',X+145,Y+234,12,'#8a2a1d');
+ g+=box(X+108,Y+62,58,30,'#c98a12','#d99a1e',.25)+tx('市',X+137,Y+84,20,'#8a5a20')+tx('海子 · 钟鼓楼',X+137,Y+56,12,'#8a5a20');
+ g+=box(X+194,Y+168,34,30,'#2c6e6a','#2c6e6a',.2)+tx('祖',X+211,Y+190,18,'#2c6e6a')+tx('太庙',X+211,Y+212,12,'#2c6e6a')+box(X+12,Y+168,34,30,'#2c6e6a','#2c6e6a',.2)+tx('社',X+29,Y+190,18,'#2c6e6a')+tx('社稷坛',X+29,Y+212,12,'#2c6e6a');
+ g+=`<path d="${wob([[X+145,Y+Hd],[X+145,Y+70]],.6,false,10)}" stroke="#c98a12" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`;
+ g+=tx('北面只有两门，城不正方',X+Wd/2,Y+Hd+30,15,'#5d5b57')+tx('布局依理想，又顺着湖山',X+Wd/2,Y+Hd+54,17,'#b4271c');
+ g+=tx('太液池',X+62,Y+170,12,'#2f5a58','end');
+ g+=tx('↑ 北',W/2,40,16,'#5d5b57');
+ return g}}];
+
+const mapbox=document.querySelector('.paper');const mtog=document.getElementById('mtog');const built={};
+function getMap(m){if(built[m.k])return built[m.k];P0=mkP(m.b);CB=m.b;seed=m.k.length*97+13;const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ el.setAttribute('viewBox',`0 0 ${P0.W} ${P0.H}`);el.setAttribute('role','img');el.setAttribute('aria-label',m.title);el.classList.add('cmap');
+ el.innerHTML=frame(m.k,m.title)+m.draw(m.k)+tail(m.title,m.km);
+ el.addEventListener('click',ev=>{const g=ev.target.closest('[data-r]');if(g)pickR(g.dataset.r)});
+ el.addEventListener('keydown',ev=>{const g=ev.target.closest('[data-r]');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();pickR(g.dataset.r)}});
+ mapbox.appendChild(el);built[m.k]=el;return el}
+let curMap='city';
+function showMap(k){curMap=k;svg.toggleAttribute('hidden',k!=='city');mapbox.querySelectorAll('.cmap').forEach(s=>s.toggleAttribute('hidden',true));
+ if(k!=='city'){const m=(MAPS[cur]||[]).find(x=>x.k===k);if(m)getMap(m).removeAttribute('hidden')}
+ mtog.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k))}
+function setupMaps(id,col){const ms=MAPS[id]||[];mtog.hidden=!ms.length;
+ mtog.innerHTML=ms.map(m=>`<button class="chip" data-m="${m.k}" style="--c:${col}" aria-pressed="false">${m.name}</button>`).join('')+(ms.length?`<button class="chip" data-m="city" style="--c:${col}" aria-pressed="false">城址变迁图</button>`:'');
+ showMap(ms.length?ms[0].k:'city')}
+mtog.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)showMap(b.dataset.m)});
+function findMapFor(n){return (MAPS[cur]||[]).find(m=>{const el=getMap(m);return el.querySelector(`[data-r="${CSS.escape(n)}"]`)})}
+function pickR(n){const info=(INFO[cur]||{})[n];if(!info)return;
+ const cm=mapbox.querySelector('.cmap:not([hidden])');if(!cm||!cm.querySelector(`[data-r="${CSS.escape(n)}"]`)){const m=findMapFor(n);if(m)showMap(m.k)}
+ mapbox.querySelectorAll('.cmap [data-r]').forEach(g=>g.classList.toggle('hl',g.dataset.r===n));
+ panel.querySelectorAll('.pill[data-r]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.r===n));
+ const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=`<b>${esc(n)}</b><div><span class="tg">古时</span>${esc(info.t)}</div><div><span class="tg">今天</span>${esc(info.n)}</div><div><span class="tg">意义</span>${esc(info.m)}</div>`}}
+
+chips.innerHTML=E.map(e=>`<button class="chip" data-e="${e.id}" style="--c:${e.c}" aria-pressed="false">${esc(e.id==='pre'?'总览':e.n)}${e.y?`<small>${esc(e.y)}</small>`:''}</button>`).join('');
+chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)setEra(b.dataset.e)});
+let cur='pre';
+function setEra(id){cur=id;const e=EI[id],i=E.indexOf(e);
+ chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===id));
+ const show=id==='pre'||['ming','qing','qm','mg'].includes(id)&&false?null:id;
+ svg.querySelectorAll('.old').forEach(g=>g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id||(id==='liao'&&g.dataset.e==='tang'))));
+ svg.querySelectorAll('.site').forEach(g=>{g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id));g.classList.remove('hl')});
+ panel.style.setProperty('--c',e.c);svg.classList.toggle('all',id==='pre');setupMaps(id,e.c);
+ panel.innerHTML=`<div class="no">${i?'第 '+i+' 章 · '+esc(e.n):'序章'}</div><h2>${esc(e.title)}</h2>${e.y?`<div class="yr">${esc(e.y)}</div>`:''}
+ <p class="lead">${esc(e.lead)}</p>${e.body.map(b=>`<p>${esc(b)}</p>`).join('')}${e.quote?`<p class="q">${esc(e.quote)}</p>`:''}${e.after?`<p>${esc(e.after)}</p>`:''}
+ ${INFO[e.id]?`<div class="left"><h3>提到的地方（点一点，看古今对比）</h3><div class="pills">${Object.keys(INFO[e.id]).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:e.sites.length?`<div class="left"><h3>在地图上找</h3><div class="pills">${e.sites.map(n=>`<button class="pill" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:''}
+ ${i<E.length-1?`<p><button class="pill" data-next="${E[i+1].id}" style="--c:${E[i+1].c}">下一章：${esc(E[i+1].n)} →</button></p>`:''}`;
+}
+panel.addEventListener('click',ev=>{const b=ev.target.closest('.pill');if(!b)return;if(b.dataset.next){setEra(b.dataset.next);panel.scrollIntoView({behavior:'smooth',block:'start'});return}if(b.dataset.r){pickR(b.dataset.r);return}pick(b.dataset.n)});
+function pick(n){showMap('city');const id=siteEra[n];if(cur!==id&&cur!=='pre')setEra(id);if(cur==='pre')setEra(id);
+ svg.querySelectorAll('.site').forEach(g=>g.classList.toggle('hl',g.dataset.n===n));
+ panel.querySelectorAll('.pill[data-n]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.n===n));
+ const t=panel.querySelector('.tip');if(t){t.className='tip on';t.innerHTML=`<b>${esc(n)}</b>：${esc(H[n])}`}}
+setEra('pre');
+}
+</script>
+</body>
+</html>
