@@ -53,7 +53,7 @@ svg{display:block;width:100%;height:auto}svg[hidden]{display:none}
 .pill:hover,.pill[aria-pressed=true]{background:var(--c);color:#fff}
 .tip{margin-top:10px;font-size:15px;line-height:1.7;display:none;background:var(--bg);border-left:4px solid var(--gold);padding:8px 12px}
 .tip.on{display:block}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0 18px}.gal figure,.tph{margin:0}.gal img,.tph img{width:100%;display:block;border-radius:4px;cursor:zoom-in;background:#d8d2c4}.gal img{aspect-ratio:4/3;object-fit:cover}.gal figcaption,.tph figcaption{font-size:13px;line-height:1.5;margin-top:4px}.cr{display:block;font-size:11px;color:var(--mute)}.cr a{color:inherit}.tph{max-width:420px;margin:6px 0 2px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0 18px}.gal figure,.tph{margin:0}.gal img,.tph img{width:100%;display:block;border-radius:4px;cursor:zoom-in;background:#d8d2c4}.gal img{aspect-ratio:4/3;object-fit:cover}.gal figcaption,.tph figcaption{font-size:13px;line-height:1.5;margin-top:4px}.cr{display:block;font-size:11px;color:var(--mute)}.galh{grid-column:1/-1;margin:8px 0 -4px;font-size:15px;color:var(--ink,#2a2522);border-left:3px solid #b4271c;padding-left:8px}[data-phk]{cursor:zoom-in}.cr a{color:inherit}.tph{max-width:420px;margin:6px 0 2px}
 #lbx{position:fixed;inset:0;background:rgba(15,14,12,.88);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:99;padding:16px;cursor:zoom-out}#lbx.on{display:flex}#lbx img{max-width:100%;max-height:82vh;border-radius:4px}#lbx p{color:#eee;font-size:14px;margin:10px 0 0;text-align:center;max-width:70ch}#lbx .cr{color:#bbb}
 .blist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.blist .pill{width:100%;text-align:left;min-height:40px}.blist b{display:inline-block;min-width:1.6em;color:var(--c)}.blist .pill[aria-pressed=true] b,.blist .pill:hover b{color:#fff}.blist .go{border-width:3px}.blist .arr{float:right;font-size:13px;opacity:.85}.tip .soonx{margin-top:6px;font-size:13px;color:var(--mute)}.tip .sep{border-top:1px dashed var(--brick);margin:8px 0}
 /* map */
@@ -224,7 +224,7 @@ const SITES=[
  lead:'北京城还没有“北京”这个名字的时候，这片水就已经是皇家园林了。金、元、明、清，四个朝代都把最好的心思花在这里。',
  body:['八百多年前，这里是金中都东北郊外一片长满莲花的湖，叫白莲潭。金大定十九年（1179），金世宗在湖边建离宫大宁宫，把湖中小岛堆成假山。传说岛上那些玲珑的太湖石，是金人从北宋汴梁的皇家园林“艮岳”拆来的，所以有人说，北海的石头里藏着北宋的亡国史。',
  '元朝定都，忽必烈干脆以这片湖为中心规划大都城：湖叫太液池，岛叫万岁山，山顶建广寒殿。湖里三岛南北一线，北为琼华岛，中为圆坻，南为犀山台，正合历代皇家园林“一池三山”的老规矩。马可·波罗来过，说这座小山上的树四季常青，人称“绿山”。',
- '明代把圆坻东侧的水填平，小岛变成半岛，土台砌成砖城，就是今天的团城；又往南挖出南海，太液池从此成了北、中、南三海，合称“西苑”。团城上原本圆形的仪天殿重建为承光殿，殿前那只元代的“渎山大玉海”，曾经流落到西安门外的道观里当菜瓮，被乾隆认出来，又搬了回来。',
+ '明代把圆坻东侧的水填平，小岛变成半岛，土台砌成砖城，就是今天的团城；又往南挖出南海，太液池从此成了北、中、南三海，合称“西苑”。团城上原本圆形的仪天殿重建为承光殿，殿前那只元代的“渎山大玉海”，曾经流落到西华门外的道观里当腌菜瓮，被乾隆认出来，又搬了回来。',
  '清顺治八年（1651），广寒殿被拆掉，山顶建起一座藏式白塔，琼华岛从此又叫白塔山。塔顶比城市地面高出 67 米，是清代全北京城的最高点。乾隆皇帝最爱这里，在北海四周造了一圈园中园：东岸的濠濮间、画舫斋，北岸的静心斋、西天梵境、九龙壁、快雪堂、阐福寺、小西天，和明代就有的五龙亭一起，让这片水的每个角落都有故事。',
  '团城和琼华岛的轴线并不对齐，乾隆八年（1743）修积翠堆云桥（今永安桥）时，就把桥做成一道折线：南段对团城，北段对白塔，中间一折，两条轴线就接上了。站在团城的城台上北望，白塔正好端坐在桥的尽头。1925 年北海辟为公园，普通人也能划船看塔了。'],
  after:'两张图：“西苑三海”看北海、中海、南海和团城、金鳌玉蝀桥的关系；“北海”按书中平面图画出琼华岛和四周的园中园。'},
@@ -469,6 +469,13 @@ const SITES=[
 // 实景照片：均来自维基共享资源（Wikimedia Commons），开放授权，本地压缩存放
 const CM='https://commons.wikimedia.org/wiki/File:';
 const PH={
+ gc_cgd1:{c:'团城承光殿正面：重檐歇山，四面出抱厦，殿前一对铜缸',by:'garcia',d:'2026 年 12 月 16 日',lic:'作者实拍，授权本站使用'},
+ gc_cgd2:{c:'承光殿：从玉瓮亭一侧北望，匾额“承光殿”',by:'garcia',d:'2026 年 12 月 16 日',lic:'作者实拍，授权本站使用'},
+ gc_cgd3:{c:'承光殿侧面和古树，琉璃砖砌的台阶栏杆',by:'garcia',d:'2026 年 12 月 16 日',lic:'作者实拍，授权本站使用'},
+ gc_byf:{c:'承光殿内：“大圆宝镜”匾下供奉白玉佛，两旁楹联“万年福寿护金瓯 七宝庄严开玉镜”',by:'garcia',d:'2026 年 12 月 16 日',lic:'作者实拍，授权本站使用'},
+ gc_yuhai:{c:'玉瓮亭里的渎山大玉海：元代巨型玉瓮，周身雕着海浪和海兽',by:'garcia',d:'2026 年 12 月 16 日',lic:'作者实拍，授权本站使用'},
+ gc_ywt:{c:'团城上的古树和玉瓮亭（右后方蓝瓦金顶）',by:'garcia',d:'2026 年 12 月 16 日',lic:'作者实拍，授权本站使用'},
+ gc_tree:{c:'团城上的古树，冬天树下还有残雪',by:'garcia',d:'2026 年 12 月 16 日',lic:'作者实拍，授权本站使用'},
  bh_island:{c:'北海：隔水望琼华岛和山顶的白塔',by:'storyvillegirl',lic:'CC BY-SA 2.0',f:'Beihai_Gongyuan_1.jpg'},
  bh_bridge_old:{c:'19 世纪的金鳌玉蝀桥（老照片），远处是团城一带的殿宇',by:'John Thomson',lic:'公有领域',f:'Marble_Bridge,_Peking.jpg'},
  jingshanview:{c:'从景山上南望紫禁城：一片金黄的屋顶，沿中轴线层层向南',by:'EditQ',lic:'CC BY-SA 4.0',f:'Views_of_the_Forbidden_City_from_Jingshan_Park_1.jpg'},
@@ -493,8 +500,8 @@ const PH={
  js_north:{c:'从万春亭向北看：中轴线上的寿皇殿（2016 年正在修缮）',by:'そらみみ',lic:'CC BY-SA 4.0',f:'View_from_Wanchunting_Pavilion_in_Jingshan_Park_(north).jpg'},
  js_tree:{c:'景山东坡的“明思宗殉国处”石碑',by:'Windmemories',lic:'CC BY-SA 4.0',f:'20170507_Place_of_death_of_the_Chongzhen_Emperor.jpg'}
 };
-const GAL={bhtc:['bh_island','bh_bridge_old'],znh:['bh_bridge_old'],gg:['jingshanview','wumen','taihemen','jinshui','taihedian','yangxin','jiaolou','shenwu'],tam:['tam','tam2','huabiao','duanmen','duanmen1901'],tmsj:['tm_xiang','tm_ji','tm_main','sj_wuse','sj_bwhp'],jsh:['jingshanview','js_wc','js_north','js_tree']};
-const PHK={'白塔':'bh_island','琼华岛':'bh_island','金鳌玉蝀桥':'bh_bridge_old','午门':'wumen','太和门':'taihemen','内金水桥':'jinshui','太和殿':'taihedian','养心殿':'yangxin','角楼':'jiaolou','神武门':'shenwu','天安门城楼':'tam','天安门城台':'tam2','华表':'huabiao','端门':'duanmen','享殿':'tm_xiang','戟门':'tm_ji','五色土':'sj_wuse','保卫和平坊':'sj_bwhp','绮望楼':'js_wc','寿皇殿':'js_north','崇祯自缢处':'js_tree'};
+const GAL={bhtc:['#团城 · 承光殿（garcia 摄）','gc_cgd1','gc_cgd2','gc_cgd3','gc_byf','#团城 · 玉瓮亭与渎山大玉海（garcia 摄）','gc_yuhai','gc_ywt','#团城 · 古树（garcia 摄）','gc_tree','#北海 · 琼华岛与金鳌玉蝀桥','bh_island','bh_bridge_old'],znh:['bh_bridge_old'],gg:['jingshanview','wumen','taihemen','jinshui','taihedian','yangxin','jiaolou','shenwu'],tam:['tam','tam2','huabiao','duanmen','duanmen1901'],tmsj:['tm_xiang','tm_ji','tm_main','sj_wuse','sj_bwhp'],jsh:['jingshanview','js_wc','js_north','js_tree']};
+const PHK={'承光殿':'gc_cgd1','渎山大玉海':'gc_yuhai','白玉佛':'gc_byf','玉瓮亭':'gc_ywt','白塔':'bh_island','琼华岛':'bh_island','金鳌玉蝀桥':'bh_bridge_old','午门':'wumen','太和门':'taihemen','内金水桥':'jinshui','太和殿':'taihedian','养心殿':'yangxin','角楼':'jiaolou','神武门':'shenwu','天安门城楼':'tam','天安门城台':'tam2','华表':'huabiao','端门':'duanmen','享殿':'tm_xiang','戟门':'tm_ji','五色土':'sj_wuse','保卫和平坊':'sj_bwhp','绮望楼':'js_wc','寿皇殿':'js_north','崇祯自缢处':'js_tree'};
 
 const EI=Object.fromEntries([...E,...PIAN,...SITES].map(e=>[e.id,e]));
 const siteEra={};E.forEach(e=>e.sites.forEach(s=>siteEra[s]=e.id));
@@ -1446,8 +1453,10 @@ INFO.bhtc={
 '延楼':I('白塔山北麓沿湖的六十间环廊，东西两端是倚晴楼、分凉楼，中间有道宁斋、漪澜堂。书中说这种构图的灵感来自镇江临江而建的金山江天寺。','保存，可沿湖散步。','把江南名寺的样子，搬到了北京的湖边。'),
 '团城':I('元代叫圆坻，是太液池中的独立小岛，岛上有圆形的仪天殿，东边木桥、西边木吊桥通向两岸。明代填平东侧水面，圆坻变成突出于东岸的半岛，土台改为砖砌城台，叫“团城”。','北海团城，承光殿和古树保存完好，是皇家苑囿中“台榭”的难得实例。','元大都规划时的一个起点；站在城台上看琼华岛，最美。'),
 '承光殿':I('明代在仪天殿旧址上建承光殿，平面圆形，又叫“圆殿”。清代重建成方形四面出抱厦的“十”字形殿宇。','保存。','北望白塔山“千姿万态”，是看琼华岛的最佳地点。'),
-'渎山大玉海':I('元代放在琼华岛广寒殿里的巨型玉瓮。清代流落到西安门外的真武庙，后来被乾隆找回，安放在承光殿前的玉瓮亭里。','仍在团城玉瓮亭中。','一只玉瓮，从元宫流落民间，又回到皇家。'),
-'白袍将军':I('团城上的一株白皮松，姿态优美，被封为“白袍将军”；另有古松“遮阴侯”。','仍在团城上。','皇帝给树封官，说明它们比殿还珍贵。'),
+'白玉佛':I('承光殿里供奉的白玉佛，用整块白玉雕成，高 1.5 米，重约 2.5 吨，是北京现存最大的一尊玉佛。原在西直门内的伏魔庵，僧人明宽献给慈禧，放进承光殿。1900 年八国联军进团城，砍伤了佛像左臂。','仍在承光殿内，左臂的刀痕至今可见。','“团城四宝”之一。'),
+'玉瓮亭':I('乾隆年间把渎山大玉海搬回团城时，在承光殿南面建的小亭，专门安放玉瓮。乾隆写了《玉瓮歌》，刻在瓮的内壁。','亭里加了玻璃罩保护玉瓮。','为一只玉瓮修一座亭。'),
+'渎山大玉海':I('元代放在琼华岛广寒殿里的巨型玉瓮。清代流落到西华门外的真武庙，被道士当作腌菜的瓮，后来被乾隆找回，安放在承光殿前的玉瓮亭里。','仍在团城玉瓮亭中。','一只玉瓮，从元宫流落民间，又回到皇家。'),
+'白袍将军':I('承光殿东侧南北两株白皮松，高 30 多米，相传金代所植，乾隆按唐代名将薛仁贵的故事封为“白袍将军”；殿东还有一株油松，封为“遮荫侯”。团城上百年以上的古树有 40 株。','仍在团城上。','皇帝给树封官，说明它们比殿还珍贵。'),
 '金鳌玉蝀桥':I('元代团城西边是木吊桥，后来改建成大石桥，东西两端各立牌楼，题“玉蝀”“金鳌”，所以叫金鳌玉蝀桥，和团城一起是西苑一大美景。','1950 年代牌楼拆除，桥改建为今天的北海大桥（文津街）。','“太液池中驾长桥，两端立二坊……清彻可爱”，如今只能在老照片里看到。'),
 '陟山门':I('北海东岸的门，从这里过陟山桥上琼华岛东侧。','保存。','进北海东岸园中园的起点。'),
 '濠濮间':I('乾隆年间在北海东岸、沿什刹海流入北海的一股支流建的园中园。由南往北先上土丘，过崇椒室，沿爬山廊下到水榭濠濮间，豁然开朗；水上曲折石桥，桥北立石坊。','保存。','“濠濮”取自庄子观鱼的典故，曲径通幽。'),
@@ -1673,6 +1682,22 @@ const iceSec=(F1,F2)=>function(){const W0=P0.W;let g='';const tx=(t,x,y,sz,c,a)=
 MAPS.gjbj=[nwMap('gjbj','恭俭冰窖','恭俭冰窖在景山西北'),{k:'gj-sec',name:'冰窖剖面',b:[1,0,0,1],title:'冰窖怎样保冷',draw:iceSec('恭俭冰窖','冰窖剖面')}];
 MAPS.xcbj=[nwMap('xcbj','雪池冰窖','雪池冰窖在北海东墙外'),{k:'xc-sec',name:'冰窖剖面',b:[1,0,0,1],title:'冰窖怎样保冷',draw:iceSec('雪池冰窖','取冰')}];
 MAPS.dgxd.unshift(nwMap('dgxd','大高玄殿','大高玄殿在紫禁城西北角对面'));
+
+/* 团城 detail plan with garcia's photo spots (GPS from photos, WGS84; positions ±10 m, nudged to agree with the buildings) */
+MAPS.bhtc.push({k:'tc-plan',name:'团城 · 照片',b:[1,0,0,1],title:'团城平面（示意）和 garcia 的拍摄点',draw(){let g='';const S=5.2,cx=320,cy=330;const X=x=>cx+x*S,Y=y=>cy-y*S;
+ const B=(x,y,w,h,f,st)=>`<path d="${wob([[X(x-w/2),Y(y+h/2)],[X(x+w/2),Y(y+h/2)],[X(x+w/2),Y(y-h/2)],[X(x-w/2),Y(y-h/2)]],.5,true,6)}" fill="${f}" stroke="${st||'#5a2a1a'}" stroke-width="1.2"/>`;
+ g+=`<path d="${blob(X(0),Y(8),44*S,38*S,.04)}" fill="#e0cfa8" stroke="#8a6a3a" stroke-width="3"/>`;
+ g+=`<path d="M${X(-30)},${Y(34)} Q${X(0)},${Y(50)} ${X(30)},${Y(34)}" fill="none" stroke="#b4271c" stroke-width="9" opacity=".85"/>`+T('敬跻堂（北面弧形廊屋）',0,0,0)+'';
+ g=g.replace(T('敬跻堂（北面弧形廊屋）',0,0,0),'')+`<text class="lbl" x="${X(0)}" y="${Y(47)}" font-size="12" text-anchor="middle" fill="#2a2522">敬跻堂（北面弧形廊屋）</text>`;
+ g+=F('承光殿',B(0,22,22,14,'#b4271c')+B(0,22,12,24,'#b4271c')+B(0,22,20,12,'#e0b23a','#7a5a1a')+B(0,22,10,22,'#e0b23a','#7a5a1a'));
+ g+=F('白玉佛',`<circle cx="${X(0)}" cy="${Y(25)}" r="5" fill="#f4f1ea" stroke="#8a6a3a"/>`)+`<text class="lbl" x="${X(13)}" y="${Y(31)}" font-size="12" fill="#2a2522">承光殿 · 殿内白玉佛</text>`;
+ g+=F('玉瓮亭',B(0,-8,8,8,'#3f6a9a','#2a3a5a')+`<circle cx="${X(0)}" cy="${Y(-8)}" r="5" fill="#3a3f45"/>`)+F('渎山大玉海',`<circle cx="${X(0)}" cy="${Y(-8)}" r="2.6" fill="#8fb0a0"/>`)+`<text class="lbl" x="${X(6)}" y="${Y(-14)}" font-size="12" fill="#2a2522">玉瓮亭 · 渎山大玉海</text>`;
+ g+=F('白袍将军',[[10,32],[10,12]].map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="9" fill="#7f9a6a" opacity=".85"/><circle cx="${X(x)}" cy="${Y(y)}" r="2.5" fill="#efebe2"/>`).join(''))+`<text class="lbl" x="${X(16)}" y="${Y(4)}" font-size="11" fill="#5f7f4c">白皮松“白袍将军”（殿东南北各一）</text>`;
+ g+=`<text class="lbl" x="${X(41)}" y="${Y(8)}" font-size="11" fill="#b4271c" text-anchor="end">昭景门 →</text><text class="lbl" x="${X(-41)}" y="${Y(8)}" font-size="11" fill="#b4271c">← 衍祥门</text>`;
+ const cam=(k,x,y,h,n)=>{const a=(h-90)*Math.PI/180,x0=X(x),y0=Y(y),x1=x0+Math.cos(a)*26,y1=y0+Math.sin(a)*26;return `<g data-phk="${k}" role="button" aria-label="照片 ${n}"><path d="M${x0},${y0} L${x1.toFixed(1)},${y1.toFixed(1)}" stroke="#2f6f8a" stroke-width="2.4" marker-end=""/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3" fill="#2f6f8a"/><circle cx="${x0}" cy="${y0}" r="10" fill="#2f6f8a" stroke="#fff" stroke-width="2"/><text x="${x0}" y="${y0+4}" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">${n}</text></g>`};
+ g+=cam('gc_tree',-17,13,205,1)+cam('gc_cgd1',-3,7,12,2)+cam('gc_byf',0,19,0,3)+cam('gc_ywt',-6,5,173,4)+cam('gc_cgd2',3,7,357,5)+cam('gc_yuhai',-9,-8,95,6)+cam('gc_cgd3',15,3,346,7);
+ g+=`<text class="lbl" x="320" y="${P0.H-60}" font-size="13" text-anchor="middle" fill="#2f6f8a">蓝色圆点 = garcia 的拍摄点，线指向拍摄方向；点一下看照片</text>`;
+ return g}});
 }
 
 /* ---- sites 14–35: smaller 皇城 sites; locator maps + schematic plans ---- */
@@ -2201,10 +2226,10 @@ MAPS.bjfd[1].draw=((d)=>function(){let g=d.call(this);for(let r=0;r<7;r++)for(le
 }
 {const m=MAPS.zfdx[1];const d=m.draw;m.draw=function(){let g=d.call(this);for(let r=0;r<3;r++)for(let c=0;c<16;c++){const x=62+c*33;if(x>262&&x<372)continue;g+=`<rect x="${x}" y="${278+r*52}" width="14" height="26" fill="#efebe2" stroke="#4a4d50" stroke-width=".8"/>`}g+=`<path d="M300,440 L300,380 Q320,360 340,380 L340,440 Z" fill="#3a3f45"/>`;return g}}
 
-function phCr(k){const p=PH[k];return `<span class="cr">摄影：${esc(p.by)} · ${esc(p.lic)} · <a href="${CM}${encodeURIComponent(p.f)}" target="_blank" rel="noopener">维基共享资源</a></span>`}
+function phCr(k){const p=PH[k];return p.f?`<span class="cr">摄影：${esc(p.by)} · ${esc(p.lic)} · <a href="${CM}${encodeURIComponent(p.f)}" target="_blank" rel="noopener">维基共享资源</a></span>`:`<span class="cr">摄影：${esc(p.by)}${p.d?' · '+esc(p.d):''} · ${esc(p.lic)}</span>`}
 function phFig(k,cls){const p=PH[k];return `<figure${cls?` class="${cls}"`:''}><img src="img/${k}.jpg" alt="${esc(p.c)}" loading="lazy" data-ph="${k}"><figcaption>${esc(p.c)}${phCr(k)}</figcaption></figure>`}
 const lbx=document.createElement('div');lbx.id='lbx';lbx.setAttribute('role','dialog');document.body.appendChild(lbx);
-document.addEventListener('click',ev=>{const im=ev.target.closest('img[data-ph]');if(im){const k=im.dataset.ph;lbx.innerHTML=`<img src="img/${k}.jpg" alt="${esc(PH[k].c)}"><p>${esc(PH[k].c)}${phCr(k)}</p>`;lbx.classList.add('on');return}if(ev.target.closest('#lbx')&&!ev.target.closest('a'))lbx.classList.remove('on')});
+document.addEventListener('click',ev=>{const im=ev.target.closest('img[data-ph],[data-phk]');if(im){const k=im.dataset.ph||im.dataset.phk;lbx.innerHTML=`<img src="img/${k}.jpg" alt="${esc(PH[k].c)}"><p>${esc(PH[k].c)}${phCr(k)}</p>`;lbx.classList.add('on');return}if(ev.target.closest('#lbx')&&!ev.target.closest('a'))lbx.classList.remove('on')});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lbx.classList.remove('on')});
 const mapbox=document.querySelector('.paper');const mtog=document.getElementById('mtog');const built={};
 function getMap(m){if(built[m.k])return built[m.k];P0=mkP(m.b);CB=m.b;NUMS=m.nums||(m.k.startsWith('hc-')?HC_NUM:{});seed=m.k.length*97+13;const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -2243,7 +2268,7 @@ function setEra(id,nopush){if(!EI[id])id='pre';if(!nopush&&id!==cur)history.push
  svg.querySelectorAll('.site').forEach(g=>{g.classList.toggle('dim',!(id==='pre'||g.dataset.e===id));g.classList.remove('hl')});
  panel.style.setProperty('--c',e.c);svg.classList.toggle('all',id==='pre');setupMaps(id,e.c);
  panel.innerHTML=`${isS?`<p style="margin:0 0 8px"><button class="pill" data-next="${e.parent}" style="--c:${EI[e.parent].c}">← 回到${esc(EI[e.parent].n)} ${LISTS[e.parent].length} 处</button></p>`:''}<div class="no">${isS?'旧城分片导览 · '+esc(EI[e.parent].n)+' · 第 '+e.num+' 处':isP?'旧城分片导览 · 第 '+(i+1)+' 片 · '+esc(e.n):i?'第 '+i+' 章 · '+esc(e.n):'序章'}</div><h2>${esc(e.title)}</h2>${e.y?`<div class="yr">${esc(e.y)}</div>`:''}
- <p class="lead">${esc(e.lead)}</p>${e.body.map(b=>`<p>${esc(b)}</p>`).join('')}${e.quote?`<p class="q">${esc(e.quote)}</p>`:''}${e.after?`<p>${esc(e.after)}</p>`:''}${GAL[e.id]?`<h3 style="margin-top:16px">实景照片</h3><div class="gal">${GAL[e.id].map(k=>phFig(k)).join('')}</div>`:''}
+ <p class="lead">${esc(e.lead)}</p>${e.body.map(b=>`<p>${esc(b)}</p>`).join('')}${e.quote?`<p class="q">${esc(e.quote)}</p>`:''}${e.after?`<p>${esc(e.after)}</p>`:''}${GAL[e.id]?`<h3 style="margin-top:16px">实景照片</h3><div class="gal">${GAL[e.id].map(k=>k[0]==='#'?`<h4 class="galh">${esc(k.slice(1))}</h4>`:phFig(k)).join('')}</div>`:''}
  ${LISTS[e.id]?`<div class="left"><h3>本片 ${LISTS[e.id].length} 处古建筑（按书中顺序，点一点看古今对比）</h3><ol class="blist">${LISTS[e.id].map(([k,nm,r])=>(()=>{const s=SITES.find(x=>x.parent===e.id&&x.num===k);return s?`<li><button class="pill go" data-next="${s.id}" aria-pressed="false"><b>${k}</b> ${esc(nm)} <span class="arr">详情 →</span></button></li>`:`<li><button class="pill" data-r="${esc(r)}" aria-pressed="false"><b>${k}</b> ${esc(nm)}</button></li>`})()).join('')}</ol><h3 style="margin-top:14px">图上其他地方</h3><div class="pills">${Object.keys(INFO[e.id]).filter(n=>!LISTS[e.id].some(x=>x[2].split('|').includes(n))).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:INFO[e.id]?`<div class="left"><h3>提到的地方（点一点，看古今对比）</h3><div class="pills">${Object.keys(INFO[e.id]).map(n=>`<button class="pill" data-r="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:e.sites.length?`<div class="left"><h3>在地图上找</h3><div class="pills">${e.sites.map(n=>`<button class="pill" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><div class="tip"></div></div>`:''}
  ${isS?'':i<L.length-1?`<p><button class="pill" data-next="${L[i+1].id}" style="--c:${L[i+1].c}">${isP?'下一片':'下一章'}：${esc(L[i+1].n)} →</button></p>`:isP?'':`<p><button class="pill" data-next="${PIAN[0].id}" style="--c:${PIAN[0].c}">接着看：旧城分片导览 · ${esc(PIAN[0].n)} →</button></p>`}`;
 }
